@@ -149,7 +149,7 @@ A kiegészítő **162 ellenőrzött élő magyar televíziócsatornát** szolgá
 
 ### 🇸🇰 Szlovák csatornák (24 adó)
 
-A magyar kínálat mellett **24 szlovák adó** is elérhető, négy kategóriában. Csak olyan tükrök kerültek be, amelyek a 2026-11-21-i próbán valódi HLS playlistet adtak:
+A magyar kínálat mellett **24 szlovák adó** is elérhető, négy kategóriában, valamint egy külön, összevont katalógusban a Nuvio/Stremio kliensben (**`🇸🇰 Szlovák TV (összes adó)`** — `sk-live-tv`). Csak olyan tükrök kerültek be, amelyek a 2026-11-21-i próbán valódi HLS playlistet adtak:
 
 - **Főadók (10):** Jednotka, STVR :24, Markíza, Markíza +1, TA3, TV Lux, TV8, TV9, Senzi, HAHA TV
 - **Sport (3):** Arena Sport 1–2, STVR Šport

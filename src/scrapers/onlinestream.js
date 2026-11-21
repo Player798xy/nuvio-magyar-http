@@ -6577,6 +6577,16 @@ const ALL_CHANNELS = [
 const CHANNELS_BY_ID = new Map(ALL_CHANNELS.map(ch => [ch.id, ch]));
 const CHANNELS_BY_NUM_ID = new Map(ALL_CHANNELS.map(ch => [ch.channelId, ch]));
 
+/** Rebuilds the id lookups after a catalog push/hot-swap. */
+function rebuildChannelIndexes() {
+  CHANNELS_BY_ID.clear();
+  CHANNELS_BY_NUM_ID.clear();
+  for (const channel of ALL_CHANNELS) {
+    CHANNELS_BY_ID.set(channel.id, channel);
+    CHANNELS_BY_NUM_ID.set(channel.channelId, channel);
+  }
+}
+
 function normalize(str) {
   return (str || '')
     .toLowerCase()
@@ -6592,7 +6602,10 @@ function normalize(str) {
  */
 function getOnlineStreamChannels(catalogId, query = '', hostUrl = HOST_URL) {
   let list = ALL_CHANNELS;
-  if (catalogId && catalogId !== 'all') {
+  if (catalogId === 'sk-live-tv') {
+    // Combined Slovak catalog used by the addon manifest.
+    list = ALL_CHANNELS.filter(ch => String(ch.category || '').startsWith('sk-'));
+  } else if (catalogId && catalogId !== 'all') {
     list = list.filter(ch => ch.category === catalogId);
   }
   if (query) {
@@ -6641,6 +6654,8 @@ function getOnlineStreamMeta(id, arg2 = 'movie', arg3 = null) {
       id: ch.id,
       type: type || 'movie',
       name: ch.name,
+      category: ch.category,
+      ...(ch.epgId ? { epgId: ch.epgId } : {}),
       poster: `${cleanHost}/tv-posters/${ch.channelId}.png`,
       background: `${cleanHost}/tv-backgrounds/${ch.channelId}.png`,
       logo: `${cleanHost}/tv-logos/${ch.channelId}.png`,
@@ -7068,6 +7083,7 @@ function applyRuntimeCatalog(channels, categories) {
 
   ALL_CHANNELS.length = 0;
   ALL_CHANNELS.push(...channels);
+  rebuildChannelIndexes();
   return true;
 }
 
@@ -7077,6 +7093,7 @@ function applyRuntimeCatalog(channels, categories) {
 const { SK_CHANNELS, SK_CATEGORIES } = require('./slovak');
 ONLINESTREAM_CATEGORIES.push(...SK_CATEGORIES);
 ALL_CHANNELS.push(...SK_CHANNELS);
+rebuildChannelIndexes();
 
 module.exports = {
   ONLINESTREAM_CATEGORIES,
