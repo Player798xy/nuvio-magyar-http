@@ -276,6 +276,7 @@ A futó szerver **12 óránként automatikusan letölti** a `public/tv-channels.
 - A ciklus állítható: `TV_CATALOG_SYNC_MS` (alap: 12 óra), a forrás felülírható: `TV_CATALOG_URL` (vesszővel elválasztott URL lista). Forknál állítsd be: `GIT_OWNER`, `GIT_REPO`, `GIT_BRANCH` (alap: `nairdam88`, `nuvio-magyar-http`, `main`), a publikus hostot pedig: `PUBLIC_BASE_URL`. EPG proxynál: `EPG_PROXY_URL` (opcionális), újrapróbálkozás: `EPG_RETRY_MS` (alap: 5 perc), szlovák EPG feed: `EPG_SK_URL` / `EPG_SK_RETRY_MS`.
 - A webes néző jobb oldali panelján látszik: `Git szinkron: aktív · 14:20 · 162 csatorna / 12h`.
 - A szinkron elsőként a **GitHub Contents API**-t kéri le (nincs CDN-késés friss push után), majd a raw / jsDelivr a tartalék. A néző is a szerver `/api/tv/channels` végpontját tölti be először, így új csatorna azonnal látszik.
+- A snapshot **automatikusan frissül** a `Refresh TV catalog snapshots` GitHub Action segítségével: `main`-re push esetén (ha katalógus/scraper/overlay változik), illetve naponta 04:17-kor (tükör-próbával együtt) lefuttatja a `npm run assets`-t, és commitolja a `public/` + `data/streams.refresh.json` változásokat. A futó szerver ezt legkésőbb 12 órán belül (vagy `?force=1`-gyel azonnal) veszi át.
 
 ### 🔄 Tükör-frissítés (`npm run streams:refresh`)
 

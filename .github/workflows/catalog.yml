@@ -1,0 +1,71 @@
+name: Refresh TV catalog snapshots
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "src/scrapers/onlinestream.js"
+      - "src/scrapers/slovak.js"
+      - "src/scrapers/mediaklikk.js"
+      - "src/local_channels.js"
+      - "src/stream_overlay.js"
+      - "src/tv_channels.js"
+      - "src/playlists.js"
+      - "src/tv_profiles.js"
+      - "scripts/generate_playlists.js"
+      - "scripts/generate_tv_channels.js"
+      - "data/channels.local.*"
+      - "data/streams.refresh.json"
+  schedule:
+    # Daily mirror refresh + snapshot regeneration (04:17 UTC).
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+    inputs:
+      refresh_streams:
+        description: "Probe and refresh live stream URLs (slow, HU+SK)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog-refresh
+  cancel-in-progress: true
+
+jobs:
+  refresh:
+    name: Regenerate snapshot & playlists
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Refresh playable stream mirrors
+        if: github.event_name == 'schedule' || inputs.refresh_streams
+        run: |
+          npm run streams:refresh -- --country=HU,SK || echo "stream refresh failed, keeping previous overlay"
+
+      - name: Regenerate channel snapshot + playlists
+        run: npm run assets
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- public data/streams.refresh.json; then
+            echo "No catalog changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public data/streams.refresh.json
+          git commit -m "chore(catalog): refresh TV snapshot + playlists [skip ci]"
+          git push
