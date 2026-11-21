@@ -323,6 +323,54 @@ https://5cd03f21c7193.streamlock.net/volgyhidtv/mediakft/playlist.m3u8
 http://79.120.178.90:1935/williams/williamstv/playlist.m3u8
 #EXTINF:-1 tvg-id="9851" tvg-name="Zuglo TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9851.png" group-title="📍 Élő TV: Helyi & Városi TV-k",Zuglo TV
 https://cloudfront44.lexanetwork.com:1344/freerelay/zuglotv.sdp/playlist.m3u8
+#EXTINF:-1 tvg-id="sk-jednotka" tvg-name="Jednotka" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-jednotka.png" group-title="🇸🇰 Szlovák TV: Főadók",Jednotka
+https://m3m8.gradetv.net/api/s/Jednotka.sk%3ASD%3Ahb21e051cc8bccc9157ac89c92e905bc3.m3u8
+#EXTINF:-1 tvg-id="sk-stvr-24" tvg-name="STVR :24" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-stvr-24.png" group-title="🇸🇰 Szlovák TV: Főadók",STVR :24
+https://m3m8.gradetv.net/api/s/24.sk%3ASD%3Ah883101a4a4e1135611997789650bcaf3.m3u8
+#EXTINF:-1 tvg-id="sk-markiza" tvg-name="Markíza" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-markiza.png" group-title="🇸🇰 Szlovák TV: Főadók",Markíza
+https://cdnsk003.panaccess.com/local/Markiza/index.m3u8
+#EXTINF:-1 tvg-id="sk-markiza-plus1" tvg-name="Markíza +1" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-markiza-plus1.png" group-title="🇸🇰 Szlovák TV: Főadók",Markíza +1
+https://m3m8.gradetv.net/api/s/MarkizaPlus1.sk%3ASD%3Ahd9850659d347fdfdee104823f2c068e6.m3u8
+#EXTINF:-1 tvg-id="sk-ta3" tvg-name="TA3" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-ta3.png" group-title="🇸🇰 Szlovák TV: Főadók",TA3
+https://m3m8.gradetv.net/api/s/TA3.sk%3Afree-tv%3A446.m3u8
+#EXTINF:-1 tvg-id="sk-tv-lux" tvg-name="TV Lux" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv-lux.png" group-title="🇸🇰 Szlovák TV: Főadók",TV Lux
+https://m3m8.gradetv.net/api/s/TVLux.sk%3ASD%3A15679.m3u8
+#EXTINF:-1 tvg-id="sk-tv8" tvg-name="TV8" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv8.png" group-title="🇸🇰 Szlovák TV: Főadók",TV8
+https://m3m8.gradetv.net/api/s/TV8.sk%3ASD%3A15330.m3u8
+#EXTINF:-1 tvg-id="sk-tv9" tvg-name="TV9" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv9.png" group-title="🇸🇰 Szlovák TV: Főadók",TV9
+https://m3m8.gradetv.net/api/s/TV9.sk%3ASD%3A15339.m3u8
+#EXTINF:-1 tvg-id="sk-senzi" tvg-name="Senzi" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-senzi.png" group-title="🇸🇰 Szlovák TV: Főadók",Senzi
+https://m3m8.gradetv.net/api/s/Senzi.sk%3ASD%3A13236.m3u8
+#EXTINF:-1 tvg-id="sk-haha" tvg-name="HAHA TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-haha.png" group-title="🇸🇰 Szlovák TV: Főadók",HAHA TV
+https://m3m8.gradetv.net/api/s/HAHATV.sk%3ASD%3A7151.m3u8
+#EXTINF:-1 tvg-id="sk-arena-sport-1" tvg-name="Arena Sport 1" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-arena-sport-1.png" group-title="🇸🇰 Szlovák TV: Sport",Arena Sport 1
+https://m3m8.gradetv.net/api/s/ArenaSport1.sk%3ASD%3Ahe9999dab9c7ec91b71cfc533d7acb8dc.m3u8
+#EXTINF:-1 tvg-id="sk-arena-sport-2" tvg-name="Arena Sport 2" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-arena-sport-2.png" group-title="🇸🇰 Szlovák TV: Sport",Arena Sport 2
+https://m3m8.gradetv.net/api/s/ArenaSport2.sk%3ASD%3Ahb1605f5f6baf5599a349ab0fde68fb6f.m3u8
+#EXTINF:-1 tvg-id="sk-stvr-sport" tvg-name="STVR Šport" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-stvr-sport.png" group-title="🇸🇰 Szlovák TV: Sport",STVR Šport
+https://m3m8.gradetv.net/api/s/Sport.sk%3ASD%3Ah6093db6655a1d328e20ef122d01a87d2.m3u8
+#EXTINF:-1 tvg-id="sk-prima" tvg-name="Prima SK" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-prima.png" group-title="🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás",Prima SK
+https://m3m8.gradetv.net/api/s/PrimaSK.sk%3AHD%3Ah0f61eb2ed898968291557b0aeb571a64.m3u8
+#EXTINF:-1 tvg-id="sk-prima-cool" tvg-name="Prima Cool SK" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-prima-cool.png" group-title="🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás",Prima Cool SK
+https://m3m8.gradetv.net/api/s/PrimaCoolSK.sk%3ASD%3Ahbdb7c53836abecebf4939e8e40000cfa.m3u8
+#EXTINF:-1 tvg-id="sk-prima-krimi" tvg-name="Prima Krimi SK" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-prima-krimi.png" group-title="🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás",Prima Krimi SK
+https://m3m8.gradetv.net/api/s/PrimaKrimiSK.sk%3AHD%3Ah955bcc98a6d7207cb4d27ff11602ae5a.m3u8
+#EXTINF:-1 tvg-id="sk-prima-love" tvg-name="Prima Love SK" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-prima-love.png" group-title="🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás",Prima Love SK
+https://m3m8.gradetv.net/api/s/PrimaloveSK.sk%3ASD%3Ah62c34bcdb06c3b8ef9b8fbd64bb6860b.m3u8
+#EXTINF:-1 tvg-id="sk-ducktv" tvg-name="ducktv" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-ducktv.png" group-title="🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás",ducktv
+https://m3m8.gradetv.net/api/s/ducktv.sk%3AHD%3A5858.m3u8
+#EXTINF:-1 tvg-id="sk-ducktv-plus" tvg-name="ducktv PLUS" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-ducktv-plus.png" group-title="🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás",ducktv PLUS
+https://m3m8.gradetv.net/api/s/ducktvPLUS.sk%3ASD%3A5863.m3u8
+#EXTINF:-1 tvg-id="sk-lifetv" tvg-name="LifeTv" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-lifetv.png" group-title="🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás",LifeTv
+https://m3m8.gradetv.net/api/s/LifeTv.sk%3ASD%3A8631.m3u8
+#EXTINF:-1 tvg-id="sk-turbo-tv" tvg-name="Turbo TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-turbo-tv.png" group-title="🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás",Turbo TV
+https://m3m8.gradetv.net/api/s/TurboTV.sk%3ASD%3A15221.m3u8
+#EXTINF:-1 tvg-id="sk-tv-central" tvg-name="TV Central" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv-central.png" group-title="🇸🇰 Szlovák TV: Helyi & Regionális",TV Central
+https://m3m8.gradetv.net/api/s/TVCentral.sk%3ASD%3A15495.m3u8
+#EXTINF:-1 tvg-id="sk-tv-panorama" tvg-name="TV Panorama" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv-panorama.png" group-title="🇸🇰 Szlovák TV: Helyi & Regionális",TV Panorama
+https://m3m8.gradetv.net/api/s/TVPanorama.sk%3ASD%3A15802.m3u8
+#EXTINF:-1 tvg-id="sk-mtr" tvg-name="MTR" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-mtr.png" group-title="🇸🇰 Szlovák TV: Helyi & Regionális",MTR
+https://m3m8.gradetv.net/api/s/MTR.sk%3ASD%3A9484.m3u8
 #EXTINF:-1 tvg-id="6141" tvg-name="RTL" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/6141.png" group-title="Összes",RTL
 http://88.212.7.14/live/test_rtl_klub_hungary_1200_atk/playlist.m3u8
 #EXTINF:-1 tvg-id="6143" tvg-name="TV2" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/6143.png" group-title="Összes",TV2
@@ -647,3 +695,51 @@ https://5cd03f21c7193.streamlock.net/volgyhidtv/mediakft/playlist.m3u8
 http://79.120.178.90:1935/williams/williamstv/playlist.m3u8
 #EXTINF:-1 tvg-id="9851" tvg-name="Zuglo TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9851.png" group-title="Összes",Zuglo TV
 https://cloudfront44.lexanetwork.com:1344/freerelay/zuglotv.sdp/playlist.m3u8
+#EXTINF:-1 tvg-id="sk-jednotka" tvg-name="Jednotka" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-jednotka.png" group-title="Összes",Jednotka
+https://m3m8.gradetv.net/api/s/Jednotka.sk%3ASD%3Ahb21e051cc8bccc9157ac89c92e905bc3.m3u8
+#EXTINF:-1 tvg-id="sk-stvr-24" tvg-name="STVR :24" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-stvr-24.png" group-title="Összes",STVR :24
+https://m3m8.gradetv.net/api/s/24.sk%3ASD%3Ah883101a4a4e1135611997789650bcaf3.m3u8
+#EXTINF:-1 tvg-id="sk-markiza" tvg-name="Markíza" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-markiza.png" group-title="Összes",Markíza
+https://cdnsk003.panaccess.com/local/Markiza/index.m3u8
+#EXTINF:-1 tvg-id="sk-markiza-plus1" tvg-name="Markíza +1" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-markiza-plus1.png" group-title="Összes",Markíza +1
+https://m3m8.gradetv.net/api/s/MarkizaPlus1.sk%3ASD%3Ahd9850659d347fdfdee104823f2c068e6.m3u8
+#EXTINF:-1 tvg-id="sk-ta3" tvg-name="TA3" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-ta3.png" group-title="Összes",TA3
+https://m3m8.gradetv.net/api/s/TA3.sk%3Afree-tv%3A446.m3u8
+#EXTINF:-1 tvg-id="sk-tv-lux" tvg-name="TV Lux" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv-lux.png" group-title="Összes",TV Lux
+https://m3m8.gradetv.net/api/s/TVLux.sk%3ASD%3A15679.m3u8
+#EXTINF:-1 tvg-id="sk-tv8" tvg-name="TV8" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv8.png" group-title="Összes",TV8
+https://m3m8.gradetv.net/api/s/TV8.sk%3ASD%3A15330.m3u8
+#EXTINF:-1 tvg-id="sk-tv9" tvg-name="TV9" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv9.png" group-title="Összes",TV9
+https://m3m8.gradetv.net/api/s/TV9.sk%3ASD%3A15339.m3u8
+#EXTINF:-1 tvg-id="sk-senzi" tvg-name="Senzi" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-senzi.png" group-title="Összes",Senzi
+https://m3m8.gradetv.net/api/s/Senzi.sk%3ASD%3A13236.m3u8
+#EXTINF:-1 tvg-id="sk-haha" tvg-name="HAHA TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-haha.png" group-title="Összes",HAHA TV
+https://m3m8.gradetv.net/api/s/HAHATV.sk%3ASD%3A7151.m3u8
+#EXTINF:-1 tvg-id="sk-arena-sport-1" tvg-name="Arena Sport 1" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-arena-sport-1.png" group-title="Összes",Arena Sport 1
+https://m3m8.gradetv.net/api/s/ArenaSport1.sk%3ASD%3Ahe9999dab9c7ec91b71cfc533d7acb8dc.m3u8
+#EXTINF:-1 tvg-id="sk-arena-sport-2" tvg-name="Arena Sport 2" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-arena-sport-2.png" group-title="Összes",Arena Sport 2
+https://m3m8.gradetv.net/api/s/ArenaSport2.sk%3ASD%3Ahb1605f5f6baf5599a349ab0fde68fb6f.m3u8
+#EXTINF:-1 tvg-id="sk-stvr-sport" tvg-name="STVR Šport" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-stvr-sport.png" group-title="Összes",STVR Šport
+https://m3m8.gradetv.net/api/s/Sport.sk%3ASD%3Ah6093db6655a1d328e20ef122d01a87d2.m3u8
+#EXTINF:-1 tvg-id="sk-prima" tvg-name="Prima SK" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-prima.png" group-title="Összes",Prima SK
+https://m3m8.gradetv.net/api/s/PrimaSK.sk%3AHD%3Ah0f61eb2ed898968291557b0aeb571a64.m3u8
+#EXTINF:-1 tvg-id="sk-prima-cool" tvg-name="Prima Cool SK" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-prima-cool.png" group-title="Összes",Prima Cool SK
+https://m3m8.gradetv.net/api/s/PrimaCoolSK.sk%3ASD%3Ahbdb7c53836abecebf4939e8e40000cfa.m3u8
+#EXTINF:-1 tvg-id="sk-prima-krimi" tvg-name="Prima Krimi SK" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-prima-krimi.png" group-title="Összes",Prima Krimi SK
+https://m3m8.gradetv.net/api/s/PrimaKrimiSK.sk%3AHD%3Ah955bcc98a6d7207cb4d27ff11602ae5a.m3u8
+#EXTINF:-1 tvg-id="sk-prima-love" tvg-name="Prima Love SK" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-prima-love.png" group-title="Összes",Prima Love SK
+https://m3m8.gradetv.net/api/s/PrimaloveSK.sk%3ASD%3Ah62c34bcdb06c3b8ef9b8fbd64bb6860b.m3u8
+#EXTINF:-1 tvg-id="sk-ducktv" tvg-name="ducktv" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-ducktv.png" group-title="Összes",ducktv
+https://m3m8.gradetv.net/api/s/ducktv.sk%3AHD%3A5858.m3u8
+#EXTINF:-1 tvg-id="sk-ducktv-plus" tvg-name="ducktv PLUS" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-ducktv-plus.png" group-title="Összes",ducktv PLUS
+https://m3m8.gradetv.net/api/s/ducktvPLUS.sk%3ASD%3A5863.m3u8
+#EXTINF:-1 tvg-id="sk-lifetv" tvg-name="LifeTv" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-lifetv.png" group-title="Összes",LifeTv
+https://m3m8.gradetv.net/api/s/LifeTv.sk%3ASD%3A8631.m3u8
+#EXTINF:-1 tvg-id="sk-turbo-tv" tvg-name="Turbo TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-turbo-tv.png" group-title="Összes",Turbo TV
+https://m3m8.gradetv.net/api/s/TurboTV.sk%3ASD%3A15221.m3u8
+#EXTINF:-1 tvg-id="sk-tv-central" tvg-name="TV Central" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv-central.png" group-title="Összes",TV Central
+https://m3m8.gradetv.net/api/s/TVCentral.sk%3ASD%3A15495.m3u8
+#EXTINF:-1 tvg-id="sk-tv-panorama" tvg-name="TV Panorama" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv-panorama.png" group-title="Összes",TV Panorama
+https://m3m8.gradetv.net/api/s/TVPanorama.sk%3ASD%3A15802.m3u8
+#EXTINF:-1 tvg-id="sk-mtr" tvg-name="MTR" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-mtr.png" group-title="Összes",MTR
+https://m3m8.gradetv.net/api/s/MTR.sk%3ASD%3A9484.m3u8

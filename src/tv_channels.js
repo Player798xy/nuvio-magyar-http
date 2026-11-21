@@ -54,6 +54,7 @@ function buildChannelPayload({ hostUrl = PUBLIC_HOST, categoryFilter = null } = 
       channelId: channel.channelId,
       name: channel.name,
       category: channel.category,
+      ...(channel.epgId ? { epgId: channel.epgId } : {}),
       description: channel.description || '',
       releaseInfo: channel.releaseInfo || '',
       ...channelLogos(channel.channelId, hostUrl),

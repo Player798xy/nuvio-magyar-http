@@ -1,8 +1,8 @@
 {
  "version": "2.7.0",
- "generatedAt": "2026-11-21T22:20:17.493Z",
- "count": 162,
- "mirrorCount": 454,
+ "generatedAt": "2026-11-21T22:47:52.877Z",
+ "count": 186,
+ "mirrorCount": 513,
  "categories": [
   {
    "id": "hu-live-orszagos",
@@ -39,6 +39,30 @@
    "name": "📍 Élő TV: Helyi & Városi TV-k",
    "description": "Magyar városok és térségek működő helyi televíziói fontossági sorrendben: Debrecen, Fehérvár, Nyíregyháza, stb.",
    "count": 68
+  },
+  {
+   "id": "sk-live-hlavne",
+   "name": "🇸🇰 Szlovák TV: Főadók",
+   "description": "Szlovák közszolgálati és kereskedelmi főadók: Jednotka, :24, Markíza, TA3, TV Lux, TV8, TV9, Senzi, stb.",
+   "count": 10
+  },
+  {
+   "id": "sk-live-sport",
+   "name": "🇸🇰 Szlovák TV: Sport",
+   "description": "Szlovák sportcsatornák: Arena Sport 1-2, STVR Šport.",
+   "count": 3
+  },
+  {
+   "id": "sk-live-film",
+   "name": "🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás",
+   "description": "Prima SK csatornák, ducktv gyerekcsatornák, LifeTv, Turbo TV.",
+   "count": 8
+  },
+  {
+   "id": "sk-live-helyi",
+   "name": "🇸🇰 Szlovák TV: Helyi & Regionális",
+   "description": "Szlovák regionális televíziók: TV Central, TV Panorama, MTR.",
+   "count": 3
   }
  ],
  "channels": [
@@ -4414,6 +4438,627 @@
     {
      "url": "https://m3m8.gradetv.net/api/s/ZugloTV.hu%3ASD%3A17198.m3u8",
      "host": "m3m8.gradetv.net",
+     "secure": true
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-jednotka",
+   "channelId": "sk-jednotka",
+   "name": "Jednotka",
+   "category": "sk-live-hlavne",
+   "epgId": "Jednotka.HD.sk",
+   "description": "Szlovákia közszolgálati főadója: hírek, hazai sorozatok, filmek és show-műsorok.",
+   "releaseInfo": "ÉLŐ • Szlovák adó",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-jednotka.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-jednotka.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-jednotka.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Jednotka.sk%3ASD%3Ahb21e051cc8bccc9157ac89c92e905bc3.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "http://88.212.15.50/live/test_jednotka_25p/playlist.m3u8",
+     "host": "88.212.15.50",
+     "secure": false
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-stvr-24",
+   "channelId": "sk-stvr-24",
+   "name": "STVR :24",
+   "category": "sk-live-hlavne",
+   "epgId": ":24.HD.sk",
+   "description": "Az STVR 24 órás hír- és közéleti csatornája.",
+   "releaseInfo": "ÉLŐ • 1080p",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-stvr-24.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-stvr-24.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-stvr-24.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/24.sk%3ASD%3Ah883101a4a4e1135611997789650bcaf3.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "http://88.212.15.50/live/test_trojka_25p/playlist.m3u8",
+     "host": "88.212.15.50",
+     "secure": false
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-markiza",
+   "channelId": "sk-markiza",
+   "name": "Markíza",
+   "category": "sk-live-hlavne",
+   "epgId": "Markíza.HD.sk",
+   "description": "Szlovákia vezető kereskedelmi tévéje: hírek, sorozatok, show-k és filmek.",
+   "releaseInfo": "ÉLŐ • Szlovák adó",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-markiza.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-markiza.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-markiza.png",
+   "mirrors": [
+    {
+     "url": "https://cdnsk003.panaccess.com/local/Markiza/index.m3u8",
+     "host": "cdnsk003.panaccess.com",
+     "secure": true
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-markiza-plus1",
+   "channelId": "sk-markiza-plus1",
+   "name": "Markíza +1",
+   "category": "sk-live-hlavne",
+   "description": "A Markíza egy órával késleltetett adása.",
+   "releaseInfo": "ÉLŐ • Szlovák adó",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-markiza-plus1.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-markiza-plus1.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-markiza-plus1.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/MarkizaPlus1.sk%3ASD%3Ahd9850659d347fdfdee104823f2c068e6.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "http://88.212.7.14/live/test_mpjedna_hevc/playlist.m3u8",
+     "host": "88.212.7.14",
+     "secure": false
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-ta3",
+   "channelId": "sk-ta3",
+   "name": "TA3",
+   "category": "sk-live-hlavne",
+   "epgId": "TA3.HD.sk",
+   "description": "Szlovák hírcsatorna: folyamatos hírek, elemzések és közéleti műsorok.",
+   "releaseInfo": "ÉLŐ • Szlovák adó",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-ta3.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-ta3.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-ta3.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TA3.sk%3Afree-tv%3A446.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "https://sktv.mxnticek.eu/new/stream.php?ch=TA3",
+     "host": "sktv.mxnticek.eu",
+     "secure": true
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-tv-lux",
+   "channelId": "sk-tv-lux",
+   "name": "TV Lux",
+   "category": "sk-live-hlavne",
+   "epgId": "Lux.TV.HD.sk",
+   "description": "Katolikus családi és vallási csatorna.",
+   "releaseInfo": "ÉLŐ • 720p",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-tv-lux.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-tv-lux.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-tv-lux.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TVLux.sk%3ASD%3A15679.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "https://stream.tvlux.sk/luxtv/luxtv-livestream/chunklist_w617812057.m3u8",
+     "host": "stream.tvlux.sk",
+     "secure": true
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TVLux.sk%3ASD%3A15680.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-tv8",
+   "channelId": "sk-tv8",
+   "name": "TV8",
+   "category": "sk-live-hlavne",
+   "description": "Regionális szlovák kereskedelmi csatorna (Nyitra környéke).",
+   "releaseInfo": "ÉLŐ • 576p",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-tv8.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-tv8.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-tv8.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TV8.sk%3ASD%3A15330.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TV8.sk%3ASD%3A15332.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "https://dash3.antik.sk/live/test_osem/playlist.m3u8",
+     "host": "dash3.antik.sk",
+     "secure": true
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TV8.sk%3ASD%3A15331.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "http://109.74.145.11:1935/tv8/mp4:tv8.stream_360p/playlist.m3u8",
+     "host": "109.74.145.11",
+     "secure": false
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-tv9",
+   "channelId": "sk-tv9",
+   "name": "TV9",
+   "category": "sk-live-hlavne",
+   "description": "Regionális szlovák csatorna (Kassa / Košice).",
+   "releaseInfo": "ÉLŐ • Szlovák adó",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-tv9.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-tv9.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-tv9.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TV9.sk%3ASD%3A15339.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "https://dash4.antik.sk/live/test_tv9/playlist.m3u8",
+     "host": "dash4.antik.sk",
+     "secure": true
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-senzi",
+   "channelId": "sk-senzi",
+   "name": "Senzi",
+   "category": "sk-live-hlavne",
+   "epgId": "Senzi.sk",
+   "description": "Szlovák zenei és szórakoztató csatorna.",
+   "releaseInfo": "ÉLŐ • 720p",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-senzi.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-senzi.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-senzi.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Senzi.sk%3ASD%3A13236.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "http://lb.streaming.sk/senzi/stream/playlist.m3u8",
+     "host": "lb.streaming.sk",
+     "secure": false
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-haha",
+   "channelId": "sk-haha",
+   "name": "HAHA TV",
+   "category": "sk-live-hlavne",
+   "description": "Vígjáték- és szórakoztató csatorna.",
+   "releaseInfo": "ÉLŐ • Szlovák adó",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-haha.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-haha.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-haha.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/HAHATV.sk%3ASD%3A7151.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "https://dash3.antik.sk/live/test_haha_tv/playlist.m3u8",
+     "host": "dash3.antik.sk",
+     "secure": true
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-arena-sport-1",
+   "channelId": "sk-arena-sport-1",
+   "name": "Arena Sport 1",
+   "category": "sk-live-sport",
+   "epgId": "Arena.Sport.1.HD.sk",
+   "description": "Szlovák sportcsatorna: élő labdarúgás, jégkorong és tenisz.",
+   "releaseInfo": "ÉLŐ • Szlovák adó",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-arena-sport-1.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-arena-sport-1.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-arena-sport-1.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ArenaSport1.sk%3ASD%3Ahe9999dab9c7ec91b71cfc533d7acb8dc.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "http://88.212.15.50/live/test_arenasport/playlist.m3u8",
+     "host": "88.212.15.50",
+     "secure": false
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-arena-sport-2",
+   "channelId": "sk-arena-sport-2",
+   "name": "Arena Sport 2",
+   "category": "sk-live-sport",
+   "epgId": "Arena.Sport.2.HD.sk",
+   "description": "Az Arena Sport második szlovák sportadója.",
+   "releaseInfo": "ÉLŐ • Szlovák adó",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-arena-sport-2.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-arena-sport-2.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-arena-sport-2.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ArenaSport2.sk%3ASD%3Ahb1605f5f6baf5599a349ab0fde68fb6f.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "http://88.212.15.50/live/test_arenasport_dva/playlist.m3u8",
+     "host": "88.212.15.50",
+     "secure": false
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-stvr-sport",
+   "channelId": "sk-stvr-sport",
+   "name": "STVR Šport",
+   "category": "sk-live-sport",
+   "epgId": ":ŠPORT.HD.sk",
+   "description": "A szlovák közszolgálati sportcsatorna élő közvetítésekkel.",
+   "releaseInfo": "ÉLŐ • 1080p",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-stvr-sport.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-stvr-sport.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-stvr-sport.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Sport.sk%3ASD%3Ah6093db6655a1d328e20ef122d01a87d2.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "http://88.212.15.50/live/test_rtvs_sport_hevc/playlist.m3u8",
+     "host": "88.212.15.50",
+     "secure": false
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-prima",
+   "channelId": "sk-prima",
+   "name": "Prima SK",
+   "category": "sk-live-film",
+   "epgId": "Prima.SK.HD.sk",
+   "description": "Szlovák általános szórakoztató csatorna.",
+   "releaseInfo": "ÉLŐ • Szlovák adó",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-prima.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-prima.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-prima.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/PrimaSK.sk%3AHD%3Ah0f61eb2ed898968291557b0aeb571a64.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "http://88.212.15.50/live/test_prima_plus_25p/playlist.m3u8",
+     "host": "88.212.15.50",
+     "secure": false
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-prima-cool",
+   "channelId": "sk-prima-cool",
+   "name": "Prima Cool SK",
+   "category": "sk-live-film",
+   "epgId": "Prima.COOL.SK.HD.sk",
+   "description": "Fiatalos szórakoztató és sorozatcsatorna.",
+   "releaseInfo": "ÉLŐ • 1080p",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-prima-cool.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-prima-cool.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-prima-cool.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/PrimaCoolSK.sk%3ASD%3Ahbdb7c53836abecebf4939e8e40000cfa.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "http://88.212.15.50/live/prima_cool_avc_25p/playlist.m3u8",
+     "host": "88.212.15.50",
+     "secure": false
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-prima-krimi",
+   "channelId": "sk-prima-krimi",
+   "name": "Prima Krimi SK",
+   "category": "sk-live-film",
+   "epgId": "Prima.Krimi.HD.sk",
+   "description": "Krimi- és nyomozósorozatok.",
+   "releaseInfo": "ÉLŐ • Szlovák adó",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-prima-krimi.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-prima-krimi.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-prima-krimi.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/PrimaKrimiSK.sk%3AHD%3Ah955bcc98a6d7207cb4d27ff11602ae5a.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "http://88.212.15.50/live/prima_krimi_avc_25p/playlist.m3u8",
+     "host": "88.212.15.50",
+     "secure": false
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-prima-love",
+   "channelId": "sk-prima-love",
+   "name": "Prima Love SK",
+   "category": "sk-live-film",
+   "epgId": "Prima.LOVE.SK.HD.sk",
+   "description": "Romantikus filmek és sorozatok.",
+   "releaseInfo": "ÉLŐ • 1080p",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-prima-love.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-prima-love.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-prima-love.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/PrimaloveSK.sk%3ASD%3Ah62c34bcdb06c3b8ef9b8fbd64bb6860b.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "http://88.212.15.50/live/prima_love_avc_25p/playlist.m3u8",
+     "host": "88.212.15.50",
+     "secure": false
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-ducktv",
+   "channelId": "sk-ducktv",
+   "name": "ducktv",
+   "category": "sk-live-film",
+   "epgId": "Duck.TV.HD.sk",
+   "description": "Rajzfilmcsatorna a legkisebbeknek.",
+   "releaseInfo": "ÉLŐ • 720p",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-ducktv.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-ducktv.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-ducktv.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ducktv.sk%3AHD%3A5858.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "https://dash3.antik.sk/live/duck_tv/index.m3u8",
+     "host": "dash3.antik.sk",
+     "secure": true
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ducktv.sk%3ASD%3A5859.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "https://jmp2.uk/stvp-ESBC4700001GR",
+     "host": "jmp2.uk",
+     "secure": true
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ducktv.sk%3ASD%3A5860.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "https://mmm-dk.otteravision.com/DexaYJdJXkLqFxTK_DuckTVHDSAMS/DuckTVHDSAMS.stream/playlist.m3u8",
+     "host": "mmm-dk.otteravision.com",
+     "secure": true
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ducktv.sk%3ASD%3A5861.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ducktv.sk%3ASD%3A5862.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-ducktv-plus",
+   "channelId": "sk-ducktv-plus",
+   "name": "ducktv PLUS",
+   "category": "sk-live-film",
+   "description": "A ducktv kiegészítő gyerekcsatornája.",
+   "releaseInfo": "ÉLŐ • Szlovák adó",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-ducktv-plus.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-ducktv-plus.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-ducktv-plus.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ducktvPLUS.sk%3ASD%3A5863.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "https://dash3.antik.sk/live/test_duck_plus/playlist.m3u8",
+     "host": "dash3.antik.sk",
+     "secure": true
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-lifetv",
+   "channelId": "sk-lifetv",
+   "name": "LifeTv",
+   "category": "sk-live-film",
+   "description": "Életmód, gasztronómia és szabadidő.",
+   "releaseInfo": "ÉLŐ • 1080p",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-lifetv.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-lifetv.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-lifetv.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/LifeTv.sk%3ASD%3A8631.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "https://lifetv.mpks.sk/s.m3u8",
+     "host": "lifetv.mpks.sk",
+     "secure": true
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-turbo-tv",
+   "channelId": "sk-turbo-tv",
+   "name": "Turbo TV",
+   "category": "sk-live-film",
+   "description": "Zenei és szórakoztató csatorna.",
+   "releaseInfo": "ÉLŐ • 1080p",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-turbo-tv.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-turbo-tv.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-turbo-tv.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TurboTV.sk%3ASD%3A15221.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "https://dash3.antik.sk/live/turbo_tv_avc_25p/playlist.m3u8",
+     "host": "dash3.antik.sk",
+     "secure": true
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-tv-central",
+   "channelId": "sk-tv-central",
+   "name": "TV Central",
+   "category": "sk-live-helyi",
+   "description": "Közép-szlovákiai regionális televízió.",
+   "releaseInfo": "ÉLŐ • 540p",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-tv-central.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-tv-central.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-tv-central.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TVCentral.sk%3ASD%3A15495.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "https://arenasportslovakia.ddns.net/hls/cetv2.m3u8",
+     "host": "arenasportslovakia.ddns.net",
+     "secure": true
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TVCentral.sk%3ASD%3A15496.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "https://dash4.antik.sk/live/test_central/playlist.m3u8",
+     "host": "dash4.antik.sk",
+     "secure": true
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-tv-panorama",
+   "channelId": "sk-tv-panorama",
+   "name": "TV Panorama",
+   "category": "sk-live-helyi",
+   "description": "Regionális szlovák televízió.",
+   "releaseInfo": "ÉLŐ • 1080p",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-tv-panorama.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-tv-panorama.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-tv-panorama.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TVPanorama.sk%3ASD%3A15802.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "https://public.live.rebit.tv/live/20750f0b-e12d-4915-a4c3-47c5db9ccbf6/main.m3u8",
+     "host": "public.live.rebit.tv",
+     "secure": true
+    }
+   ]
+  },
+  {
+   "id": "onlinestream-live-sk-mtr",
+   "channelId": "sk-mtr",
+   "name": "MTR",
+   "category": "sk-live-helyi",
+   "description": "Rózsahegyi (Ružomberok) regionális televízió.",
+   "releaseInfo": "ÉLŐ • 1080p",
+   "logo": "https://nuvio-magyar-http.onrender.com/tv-logo/sk-mtr.png",
+   "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-mtr.png",
+   "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-mtr.png",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/MTR.sk%3ASD%3A9484.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "https://cdnsk003.panaccess.com/local/Ruzomberok/index.m3u8",
+     "host": "cdnsk003.panaccess.com",
      "secure": true
     }
    ]

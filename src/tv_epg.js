@@ -11,6 +11,7 @@
 const { createBoundedCache } = require('./cache');
 const { ALL_CHANNELS, ONLINESTREAM_CATEGORIES } = require('./scrapers/onlinestream');
 const { getChannelEpg, getChannelSchedule, prefetchSchedules, getEpgProviderStatus } = require('./epg');
+const { getSkChannelEpg, getSkChannelSchedule, getSkProviderStatus } = require('./epg_sk');
 const { buildXmltv: buildChannelOnlyXmltv } = require('./xtream');
 
 const CHANNEL_CACHE_TTL_MS = 10 * 60 * 1000;
@@ -40,6 +41,11 @@ const xmlState = {
 
 function findChannel(channelId) {
   return ALL_CHANNELS.find(channel => channel.id === channelId || channel.channelId === channelId) || null;
+}
+
+/** Slovak channels use the epg.lat feed instead of port.hu. */
+function isSkChannel(channel) {
+  return Boolean(channel && String(channel.category || '').startsWith('sk-'));
 }
 
 async function mapPool(items, limit, worker) {
@@ -85,7 +91,9 @@ async function getChannelEpgPayload(channelId, { fresh = false } = {}) {
   return channelCache.getOrLoad(cacheKey, async () => {
     let epg = null;
     try {
-      epg = await getChannelEpg(channel.name, channel.id);
+      epg = isSkChannel(channel)
+        ? await getSkChannelEpg(channel.epgId, channel.name)
+        : await getChannelEpg(channel.name, channel.id);
     } catch (e) {}
 
     return {
@@ -115,7 +123,7 @@ async function getCategoryEpg(categoryId = '', { fresh = false } = {}) {
 
   return categoryCache.getOrLoad(cacheKey, async () => {
     const channels = ALL_CHANNELS.filter(channel => !wanted || channel.category === wanted);
-    await prefetchSchedules(channels);
+    await prefetchSchedules(channels.filter(channel => !isSkChannel(channel)));
     const entries = await mapPool(channels, CHANNEL_CONCURRENCY, async (channel) => {
       const payload = await getChannelEpgPayload(channel.channelId).catch(() => null);
       return {
@@ -164,11 +172,13 @@ async function getScheduleGrid(categoryId = '', { hours = 12, fresh = false } = 
 
   return gridCache.getOrLoad(cacheKey, async () => {
     const channels = ALL_CHANNELS.filter(channel => !wanted || channel.category === wanted);
-    await prefetchSchedules(channels);
+    await prefetchSchedules(channels.filter(channel => !isSkChannel(channel)));
     const entries = await mapPool(channels, CHANNEL_CONCURRENCY, async (channel) => {
       let schedule = null;
       try {
-        schedule = await getChannelSchedule(channel.name, channel.id);
+        schedule = isSkChannel(channel)
+          ? await getSkChannelSchedule(channel.epgId, channel.name)
+          : await getChannelSchedule(channel.name, channel.id);
       } catch (e) {}
 
       const programmes = [];
@@ -239,11 +249,13 @@ async function buildXmltv() {
     const fromMs = startedAt - 12 * 3600 * 1000;
     const toMs = startedAt + 36 * 3600 * 1000;
 
-    await prefetchSchedules(channels);
+    await prefetchSchedules(channels.filter(channel => !isSkChannel(channel)));
 
     const schedules = await mapPool(channels, BUILD_CONCURRENCY, async (channel) => {
       try {
-        const schedule = await getChannelSchedule(channel.name, channel.id);
+        const schedule = isSkChannel(channel)
+          ? await getSkChannelSchedule(channel.epgId, channel.name)
+          : await getChannelSchedule(channel.name, channel.id);
         return { channel, schedule };
       } catch (e) {
         return { channel, schedule: null };
@@ -354,7 +366,8 @@ function getXmltvStatus() {
     programmes: xmlState.programmes,
     durationMs: xmlState.durationMs,
     ttlMs: XMLTV_TTL_MS,
-    ...getEpgProviderStatus()
+    ...getEpgProviderStatus(),
+    sk: getSkProviderStatus()
   };
 }
 

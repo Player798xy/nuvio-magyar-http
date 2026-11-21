@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <playlist version="1" xmlns="http://xspf.org/ns/0/">
-  <title>Nuvio Magyar TV - Élő TV Csatornák (162 Adó)</title>
+  <title>Nuvio Magyar TV - Élő TV Csatornák (186 Adó)</title>
   <creator>Nuvio Magyar Streaming Pro</creator>
   <info>https://nuvio-magyar-http.onrender.com</info>
   <trackList>
@@ -3635,6 +3635,478 @@
       <location>https://m3m8.gradetv.net/api/s/ZugloTV.hu%3ASD%3A17198.m3u8</location>
       <image>https://nuvio-magyar-http.onrender.com/tv-logos/9851.png</image>
       <annotation>Zuglo TV helyi és körzeti televízió élő adása.</annotation>
+    </track>
+    <track>
+      <title>Jednotka</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/Jednotka.sk%3ASD%3Ahb21e051cc8bccc9157ac89c92e905bc3.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-jednotka.png</image>
+      <annotation>Szlovákia közszolgálati főadója: hírek, hazai sorozatok, filmek és show-műsorok.</annotation>
+    </track>
+    <track>
+      <title>Jednotka (2)</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>http://88.212.15.50/live/test_jednotka_25p/playlist.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-jednotka.png</image>
+      <annotation>Szlovákia közszolgálati főadója: hírek, hazai sorozatok, filmek és show-műsorok.</annotation>
+    </track>
+    <track>
+      <title>STVR :24</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/24.sk%3ASD%3Ah883101a4a4e1135611997789650bcaf3.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-stvr-24.png</image>
+      <annotation>Az STVR 24 órás hír- és közéleti csatornája.</annotation>
+    </track>
+    <track>
+      <title>STVR :24 (2)</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>http://88.212.15.50/live/test_trojka_25p/playlist.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-stvr-24.png</image>
+      <annotation>Az STVR 24 órás hír- és közéleti csatornája.</annotation>
+    </track>
+    <track>
+      <title>Markíza</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://cdnsk003.panaccess.com/local/Markiza/index.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-markiza.png</image>
+      <annotation>Szlovákia vezető kereskedelmi tévéje: hírek, sorozatok, show-k és filmek.</annotation>
+    </track>
+    <track>
+      <title>Markíza +1</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/MarkizaPlus1.sk%3ASD%3Ahd9850659d347fdfdee104823f2c068e6.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-markiza-plus1.png</image>
+      <annotation>A Markíza egy órával késleltetett adása.</annotation>
+    </track>
+    <track>
+      <title>Markíza +1 (2)</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>http://88.212.7.14/live/test_mpjedna_hevc/playlist.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-markiza-plus1.png</image>
+      <annotation>A Markíza egy órával késleltetett adása.</annotation>
+    </track>
+    <track>
+      <title>TA3</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/TA3.sk%3Afree-tv%3A446.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-ta3.png</image>
+      <annotation>Szlovák hírcsatorna: folyamatos hírek, elemzések és közéleti műsorok.</annotation>
+    </track>
+    <track>
+      <title>TA3 (2)</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://sktv.mxnticek.eu/new/stream.php?ch=TA3</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-ta3.png</image>
+      <annotation>Szlovák hírcsatorna: folyamatos hírek, elemzések és közéleti műsorok.</annotation>
+    </track>
+    <track>
+      <title>TV Lux</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/TVLux.sk%3ASD%3A15679.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv-lux.png</image>
+      <annotation>Katolikus családi és vallási csatorna.</annotation>
+    </track>
+    <track>
+      <title>TV Lux (2)</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://stream.tvlux.sk/luxtv/luxtv-livestream/chunklist_w617812057.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv-lux.png</image>
+      <annotation>Katolikus családi és vallási csatorna.</annotation>
+    </track>
+    <track>
+      <title>TV Lux (3)</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/TVLux.sk%3ASD%3A15680.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv-lux.png</image>
+      <annotation>Katolikus családi és vallási csatorna.</annotation>
+    </track>
+    <track>
+      <title>TV8</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/TV8.sk%3ASD%3A15330.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv8.png</image>
+      <annotation>Regionális szlovák kereskedelmi csatorna (Nyitra környéke).</annotation>
+    </track>
+    <track>
+      <title>TV8 (2)</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/TV8.sk%3ASD%3A15332.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv8.png</image>
+      <annotation>Regionális szlovák kereskedelmi csatorna (Nyitra környéke).</annotation>
+    </track>
+    <track>
+      <title>TV8 (3)</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://dash3.antik.sk/live/test_osem/playlist.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv8.png</image>
+      <annotation>Regionális szlovák kereskedelmi csatorna (Nyitra környéke).</annotation>
+    </track>
+    <track>
+      <title>TV8 (4)</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/TV8.sk%3ASD%3A15331.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv8.png</image>
+      <annotation>Regionális szlovák kereskedelmi csatorna (Nyitra környéke).</annotation>
+    </track>
+    <track>
+      <title>TV8 (5)</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>http://109.74.145.11:1935/tv8/mp4:tv8.stream_360p/playlist.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv8.png</image>
+      <annotation>Regionális szlovák kereskedelmi csatorna (Nyitra környéke).</annotation>
+    </track>
+    <track>
+      <title>TV9</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/TV9.sk%3ASD%3A15339.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv9.png</image>
+      <annotation>Regionális szlovák csatorna (Kassa / Košice).</annotation>
+    </track>
+    <track>
+      <title>TV9 (2)</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://dash4.antik.sk/live/test_tv9/playlist.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv9.png</image>
+      <annotation>Regionális szlovák csatorna (Kassa / Košice).</annotation>
+    </track>
+    <track>
+      <title>Senzi</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/Senzi.sk%3ASD%3A13236.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-senzi.png</image>
+      <annotation>Szlovák zenei és szórakoztató csatorna.</annotation>
+    </track>
+    <track>
+      <title>Senzi (2)</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>http://lb.streaming.sk/senzi/stream/playlist.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-senzi.png</image>
+      <annotation>Szlovák zenei és szórakoztató csatorna.</annotation>
+    </track>
+    <track>
+      <title>HAHA TV</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/HAHATV.sk%3ASD%3A7151.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-haha.png</image>
+      <annotation>Vígjáték- és szórakoztató csatorna.</annotation>
+    </track>
+    <track>
+      <title>HAHA TV (2)</title>
+      <creator>🇸🇰 Szlovák TV: Főadók</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://dash3.antik.sk/live/test_haha_tv/playlist.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-haha.png</image>
+      <annotation>Vígjáték- és szórakoztató csatorna.</annotation>
+    </track>
+    <track>
+      <title>Arena Sport 1</title>
+      <creator>🇸🇰 Szlovák TV: Sport</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/ArenaSport1.sk%3ASD%3Ahe9999dab9c7ec91b71cfc533d7acb8dc.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-arena-sport-1.png</image>
+      <annotation>Szlovák sportcsatorna: élő labdarúgás, jégkorong és tenisz.</annotation>
+    </track>
+    <track>
+      <title>Arena Sport 1 (2)</title>
+      <creator>🇸🇰 Szlovák TV: Sport</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>http://88.212.15.50/live/test_arenasport/playlist.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-arena-sport-1.png</image>
+      <annotation>Szlovák sportcsatorna: élő labdarúgás, jégkorong és tenisz.</annotation>
+    </track>
+    <track>
+      <title>Arena Sport 2</title>
+      <creator>🇸🇰 Szlovák TV: Sport</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/ArenaSport2.sk%3ASD%3Ahb1605f5f6baf5599a349ab0fde68fb6f.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-arena-sport-2.png</image>
+      <annotation>Az Arena Sport második szlovák sportadója.</annotation>
+    </track>
+    <track>
+      <title>Arena Sport 2 (2)</title>
+      <creator>🇸🇰 Szlovák TV: Sport</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>http://88.212.15.50/live/test_arenasport_dva/playlist.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-arena-sport-2.png</image>
+      <annotation>Az Arena Sport második szlovák sportadója.</annotation>
+    </track>
+    <track>
+      <title>STVR Šport</title>
+      <creator>🇸🇰 Szlovák TV: Sport</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/Sport.sk%3ASD%3Ah6093db6655a1d328e20ef122d01a87d2.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-stvr-sport.png</image>
+      <annotation>A szlovák közszolgálati sportcsatorna élő közvetítésekkel.</annotation>
+    </track>
+    <track>
+      <title>STVR Šport (2)</title>
+      <creator>🇸🇰 Szlovák TV: Sport</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>http://88.212.15.50/live/test_rtvs_sport_hevc/playlist.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-stvr-sport.png</image>
+      <annotation>A szlovák közszolgálati sportcsatorna élő közvetítésekkel.</annotation>
+    </track>
+    <track>
+      <title>Prima SK</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/PrimaSK.sk%3AHD%3Ah0f61eb2ed898968291557b0aeb571a64.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-prima.png</image>
+      <annotation>Szlovák általános szórakoztató csatorna.</annotation>
+    </track>
+    <track>
+      <title>Prima SK (2)</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>http://88.212.15.50/live/test_prima_plus_25p/playlist.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-prima.png</image>
+      <annotation>Szlovák általános szórakoztató csatorna.</annotation>
+    </track>
+    <track>
+      <title>Prima Cool SK</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/PrimaCoolSK.sk%3ASD%3Ahbdb7c53836abecebf4939e8e40000cfa.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-prima-cool.png</image>
+      <annotation>Fiatalos szórakoztató és sorozatcsatorna.</annotation>
+    </track>
+    <track>
+      <title>Prima Cool SK (2)</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>http://88.212.15.50/live/prima_cool_avc_25p/playlist.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-prima-cool.png</image>
+      <annotation>Fiatalos szórakoztató és sorozatcsatorna.</annotation>
+    </track>
+    <track>
+      <title>Prima Krimi SK</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/PrimaKrimiSK.sk%3AHD%3Ah955bcc98a6d7207cb4d27ff11602ae5a.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-prima-krimi.png</image>
+      <annotation>Krimi- és nyomozósorozatok.</annotation>
+    </track>
+    <track>
+      <title>Prima Krimi SK (2)</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>http://88.212.15.50/live/prima_krimi_avc_25p/playlist.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-prima-krimi.png</image>
+      <annotation>Krimi- és nyomozósorozatok.</annotation>
+    </track>
+    <track>
+      <title>Prima Love SK</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/PrimaloveSK.sk%3ASD%3Ah62c34bcdb06c3b8ef9b8fbd64bb6860b.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-prima-love.png</image>
+      <annotation>Romantikus filmek és sorozatok.</annotation>
+    </track>
+    <track>
+      <title>Prima Love SK (2)</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>http://88.212.15.50/live/prima_love_avc_25p/playlist.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-prima-love.png</image>
+      <annotation>Romantikus filmek és sorozatok.</annotation>
+    </track>
+    <track>
+      <title>ducktv</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/ducktv.sk%3AHD%3A5858.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-ducktv.png</image>
+      <annotation>Rajzfilmcsatorna a legkisebbeknek.</annotation>
+    </track>
+    <track>
+      <title>ducktv (2)</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://dash3.antik.sk/live/duck_tv/index.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-ducktv.png</image>
+      <annotation>Rajzfilmcsatorna a legkisebbeknek.</annotation>
+    </track>
+    <track>
+      <title>ducktv (3)</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/ducktv.sk%3ASD%3A5859.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-ducktv.png</image>
+      <annotation>Rajzfilmcsatorna a legkisebbeknek.</annotation>
+    </track>
+    <track>
+      <title>ducktv (4)</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://jmp2.uk/stvp-ESBC4700001GR</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-ducktv.png</image>
+      <annotation>Rajzfilmcsatorna a legkisebbeknek.</annotation>
+    </track>
+    <track>
+      <title>ducktv (5)</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/ducktv.sk%3ASD%3A5860.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-ducktv.png</image>
+      <annotation>Rajzfilmcsatorna a legkisebbeknek.</annotation>
+    </track>
+    <track>
+      <title>ducktv (6)</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://mmm-dk.otteravision.com/DexaYJdJXkLqFxTK_DuckTVHDSAMS/DuckTVHDSAMS.stream/playlist.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-ducktv.png</image>
+      <annotation>Rajzfilmcsatorna a legkisebbeknek.</annotation>
+    </track>
+    <track>
+      <title>ducktv (7)</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/ducktv.sk%3ASD%3A5861.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-ducktv.png</image>
+      <annotation>Rajzfilmcsatorna a legkisebbeknek.</annotation>
+    </track>
+    <track>
+      <title>ducktv (8)</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/ducktv.sk%3ASD%3A5862.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-ducktv.png</image>
+      <annotation>Rajzfilmcsatorna a legkisebbeknek.</annotation>
+    </track>
+    <track>
+      <title>ducktv PLUS</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/ducktvPLUS.sk%3ASD%3A5863.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-ducktv-plus.png</image>
+      <annotation>A ducktv kiegészítő gyerekcsatornája.</annotation>
+    </track>
+    <track>
+      <title>ducktv PLUS (2)</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://dash3.antik.sk/live/test_duck_plus/playlist.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-ducktv-plus.png</image>
+      <annotation>A ducktv kiegészítő gyerekcsatornája.</annotation>
+    </track>
+    <track>
+      <title>LifeTv</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/LifeTv.sk%3ASD%3A8631.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-lifetv.png</image>
+      <annotation>Életmód, gasztronómia és szabadidő.</annotation>
+    </track>
+    <track>
+      <title>LifeTv (2)</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://lifetv.mpks.sk/s.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-lifetv.png</image>
+      <annotation>Életmód, gasztronómia és szabadidő.</annotation>
+    </track>
+    <track>
+      <title>Turbo TV</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/TurboTV.sk%3ASD%3A15221.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-turbo-tv.png</image>
+      <annotation>Zenei és szórakoztató csatorna.</annotation>
+    </track>
+    <track>
+      <title>Turbo TV (2)</title>
+      <creator>🇸🇰 Szlovák TV: Film · Gyerek · Szórakozás</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://dash3.antik.sk/live/turbo_tv_avc_25p/playlist.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-turbo-tv.png</image>
+      <annotation>Zenei és szórakoztató csatorna.</annotation>
+    </track>
+    <track>
+      <title>TV Central</title>
+      <creator>🇸🇰 Szlovák TV: Helyi &amp; Regionális</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/TVCentral.sk%3ASD%3A15495.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv-central.png</image>
+      <annotation>Közép-szlovákiai regionális televízió.</annotation>
+    </track>
+    <track>
+      <title>TV Central (2)</title>
+      <creator>🇸🇰 Szlovák TV: Helyi &amp; Regionális</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://arenasportslovakia.ddns.net/hls/cetv2.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv-central.png</image>
+      <annotation>Közép-szlovákiai regionális televízió.</annotation>
+    </track>
+    <track>
+      <title>TV Central (3)</title>
+      <creator>🇸🇰 Szlovák TV: Helyi &amp; Regionális</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/TVCentral.sk%3ASD%3A15496.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv-central.png</image>
+      <annotation>Közép-szlovákiai regionális televízió.</annotation>
+    </track>
+    <track>
+      <title>TV Central (4)</title>
+      <creator>🇸🇰 Szlovák TV: Helyi &amp; Regionális</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://dash4.antik.sk/live/test_central/playlist.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv-central.png</image>
+      <annotation>Közép-szlovákiai regionális televízió.</annotation>
+    </track>
+    <track>
+      <title>TV Panorama</title>
+      <creator>🇸🇰 Szlovák TV: Helyi &amp; Regionális</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/TVPanorama.sk%3ASD%3A15802.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv-panorama.png</image>
+      <annotation>Regionális szlovák televízió.</annotation>
+    </track>
+    <track>
+      <title>TV Panorama (2)</title>
+      <creator>🇸🇰 Szlovák TV: Helyi &amp; Regionális</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://public.live.rebit.tv/live/20750f0b-e12d-4915-a4c3-47c5db9ccbf6/main.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-tv-panorama.png</image>
+      <annotation>Regionális szlovák televízió.</annotation>
+    </track>
+    <track>
+      <title>MTR</title>
+      <creator>🇸🇰 Szlovák TV: Helyi &amp; Regionális</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://m3m8.gradetv.net/api/s/MTR.sk%3ASD%3A9484.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-mtr.png</image>
+      <annotation>Rózsahegyi (Ružomberok) regionális televízió.</annotation>
+    </track>
+    <track>
+      <title>MTR (2)</title>
+      <creator>🇸🇰 Szlovák TV: Helyi &amp; Regionális</creator>
+      <album>Nuvio Magyar TV</album>
+      <location>https://cdnsk003.panaccess.com/local/Ruzomberok/index.m3u8</location>
+      <image>https://nuvio-magyar-http.onrender.com/tv-logos/sk-mtr.png</image>
+      <annotation>Rózsahegyi (Ružomberok) regionális televízió.</annotation>
     </track>
   </trackList>
 </playlist>

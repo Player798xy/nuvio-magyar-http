@@ -41,6 +41,7 @@
     relayBtn: $('relayBtn'), fullscreenBtn: $('fullscreenBtn'), mirrorStrip: $('mirrorStrip'),
     playerStatus: $('playerStatus'), playerStatusText: $('playerStatusText'),
     grid: $('grid'), gridEmpty: $('gridEmpty'), gridCount: $('gridCount'), tabHint: $('tabHint'),
+    m3uCount: $('m3uCount'), m3uMirrorCount: $('m3uMirrorCount'), heroCount: $('heroCount'),
     epgBar: $('epgBar'), epgNowTitle: $('epgNowTitle'), epgNowTime: $('epgNowTime'), epgProgress: $('epgProgress'),
     epgNextTitle: $('epgNextTitle'), epgNextTime: $('epgNextTime'), epgNone: $('epgNone'),
     epgList: $('epgList'), epgGrid: $('epgGrid'), epgGridWrap: $('epgGridWrap'), epgWindow: $('epgWindow'),
@@ -196,6 +197,9 @@
     renderSyncStatus(data.sync);
 
     el.gridCount.textContent = String(data.count);
+    if (el.m3uCount) el.m3uCount.textContent = String(data.count);
+    if (el.m3uMirrorCount) el.m3uMirrorCount.textContent = String(data.mirrorCount || 0);
+    if (el.heroCount) el.heroCount.textContent = String(data.count);
 
     renderCategories();
     renderGrid();
@@ -697,10 +701,12 @@
   async function describeEpgStatus() {
     try {
       const status = await fetchJson(`${BASE_PREFIX}/api/tv/epg/status`, 8000);
+      const sk = String(state.category || '').startsWith('sk-');
+      const info = sk && status.sk ? status.sk : status;
       const parts = [];
-      if (status.lastError) parts.push(`port.hu: ${status.lastError}`);
-      if (status.retryAt) parts.push(`újra: ${fmtClock(status.retryAt)}`);
-      parts.push(status.proxy ? 'proxy aktív' : 'nincs proxy');
+      if (info.lastError) parts.push(`${sk ? 'epg.lat' : 'port.hu'}: ${info.lastError}`);
+      if (info.retryAt) parts.push(`újra: ${fmtClock(info.retryAt)}`);
+      parts.push(sk ? `${info.programmes || 0} műsor` : (info.proxy ? 'proxy aktív' : 'nincs proxy'));
       return parts.join(' · ');
     } catch (error) {
       return '';
@@ -719,9 +725,10 @@
       return;
     }
     const detail = await describeEpgStatus();
+    const sk = String(state.category || '').startsWith('sk-');
     const head = error
       ? `A műsorújság betöltése nem sikerült: ${error.message}`
-      : `A port.hu műsorforrás nem érhető el a szerverről (${data ? `${Number(data[field]) || 0}/${data.total}` : '0'} csatorna műsorral).`;
+      : `A ${sk ? 'epg.lat' : 'port.hu'} műsorforrás nem érhető el a szerverről (${data ? `${Number(data[field]) || 0}/${data.total}` : '0'} csatorna műsorral).`;
     setEpgNotice(`${head}${detail ? ` · ${detail}` : ''}`);
   }
 

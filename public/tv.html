@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#050505" />
   <title>Magyar TV — Élő IPTV néző és stream státusz</title>
-  <meta name="description" content="162 magyar élő TV csatorna böngészőben, automatikus tükör-váltással, valós idejű stream státusz- és sebességellenőrzéssel." />
+  <meta name="description" content="Magyar és szlovák élő TV csatornák böngészőben, automatikus tükör-váltással, valós idejű stream státusz- és sebességellenőrzéssel." />
   <link rel="canonical" href="https://nuvio-magyar-http.onrender.com/tv" />
   <meta property="og:title" content="Magyar TV — Élő IPTV néző" />
   <meta property="og:description" content="Élő magyar csatornák azonnal, automatikus tartalék tükörrel és élő URL-ellenőrzéssel." />
@@ -37,7 +37,7 @@
       <span aria-hidden="true">▶</span> Élő TV
     </button>
 
-    <button class="btn" id="openGuideBtn" title="Műsorújság mind a 162 csatornához">
+    <button class="btn" id="openGuideBtn" title="Műsorújság mind a 186 csatornához">
       <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M8.5 21h7"/></svg>
       Műsorújság
     </button>
@@ -72,7 +72,7 @@
           <div class="video-empty" id="videoEmpty">
             <div class="glyph" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
             <h2>Válassz csatornát</h2>
-            <p>162 magyar élő adó. Kattints egy csatornára — a lejátszó a legjobb elérhető tükröt választja, és hiba esetén automatikusan továbblép.</p>
+            <p><span id="heroCount">186</span> magyar és szlovák élő adó. Kattints egy csatornára — a lejátszó a legjobb elérhető tükröt választja, és hiba esetén automatikusan továbblép.</p>
           </div>
           <div class="video-badges">
             <span class="badge live idle" id="liveBadge"><i></i> LIVE</span>
@@ -143,8 +143,8 @@
           <summary>IPTV lista · Xtream · VLC / TiviMate</summary>
           <div class="download-body">
             <a class="btn" href="/tv.m3u" download="nuvio-magyar-tv.m3u" style="justify-content:center;border-color:var(--mint-line);color:var(--mint)">M3U · Auto tükör (TiviMate)</a>
-            <a class="btn" href="/playlist.m3u" download="nuvio-magyar-tv.m3u" style="justify-content:center">M3U · 162 csatorna</a>
-            <a class="btn" href="/playlist-all.m3u" download="nuvio-magyar-tv-all-mirrors.m3u" style="justify-content:center">M3U · 454 tükör</a>
+            <a class="btn" href="/playlist.m3u" download="nuvio-magyar-tv.m3u" style="justify-content:center">M3U · <span id="m3uCount">186</span> csatorna</a>
+            <a class="btn" href="/playlist-all.m3u" download="nuvio-magyar-tv-all-mirrors.m3u" style="justify-content:center">M3U · <span id="m3uMirrorCount">513</span> tükör</a>
             <a class="btn" href="/playlist.xspf" download="nuvio-magyar-tv.xspf" style="justify-content:center">XSPF · VLC / Kodi</a>
             <a class="btn" href="/xmltv.php" download="nuvio-magyar-tv-epg.xml" style="justify-content:center">EPG · XMLTV (TiviMate)</a>
             <a class="btn" href="/traffic" style="justify-content:center">📈 Szerver forgalom</a>

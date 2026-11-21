@@ -7071,6 +7071,13 @@ function applyRuntimeCatalog(channels, categories) {
   return true;
 }
 
+// Slovak live TV catalog lives in its own module so the generated Hungarian
+// list stays untouched. Both arrays are mutated in place, so playlists, the
+// viewer, Xtream, the addon and the health probes all see SK channels.
+const { SK_CHANNELS, SK_CATEGORIES } = require('./slovak');
+ONLINESTREAM_CATEGORIES.push(...SK_CATEGORIES);
+ALL_CHANNELS.push(...SK_CHANNELS);
+
 module.exports = {
   ONLINESTREAM_CATEGORIES,
   ALL_CHANNELS,

@@ -3,7 +3,7 @@
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FPlayer798xy%2Fnuvio-magyar-http)
 [![Zero Proxy](https://img.shields.io/badge/Zero_Proxy-0_Bájt_Videó_Forgalom-brightgreen?style=for-the-badge)](#3-miért-zero-proxy-és-okos-vercel-edge-cache)
 [![Magyar Feliratok](https://img.shields.io/badge/Magyar_Feliratok-OpenSubtitles_HU-blue?style=for-the-badge)](#5-magyar-feliratok-és-webes-kapcsoló)
-[![Élő TV](https://img.shields.io/badge/Élő_TV-162_Adó_%2B_EPG-red?style=for-the-badge)](#4-élő-tv-162-magyar-csatorna--valós-idejű-epg)
+[![Élő TV](https://img.shields.io/badge/Élő_TV-186_Adó_%2B_EPG-red?style=for-the-badge)](#4-élő-tv-162-magyar-csatorna--valós-idejű-epg)
 [![Katalógusok](https://img.shields.io/badge/Katalógusok-17_(11_VOD_%2B_6_Élő_TV)-orange?style=for-the-badge)](#7-katalógusok-poszter--forrás-garancia)
 [![Licenc](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
@@ -147,6 +147,21 @@ A kiegészítő **162 ellenőrzött élő magyar televíziócsatornát** szolgá
 
 ---
 
+### 🇸🇰 Szlovák csatornák (24 adó)
+
+A magyar kínálat mellett **24 szlovák adó** is elérhető, négy kategóriában. Csak olyan tükrök kerültek be, amelyek a 2026-11-21-i próbán valódi HLS playlistet adtak:
+
+- **Főadók (10):** Jednotka, STVR :24, Markíza, Markíza +1, TA3, TV Lux, TV8, TV9, Senzi, HAHA TV
+- **Sport (3):** Arena Sport 1–2, STVR Šport
+- **Film · Gyerek · Szórakozás (8):** Prima SK / Cool / Krimi / Love, ducktv, ducktv PLUS, LifeTv, Turbo TV
+- **Helyi & Regionális (3):** TV Central, TV Panorama, MTR
+
+- **Forrás:** GradeTV nyilvános API (`country=SK`), playable-státusz alapján szűrve; a frissítés a `npm run streams:refresh` paranccsal történik.
+- **EPG:** a szlovák műsorújság az `epg.lat` XMLTV feedből jön (`https://epg.lat/files/sk.xml.gz`, ~217 csatorna / ~5 000 műsor, 6 órás cache), a magyar port.hu-tól függetlenül. A feed felülírható: `EPG_SK_URL`.
+- **Nem szerepel:** JOJ, Dvojka, Doma, Dajto — ezekhez nincs nyilvánosan elérhető stream (a GradeTV/iPTV-org sem adja őket), ezért inkább kimaradtak, mint halott kártyaként.
+
+---
+
 ## 🖥️ 4b. Böngészős Élő TV néző & stream ellenőrző (`/tv`)
 
 Nyisd meg: **`https://nuvio-magyar-http.onrender.com/tv`** — a teljes 162 csatornás kínálat közvetlenül a böngészőben, telepítés nélkül.
@@ -258,7 +273,7 @@ A futó szerver **12 óránként automatikusan letölti** a `public/tv-channels.
 - Új csatorna hozzáadása: `ALL_CHANNELS` szerkesztés → `npm run assets` → commit + push → a futó szerver legkésőbb 12 órán belül (vagy a következő kérésnél, ha elavult) felveszi, **újradeploy nélkül**.
 - Azonnali kényszerítés: `GET /api/tv/sync?force=1`; állapot: `GET /api/tv/sync` (forrás, utolsó sync, csatornaszám, hiba).
 - Hibatűrés: hibás/üres letöltés esetén a korábbi lista marad (a kódban lévő katalógus a visszaállítási alap), a health cache-ek automatikusan ürülnek frissítéskor.
-- A ciklus állítható: `TV_CATALOG_SYNC_MS` (alap: 12 óra), a forrás felülírható: `TV_CATALOG_URL` (vesszővel elválasztott URL lista). Forknál állítsd be: `GIT_OWNER`, `GIT_REPO`, `GIT_BRANCH` (alap: `nairdam88`, `nuvio-magyar-http`, `main`), a publikus hostot pedig: `PUBLIC_BASE_URL`. EPG proxynál: `EPG_PROXY_URL` (opcionális), újrapróbálkozás: `EPG_RETRY_MS` (alap: 5 perc).
+- A ciklus állítható: `TV_CATALOG_SYNC_MS` (alap: 12 óra), a forrás felülírható: `TV_CATALOG_URL` (vesszővel elválasztott URL lista). Forknál állítsd be: `GIT_OWNER`, `GIT_REPO`, `GIT_BRANCH` (alap: `nairdam88`, `nuvio-magyar-http`, `main`), a publikus hostot pedig: `PUBLIC_BASE_URL`. EPG proxynál: `EPG_PROXY_URL` (opcionális), újrapróbálkozás: `EPG_RETRY_MS` (alap: 5 perc), szlovák EPG feed: `EPG_SK_URL` / `EPG_SK_RETRY_MS`.
 - A webes néző jobb oldali panelján látszik: `Git szinkron: aktív · 14:20 · 162 csatorna / 12h`.
 
 A letöltési/Xtream kártya a csatornalista alatt, összecsukható blokkban van (nincs jobb oldali sáv), és tartalmazza az **EPG · XMLTV** letöltést, valamint a **📋 EPG URL másolása** gombot (`<host>/xmltv.php` — ezt kell a TiviMate EPG-forrás mezőjébe illeszteni). Fejlesztői fájlok: `public/tv.html`, `public/tv-app.css`, `public/tv-app.js`, `public/traffic.*`, `public/profile.*`, `src/tv_health.js`, `src/tv_relay.js`, `src/tv_channels.js`, `src/tv_profiles.js`, `src/tv_epg.js`, `src/local_channels.js`, `src/traffic.js`, `src/xtream.js`. A Git-snapshot frissítése: `npm run assets`.
