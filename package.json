@@ -9,6 +9,7 @@
     "test": "node scripts/verify.js",
     "playlists": "node scripts/generate_playlists.js",
     "channels": "node scripts/generate_tv_channels.js",
+    "streams:refresh": "node scripts/refresh_streams.js",
     "assets": "node scripts/generate_playlists.js && node scripts/generate_tv_channels.js"
   },
   "dependencies": {

@@ -13,12 +13,21 @@ const {
   applyRuntimeCatalog
 } = require('./scrapers/onlinestream');
 const { ensureLoaded, mergeWithLocals, getLocalSummary, getLocalChannels, getLocalSignature } = require('./local_channels');
+const {
+  ensureLoaded: ensureStreamOverlay,
+  applyOverlay,
+  getOverlaySignature,
+  getOverlaySummary
+} = require('./stream_overlay');
 
 const GIT_OWNER = String(process.env.GIT_OWNER || 'nairdam88').trim();
 const GIT_REPO = String(process.env.GIT_REPO || 'nuvio-magyar-http').trim();
 const GIT_BRANCH = String(process.env.GIT_BRANCH || 'main').trim();
 
 const DEFAULT_SOURCES = [
+  // The contents API is not behind the raw CDN, so a fresh push is visible
+  // immediately (raw/jsDelivr can serve a stale edge copy for minutes).
+  `https://api.github.com/repos/${GIT_OWNER}/${GIT_REPO}/contents/public/tv-channels.json?ref=${GIT_BRANCH}`,
   `https://raw.githubusercontent.com/${GIT_OWNER}/${GIT_REPO}/${GIT_BRANCH}/public/tv-channels.json`,
   `https://cdn.jsdelivr.net/gh/${GIT_OWNER}/${GIT_REPO}@${GIT_BRANCH}/public/tv-channels.json`
 ];
@@ -47,6 +56,7 @@ const state = {
   baseCategories: CODE_CATALOG.categories.map(category => ({ ...category })),
   localCount: 0,
   appliedLocalSignature: null,
+  appliedOverlaySignature: null,
   lastSyncAt: 0,
   lastAttemptAt: 0,
   source: 'code',
@@ -70,10 +80,20 @@ async function fetchSnapshot(url) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
-    const response = await fetch(url, {
+    // GitHub raw / jsDelivr cache the file for a few minutes after a push.
+    // A unique query string makes the CDN hand out the fresh catalog instead of
+    // the previous one (which would silently drop newly added channels).
+    let target = url;
+    try {
+      const parsed = new URL(url);
+      parsed.searchParams.set('ts', String(Date.now()));
+      target = parsed.toString();
+    } catch (e) {}
+
+    const response = await fetch(target, {
       headers: {
         'User-Agent': USER_AGENT,
-        Accept: 'application/json',
+        Accept: 'application/vnd.github.raw+json, application/json',
         'Cache-Control': 'no-cache'
       },
       redirect: 'follow',
@@ -149,6 +169,7 @@ function normalizeChannel(raw) {
     channelId,
     name,
     category: String(raw.category || '').trim(),
+    ...(raw.epgId ? { epgId: String(raw.epgId).trim() } : {}),
     type: 'movie',
     year: raw.releaseInfo || 'ÉLŐ',
     releaseInfo: raw.releaseInfo || 'ÉLŐ',
@@ -236,17 +257,23 @@ function invalidateCaches() {
 
 function refreshLocalOverlay({ force = false } = {}) {
   const changed = ensureLoaded({ force });
+  ensureStreamOverlay();
   const signature = getLocalSignature();
+  const overlaySignature = getOverlaySignature();
   // Re-merging invalidates the health caches, so only do it when something actually changed.
-  if (!force && !changed && signature === state.appliedLocalSignature) return false;
+  if (!force && !changed && signature === state.appliedLocalSignature && overlaySignature === state.appliedOverlaySignature) {
+    return false;
+  }
 
   const local = getLocalChannels();
   const merged = mergeWithLocals(state.baseChannels, state.baseCategories, local);
-  applyRuntimeCatalog(merged.channels, merged.categories);
+  const overlaid = applyOverlay(merged.channels);
+  applyRuntimeCatalog(overlaid, merged.categories);
   state.appliedLocalSignature = signature;
+  state.appliedOverlaySignature = overlaySignature;
   state.localCount = local.channels.length;
-  state.count = merged.channels.length;
-  state.mirrorCount = merged.channels.reduce((sum, channel) => sum + (channel.streams || []).length, 0);
+  state.count = overlaid.length;
+  state.mirrorCount = overlaid.reduce((sum, channel) => sum + (channel.streams || []).length, 0);
   invalidateCaches();
   return true;
 }
@@ -357,6 +384,7 @@ function getSyncStatus() {
     mirrorCount: state.mirrorCount,
     skipped: state.skipped,
     local: getLocalSummary(),
+    streams: getOverlaySummary(),
     inFlight: Boolean(state.inFlight)
   };
 }

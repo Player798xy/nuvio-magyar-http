@@ -1,8 +1,8 @@
 {
  "version": "2.7.0",
- "generatedAt": "2026-11-21T22:47:52.877Z",
+ "generatedAt": "2026-11-21T22:58:07.615Z",
  "count": 186,
- "mirrorCount": 513,
+ "mirrorCount": 515,
  "categories": [
   {
    "id": "hu-live-orszagos",
@@ -4478,6 +4478,16 @@
    "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/sk-stvr-24.png",
    "background": "https://nuvio-magyar-http.onrender.com/tv-background/sk-stvr-24.png",
    "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/RTVS24.sk%3Afree-tv%3A444.m3u8",
+     "host": "m3m8.gradetv.net",
+     "secure": true
+    },
+    {
+     "url": "https://sktv.mxnticek.eu/new/stream.php?ch=STVR%20%3A24",
+     "host": "sktv.mxnticek.eu",
+     "secure": true
+    },
     {
      "url": "https://m3m8.gradetv.net/api/s/24.sk%3ASD%3Ah883101a4a4e1135611997789650bcaf3.m3u8",
      "host": "m3m8.gradetv.net",

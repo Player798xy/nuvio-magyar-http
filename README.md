@@ -166,7 +166,7 @@ A magyar kínálat mellett **24 szlovák adó** is elérhető, négy kategóriá
 
 Nyisd meg: **`https://nuvio-magyar-http.onrender.com/tv`** — a teljes 162 csatornás kínálat közvetlenül a böngészőben, telepítés nélkül.
 
-- **Csatornalista Git-ről:** a néző a `public/tv-channels.json`-t tölti be GitHub raw / jsDelivr forrásból (mindig a repó aktuális `main` állapota), és ha az nem érhető el, a szerver `/api/tv/channels` végpontjára esik vissza. A fejléc mutatja az aktív forrást és a lista generálási idejét. A snapshot a repóban van (`npm run assets` után commit + push), ezért a raw/jsDelivr URL nem 404-el.
+- **Csatornalista:** a néző elsőként a szerver `/api/tv/channels` végpontjáról tölti be a listát (ezt a 12 órás Git-sync hot-swapeli, így sosem elavult), majd GitHub raw / jsDelivr következik statikus tartalékként. A fejléc mutatja az aktív forrást és a lista generálási idejét. A snapshot a repóban van (`npm run assets` után commit + push).
 - **Automatikus tükör-váltás:** ha egy stream nem indul vagy 12 másodpercnél tovább megakad, a lejátszó magától a következő tükörre vált (max. 12 URL / csatorna), és a tükör-sávban jelöli a hibás szervereket. A váltás hibajelzésre történik, nem folyamatos háttér-próbálkozásra.
 - **Célzott stream-ellenőrzés (csak igény szerint):** nincs automatikus, katalógus-szintű pásztázás — kizárólag a kiválasztott csatorna tükröződnek a mérése (TTFB, buffer, Mbps, CORS, felvétel), illetve a szerveroldali tükör-feloldás fut lejátszáskor. Végpontok: `/api/tv/health/:channelId`, `/api/tv/check?url=…`.
 - **Relay mód (opcionális, alapból KI):** csak CORS-tiltott vagy HTTPS oldalon nem játszható `http://` tükrökhöz; ilyenkor a szerver játssza át a playlistet és a szegmenseket (`/api/tv/relay.m3u8`, `/api/tv/relay/segment`). Sávszélességet fogyaszt, ezért nem alapértelmezett.
@@ -275,6 +275,16 @@ A futó szerver **12 óránként automatikusan letölti** a `public/tv-channels.
 - Hibatűrés: hibás/üres letöltés esetén a korábbi lista marad (a kódban lévő katalógus a visszaállítási alap), a health cache-ek automatikusan ürülnek frissítéskor.
 - A ciklus állítható: `TV_CATALOG_SYNC_MS` (alap: 12 óra), a forrás felülírható: `TV_CATALOG_URL` (vesszővel elválasztott URL lista). Forknál állítsd be: `GIT_OWNER`, `GIT_REPO`, `GIT_BRANCH` (alap: `nairdam88`, `nuvio-magyar-http`, `main`), a publikus hostot pedig: `PUBLIC_BASE_URL`. EPG proxynál: `EPG_PROXY_URL` (opcionális), újrapróbálkozás: `EPG_RETRY_MS` (alap: 5 perc), szlovák EPG feed: `EPG_SK_URL` / `EPG_SK_RETRY_MS`.
 - A webes néző jobb oldali panelján látszik: `Git szinkron: aktív · 14:20 · 162 csatorna / 12h`.
+- A szinkron elsőként a **GitHub Contents API**-t kéri le (nincs CDN-késés friss push után), majd a raw / jsDelivr a tartalék. A néző is a szerver `/api/tv/channels` végpontját tölti be először, így új csatorna azonnal látszik.
+
+### 🔄 Tükör-frissítés (`npm run streams:refresh`)
+
+A katalógus nevei/kategóriái/leírásai kézzel karbantartottak; a stream URL-ek viszont elavulnak. Erre való az overlay:
+
+- `npm run streams:refresh -- --country=SK` (vagy `--country=HU,SK`, illetve `--dry-run`) lekéri a GradeTV nyilvános API-t, **minden URL-t letesztel** (HTTP 200 + valódi `#EXTM3U`), és csak a működő tükröket írja a `data/streams.refresh.json` fájlba.
+- A szerver ezt az overlay-t induláskor, fájlváltozáskor és minden Git-szinkron után rámergeli a katalógusra (max. 12 tükör/csatorna, dedupe). A statikus M3U/XSPF és a Git-snapshot is tartalmazza (`npm run assets`).
+- Commitold a `data/streams.refresh.json`-t (és a generált `public/` fájlokat); a heti futtatás így kis, áttekinthető diffet ad.
+
 
 A letöltési/Xtream kártya a csatornalista alatt, összecsukható blokkban van (nincs jobb oldali sáv), és tartalmazza az **EPG · XMLTV** letöltést, valamint a **📋 EPG URL másolása** gombot (`<host>/xmltv.php` — ezt kell a TiviMate EPG-forrás mezőjébe illeszteni). Fejlesztői fájlok: `public/tv.html`, `public/tv-app.css`, `public/tv-app.js`, `public/traffic.*`, `public/profile.*`, `src/tv_health.js`, `src/tv_relay.js`, `src/tv_channels.js`, `src/tv_profiles.js`, `src/tv_epg.js`, `src/local_channels.js`, `src/traffic.js`, `src/xtream.js`. A Git-snapshot frissítése: `npm run assets`.
 

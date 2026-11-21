@@ -14,6 +14,13 @@
 const fs = require('fs');
 const path = require('path');
 const { buildM3u, buildXspf } = require('../src/playlists');
+const { ALL_CHANNELS } = require('../src/scrapers/onlinestream');
+const { applyOverlay } = require('../src/stream_overlay');
+
+// Refreshed mirrors (data/streams.refresh.json) must land in the static copies too.
+const overlaidChannels = applyOverlay(ALL_CHANNELS);
+ALL_CHANNELS.length = 0;
+ALL_CHANNELS.push(...overlaidChannels);
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 const HOST_URL = String(process.env.PUBLIC_BASE_URL || 'https://nuvio-magyar-http.onrender.com').replace(/\/+$/, '');

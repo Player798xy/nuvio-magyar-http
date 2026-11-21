@@ -912,8 +912,12 @@ https://m3m8.gradetv.net/api/s/Jednotka.sk%3ASD%3Ahb21e051cc8bccc9157ac89c92e905
 #EXTINF:-1 tvg-id="sk-jednotka" tvg-name="Jednotka (2)" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-jednotka.png" group-title="🇸🇰 Szlovák TV: Főadók",Jednotka (2)
 http://88.212.15.50/live/test_jednotka_25p/playlist.m3u8
 #EXTINF:-1 tvg-id="sk-stvr-24" tvg-name="STVR :24" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-stvr-24.png" group-title="🇸🇰 Szlovák TV: Főadók",STVR :24
-https://m3m8.gradetv.net/api/s/24.sk%3ASD%3Ah883101a4a4e1135611997789650bcaf3.m3u8
+https://m3m8.gradetv.net/api/s/RTVS24.sk%3Afree-tv%3A444.m3u8
 #EXTINF:-1 tvg-id="sk-stvr-24" tvg-name="STVR :24 (2)" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-stvr-24.png" group-title="🇸🇰 Szlovák TV: Főadók",STVR :24 (2)
+https://sktv.mxnticek.eu/new/stream.php?ch=STVR%20%3A24
+#EXTINF:-1 tvg-id="sk-stvr-24" tvg-name="STVR :24 (3)" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-stvr-24.png" group-title="🇸🇰 Szlovák TV: Főadók",STVR :24 (3)
+https://m3m8.gradetv.net/api/s/24.sk%3ASD%3Ah883101a4a4e1135611997789650bcaf3.m3u8
+#EXTINF:-1 tvg-id="sk-stvr-24" tvg-name="STVR :24 (4)" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-stvr-24.png" group-title="🇸🇰 Szlovák TV: Főadók",STVR :24 (4)
 http://88.212.15.50/live/test_trojka_25p/playlist.m3u8
 #EXTINF:-1 tvg-id="sk-markiza" tvg-name="Markíza" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-markiza.png" group-title="🇸🇰 Szlovák TV: Főadók",Markíza
 https://cdnsk003.panaccess.com/local/Markiza/index.m3u8
@@ -1938,8 +1942,12 @@ https://m3m8.gradetv.net/api/s/Jednotka.sk%3ASD%3Ahb21e051cc8bccc9157ac89c92e905
 #EXTINF:-1 tvg-id="sk-jednotka" tvg-name="Jednotka (2)" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-jednotka.png" group-title="Összes",Jednotka (2)
 http://88.212.15.50/live/test_jednotka_25p/playlist.m3u8
 #EXTINF:-1 tvg-id="sk-stvr-24" tvg-name="STVR :24" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-stvr-24.png" group-title="Összes",STVR :24
-https://m3m8.gradetv.net/api/s/24.sk%3ASD%3Ah883101a4a4e1135611997789650bcaf3.m3u8
+https://m3m8.gradetv.net/api/s/RTVS24.sk%3Afree-tv%3A444.m3u8
 #EXTINF:-1 tvg-id="sk-stvr-24" tvg-name="STVR :24 (2)" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-stvr-24.png" group-title="Összes",STVR :24 (2)
+https://sktv.mxnticek.eu/new/stream.php?ch=STVR%20%3A24
+#EXTINF:-1 tvg-id="sk-stvr-24" tvg-name="STVR :24 (3)" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-stvr-24.png" group-title="Összes",STVR :24 (3)
+https://m3m8.gradetv.net/api/s/24.sk%3ASD%3Ah883101a4a4e1135611997789650bcaf3.m3u8
+#EXTINF:-1 tvg-id="sk-stvr-24" tvg-name="STVR :24 (4)" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-stvr-24.png" group-title="Összes",STVR :24 (4)
 http://88.212.15.50/live/test_trojka_25p/playlist.m3u8
 #EXTINF:-1 tvg-id="sk-markiza" tvg-name="Markíza" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-markiza.png" group-title="Összes",Markíza
 https://cdnsk003.panaccess.com/local/Markiza/index.m3u8

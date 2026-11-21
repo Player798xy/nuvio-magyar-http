@@ -326,7 +326,7 @@ https://cloudfront44.lexanetwork.com:1344/freerelay/zuglotv.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="sk-jednotka" tvg-name="Jednotka" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-jednotka.png" group-title="🇸🇰 Szlovák TV: Főadók",Jednotka
 https://m3m8.gradetv.net/api/s/Jednotka.sk%3ASD%3Ahb21e051cc8bccc9157ac89c92e905bc3.m3u8
 #EXTINF:-1 tvg-id="sk-stvr-24" tvg-name="STVR :24" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-stvr-24.png" group-title="🇸🇰 Szlovák TV: Főadók",STVR :24
-https://m3m8.gradetv.net/api/s/24.sk%3ASD%3Ah883101a4a4e1135611997789650bcaf3.m3u8
+https://m3m8.gradetv.net/api/s/RTVS24.sk%3Afree-tv%3A444.m3u8
 #EXTINF:-1 tvg-id="sk-markiza" tvg-name="Markíza" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-markiza.png" group-title="🇸🇰 Szlovák TV: Főadók",Markíza
 https://cdnsk003.panaccess.com/local/Markiza/index.m3u8
 #EXTINF:-1 tvg-id="sk-markiza-plus1" tvg-name="Markíza +1" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-markiza-plus1.png" group-title="🇸🇰 Szlovák TV: Főadók",Markíza +1
@@ -698,7 +698,7 @@ https://cloudfront44.lexanetwork.com:1344/freerelay/zuglotv.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="sk-jednotka" tvg-name="Jednotka" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-jednotka.png" group-title="Összes",Jednotka
 https://m3m8.gradetv.net/api/s/Jednotka.sk%3ASD%3Ahb21e051cc8bccc9157ac89c92e905bc3.m3u8
 #EXTINF:-1 tvg-id="sk-stvr-24" tvg-name="STVR :24" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-stvr-24.png" group-title="Összes",STVR :24
-https://m3m8.gradetv.net/api/s/24.sk%3ASD%3Ah883101a4a4e1135611997789650bcaf3.m3u8
+https://m3m8.gradetv.net/api/s/RTVS24.sk%3Afree-tv%3A444.m3u8
 #EXTINF:-1 tvg-id="sk-markiza" tvg-name="Markíza" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-markiza.png" group-title="Összes",Markíza
 https://cdnsk003.panaccess.com/local/Markiza/index.m3u8
 #EXTINF:-1 tvg-id="sk-markiza-plus1" tvg-name="Markíza +1" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/sk-markiza-plus1.png" group-title="Összes",Markíza +1

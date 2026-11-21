@@ -1,0 +1,533 @@
+{
+ "generatedAt": "2026-11-21T22:56:57.189Z",
+ "sources": [
+  "gradetv.net"
+ ],
+ "countries": [
+  "SK"
+ ],
+ "channels": {
+  "sk-stvr-24": {
+   "name": "STVR :24",
+   "source": "RTVS24.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/RTVS24.sk%3Afree-tv%3A444.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://sktv.mxnticek.eu/new/stream.php?ch=STVR%20%3A24",
+     "host": "sktv.mxnticek.eu",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "sk-arena-sport-1": {
+   "name": "Arena Sport 1",
+   "source": "ArenaSport1.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ArenaSport1.sk%3ASD%3Ahe9999dab9c7ec91b71cfc533d7acb8dc.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.15.50/live/test_arenasport/playlist.m3u8",
+     "host": "88.212.15.50",
+     "quality": "",
+     "needsHeaders": true
+    }
+   ]
+  },
+  "sk-arena-sport-2": {
+   "name": "Arena Sport 2",
+   "source": "ArenaSport2.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ArenaSport2.sk%3ASD%3Ahb1605f5f6baf5599a349ab0fde68fb6f.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.15.50/live/test_arenasport_dva/playlist.m3u8",
+     "host": "88.212.15.50",
+     "quality": "",
+     "needsHeaders": true
+    }
+   ]
+  },
+  "sk-haha": {
+   "name": "HAHA TV",
+   "source": "HAHATV.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/HAHATV.sk%3ASD%3A7151.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://dash3.antik.sk/live/test_haha_tv/playlist.m3u8",
+     "host": "dash3.antik.sk",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "sk-jednotka": {
+   "name": "Jednotka",
+   "source": "Jednotka.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Jednotka.sk%3ASD%3Ahb21e051cc8bccc9157ac89c92e905bc3.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://88.212.15.50/live/test_jednotka_25p/playlist.m3u8",
+     "host": "88.212.15.50",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "sk-lifetv": {
+   "name": "LifeTv",
+   "source": "LifeTv.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/LifeTv.sk%3ASD%3A8631.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://lifetv.mpks.sk/s.m3u8",
+     "host": "lifetv.mpks.sk",
+     "quality": "1080p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "sk-mtr": {
+   "name": "MTR",
+   "source": "MTR.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/MTR.sk%3ASD%3A9484.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cdnsk003.panaccess.com/local/Ruzomberok/index.m3u8",
+     "host": "cdnsk003.panaccess.com",
+     "quality": "1080p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "sk-markiza-plus1": {
+   "name": "Markíza +1",
+   "source": "MarkizaPlus1.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/MarkizaPlus1.sk%3ASD%3Ahd9850659d347fdfdee104823f2c068e6.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://88.212.7.14/live/test_mpjedna_hevc/playlist.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "sk-markiza": {
+   "name": "Markíza",
+   "source": "Markiza.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://cdnsk003.panaccess.com/local/Markiza/index.m3u8",
+     "host": "cdnsk003.panaccess.com",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "sk-prima-cool": {
+   "name": "Prima Cool SK",
+   "source": "PrimaCoolSK.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/PrimaCoolSK.sk%3ASD%3Ahbdb7c53836abecebf4939e8e40000cfa.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://88.212.15.50/live/prima_cool_avc_25p/playlist.m3u8",
+     "host": "88.212.15.50",
+     "quality": "1080p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "sk-prima-krimi": {
+   "name": "Prima Krimi SK",
+   "source": "PrimaKrimiSK.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/PrimaKrimiSK.sk%3AHD%3Ah955bcc98a6d7207cb4d27ff11602ae5a.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.15.50/live/prima_krimi_avc_25p/playlist.m3u8",
+     "host": "88.212.15.50",
+     "quality": "",
+     "needsHeaders": true
+    }
+   ]
+  },
+  "sk-prima": {
+   "name": "Prima SK",
+   "source": "PrimaSK.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/PrimaSK.sk%3AHD%3Ah0f61eb2ed898968291557b0aeb571a64.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.15.50/live/test_prima_plus_25p/playlist.m3u8",
+     "host": "88.212.15.50",
+     "quality": "",
+     "needsHeaders": true
+    }
+   ]
+  },
+  "sk-prima-love": {
+   "name": "Prima Love SK",
+   "source": "PrimaloveSK.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/PrimaloveSK.sk%3ASD%3Ah62c34bcdb06c3b8ef9b8fbd64bb6860b.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.15.50/live/prima_love_avc_25p/playlist.m3u8",
+     "host": "88.212.15.50",
+     "quality": "1080p",
+     "needsHeaders": true
+    }
+   ]
+  },
+  "sk-senzi": {
+   "name": "Senzi",
+   "source": "Senzi.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Senzi.sk%3ASD%3A13236.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://lb.streaming.sk/senzi/stream/playlist.m3u8",
+     "host": "lb.streaming.sk",
+     "quality": "720p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "sk-stvr-sport": {
+   "name": "STVR Šport",
+   "source": "Sport.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Sport.sk%3ASD%3Ah6093db6655a1d328e20ef122d01a87d2.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://88.212.15.50/live/test_rtvs_sport_hevc/playlist.m3u8",
+     "host": "88.212.15.50",
+     "quality": "1080p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "sk-ta3": {
+   "name": "TA3",
+   "source": "TA3.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TA3.sk%3Afree-tv%3A446.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://sktv.mxnticek.eu/new/stream.php?ch=TA3",
+     "host": "sktv.mxnticek.eu",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "sk-tv-central": {
+   "name": "TV Central",
+   "source": "TVCentral.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TVCentral.sk%3ASD%3A15495.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "540p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://arenasportslovakia.ddns.net/hls/cetv2.m3u8",
+     "host": "arenasportslovakia.ddns.net",
+     "quality": "540p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TVCentral.sk%3ASD%3A15496.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "540p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://dash4.antik.sk/live/test_central/playlist.m3u8",
+     "host": "dash4.antik.sk",
+     "quality": "540p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "sk-tv-lux": {
+   "name": "TV Lux",
+   "source": "TVLux.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TVLux.sk%3ASD%3A15679.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://stream.tvlux.sk/luxtv/luxtv-livestream/chunklist_w617812057.m3u8",
+     "host": "stream.tvlux.sk",
+     "quality": "720p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TVLux.sk%3ASD%3A15680.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "sk-tv-panorama": {
+   "name": "TV Panorama",
+   "source": "TVPanorama.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TVPanorama.sk%3ASD%3A15802.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://public.live.rebit.tv/live/20750f0b-e12d-4915-a4c3-47c5db9ccbf6/main.m3u8",
+     "host": "public.live.rebit.tv",
+     "quality": "1080p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "sk-tv8": {
+   "name": "TV8",
+   "source": "TV8.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TV8.sk%3ASD%3A15330.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "576p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TV8.sk%3ASD%3A15331.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "360p",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://109.74.145.11:1935/tv8/mp4:tv8.stream_360p/playlist.m3u8",
+     "host": "109.74.145.11",
+     "quality": "360p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TV8.sk%3ASD%3A15332.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "576p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://dash3.antik.sk/live/test_osem/playlist.m3u8",
+     "host": "dash3.antik.sk",
+     "quality": "576p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "sk-tv9": {
+   "name": "TV9",
+   "source": "TV9.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TV9.sk%3ASD%3A15339.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://dash4.antik.sk/live/test_tv9/playlist.m3u8",
+     "host": "dash4.antik.sk",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "sk-turbo-tv": {
+   "name": "Turbo TV",
+   "source": "TurboTV.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TurboTV.sk%3ASD%3A15221.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://dash3.antik.sk/live/turbo_tv_avc_25p/playlist.m3u8",
+     "host": "dash3.antik.sk",
+     "quality": "1080p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "sk-ducktv": {
+   "name": "ducktv",
+   "source": "ducktv.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ducktv.sk%3AHD%3A5858.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://dash3.antik.sk/live/duck_tv/index.m3u8",
+     "host": "dash3.antik.sk",
+     "quality": "720p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ducktv.sk%3ASD%3A5859.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://jmp2.uk/stvp-ESBC4700001GR",
+     "host": "jmp2.uk",
+     "quality": "720p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ducktv.sk%3ASD%3A5860.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://mmm-dk.otteravision.com/DexaYJdJXkLqFxTK_DuckTVHDSAMS/DuckTVHDSAMS.stream/playlist.m3u8",
+     "host": "mmm-dk.otteravision.com",
+     "quality": "720p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ducktv.sk%3ASD%3A5861.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ducktv.sk%3ASD%3A5862.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "sk-ducktv-plus": {
+   "name": "ducktv PLUS",
+   "source": "ducktvPLUS.sk",
+   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ducktvPLUS.sk%3ASD%3A5863.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://dash3.antik.sk/live/test_duck_plus/playlist.m3u8",
+     "host": "dash3.antik.sk",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  }
+ }
+}

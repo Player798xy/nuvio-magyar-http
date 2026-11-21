@@ -14,6 +14,7 @@ const path = require('path');
 const { buildChannelPayload } = require('../src/tv_channels');
 const { ALL_CHANNELS, ONLINESTREAM_CATEGORIES, applyRuntimeCatalog } = require('../src/scrapers/onlinestream');
 const { ensureLoaded, mergeWithLocals, getLocalChannels } = require('../src/local_channels');
+const { applyOverlay } = require('../src/stream_overlay');
 
 // Local hand-added channels (data/channels.local.*) must end up in the Git snapshot too.
 ensureLoaded({ force: true });
@@ -23,6 +24,11 @@ if (local.channels.length) {
   applyRuntimeCatalog(merged.channels, merged.categories);
   console.log(`+ ${local.channels.length} helyi csatorna a snapshotban`);
 }
+
+// Refreshed mirrors (data/streams.refresh.json) are merged on top.
+const overlaidChannels = applyOverlay(ALL_CHANNELS);
+ALL_CHANNELS.length = 0;
+ALL_CHANNELS.push(...overlaidChannels);
 
 const outputPath = path.join(__dirname, '..', 'public', 'tv-channels.json');
 const payload = buildChannelPayload();

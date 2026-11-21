@@ -22,9 +22,11 @@
   }
 
   const GIT_SOURCES = [
+    // The server catalog is authoritative and hot-swapped by the 12 h Git sync,
+    // so it is never stale. The raw/jsDelivr copies stay as static fallbacks.
+    { id: 'local', name: 'Szerver', url: `${BASE_PREFIX}/api/tv/channels` },
     { id: 'github', name: 'GitHub', url: 'https://raw.githubusercontent.com/nairdam88/nuvio-magyar-http/main/public/tv-channels.json' },
-    { id: 'jsdelivr', name: 'jsDelivr', url: 'https://cdn.jsdelivr.net/gh/nairdam88/nuvio-magyar-http@main/public/tv-channels.json' },
-    { id: 'local', name: 'Szerver', url: `${BASE_PREFIX}/api/tv/channels` }
+    { id: 'jsdelivr', name: 'jsDelivr', url: 'https://cdn.jsdelivr.net/gh/nairdam88/nuvio-magyar-http@main/public/tv-channels.json' }
   ];
 
   const STALL_TIMEOUT_MS = 12000;
