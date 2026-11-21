@@ -81,15 +81,21 @@ function ensureLoaded({ force = false } = {}) {
 
   try {
     const parsed = JSON.parse(scan.text);
-    const channels = new Map();
+      const channels = new Map();
     for (const [channelId, entry] of Object.entries(parsed.channels || {})) {
       const mirrors = normalizeMirrors(entry && entry.mirrors);
-      if (!channelId || !mirrors.length) continue;
+      const blocked = new Set(
+        (Array.isArray(entry && entry.blocked) ? entry.blocked : [])
+          .map(item => String((typeof item === 'string' ? item : item && item.url) || '').trim())
+          .filter(Boolean)
+      );
+      if (!channelId || (!mirrors.length && !blocked.size)) continue;
       channels.set(channelId, {
         name: String(entry.name || ''),
         source: String(entry.source || ''),
         checkedAt: entry.checkedAt || null,
-        mirrors
+        mirrors,
+        blocked
       });
     }
     state.channels = channels;
@@ -117,10 +123,11 @@ function applyOverlay(channels) {
     const overlay = state.channels.get(channel.channelId);
     if (!overlay) return channel;
 
-    const existing = Array.isArray(channel.streams) ? channel.streams : [];
+    const existing = (Array.isArray(channel.streams) ? channel.streams : [])
+      .filter(stream => !(stream && overlay.blocked.has(stream.url)));
     const seen = new Set(existing.map(stream => stream && stream.url).filter(Boolean));
     const extra = overlay.mirrors.filter(mirror => !seen.has(mirror.url));
-    if (!extra.length) return channel;
+    if (!extra.length && existing.length === (channel.streams || []).length) return channel;
 
     const prepended = extra.map((mirror, index) => ({
       sub_idx: index + 1,
@@ -150,6 +157,7 @@ function getOverlaySummary() {
     file: path.basename(state.file || overlayFile()),
     channels: state.channels.size,
     mirrors: Array.from(state.channels.values()).reduce((sum, entry) => sum + entry.mirrors.length, 0),
+    blocked: Array.from(state.channels.values()).reduce((sum, entry) => sum + entry.blocked.size, 0),
     generatedAt: state.generatedAt,
     sources: state.sources,
     error: state.error

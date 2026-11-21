@@ -276,13 +276,14 @@ A futó szerver **12 óránként automatikusan letölti** a `public/tv-channels.
 - A ciklus állítható: `TV_CATALOG_SYNC_MS` (alap: 12 óra), a forrás felülírható: `TV_CATALOG_URL` (vesszővel elválasztott URL lista). Forknál állítsd be: `GIT_OWNER`, `GIT_REPO`, `GIT_BRANCH` (alap: `nairdam88`, `nuvio-magyar-http`, `main`), a publikus hostot pedig: `PUBLIC_BASE_URL`. EPG proxynál: `EPG_PROXY_URL` (opcionális), újrapróbálkozás: `EPG_RETRY_MS` (alap: 5 perc), szlovák EPG feed: `EPG_SK_URL` / `EPG_SK_RETRY_MS`.
 - A webes néző jobb oldali panelján látszik: `Git szinkron: aktív · 14:20 · 162 csatorna / 12h`.
 - A szinkron elsőként a **GitHub Contents API**-t kéri le (nincs CDN-késés friss push után), majd a raw / jsDelivr a tartalék. A néző is a szerver `/api/tv/channels` végpontját tölti be először, így új csatorna azonnal látszik.
-- A snapshot **automatikusan frissül** a `Refresh TV catalog snapshots` GitHub Action segítségével: `main`-re push esetén (ha katalógus/scraper/overlay változik), illetve naponta 04:17-kor (tükör-próbával együtt) lefuttatja a `npm run assets`-t, és commitolja a `public/` + `data/streams.refresh.json` változásokat. A futó szerver ezt legkésőbb 12 órán belül (vagy `?force=1`-gyel azonnal) veszi át.
+- A snapshot **build artifact**: `npm run assets` generálja újra; a futó szerver a Git-változást induláskor, 12 óránként (vagy `?force=1`-gyel azonnal) veszi át. GitHub Actions nélkül a commit/push kézi — ha a kódban változik a katalógus, futtasd az `npm run assets`-t commit előtt, különben a Gitben lévő lista elavult marad.
 
 ### 🔄 Tükör-frissítés (`npm run streams:refresh`)
 
 A katalógus nevei/kategóriái/leírásai kézzel karbantartottak; a stream URL-ek viszont elavulnak. Erre való az overlay:
 
 - `npm run streams:refresh -- --country=SK` (vagy `--country=HU,SK`, illetve `--dry-run`) lekéri a GradeTV nyilvános API-t, **minden URL-t letesztel** (HTTP 200 + valódi `#EXTM3U`), és csak a működő tükröket írja a `data/streams.refresh.json` fájlba.
+- `--prune`: a katalógusban lévő, egyértelműen halott URL-eket (HTTP 404/410, DNS-hiba, connection refused) `blocked` listára teszi, és a szerver ezeket kiszűri a tükrök közül. A geo-védett (403), rate-limitelt (429), timeoutos vagy 5xx válaszokat **nem** törli, mert egy másik országból működhetnek — a következő futás újra próbálja.
 - A szerver ezt az overlay-t induláskor, fájlváltozáskor és minden Git-szinkron után rámergeli a katalógusra (max. 12 tükör/csatorna, dedupe). A statikus M3U/XSPF és a Git-snapshot is tartalmazza (`npm run assets`).
 - Commitold a `data/streams.refresh.json`-t (és a generált `public/` fájlokat); a heti futtatás így kis, áttekinthető diffet ad.
 

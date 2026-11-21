@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-21T22:56:57.189Z",
+ "generatedAt": "2026-11-21T23:18:03.525Z",
  "sources": [
   "gradetv.net"
  ],
@@ -9,9 +9,21 @@
  "channels": {
   "sk-stvr-24": {
    "name": "STVR :24",
-   "source": "RTVS24.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "source": "24.sk",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/24.sk%3ASD%3Ah883101a4a4e1135611997789650bcaf3.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://88.212.15.50/live/test_trojka_25p/playlist.m3u8",
+     "host": "88.212.15.50",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
     {
      "url": "https://m3m8.gradetv.net/api/s/RTVS24.sk%3Afree-tv%3A444.m3u8",
      "host": "m3m8.gradetv.net",
@@ -29,7 +41,7 @@
   "sk-arena-sport-1": {
    "name": "Arena Sport 1",
    "source": "ArenaSport1.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/ArenaSport1.sk%3ASD%3Ahe9999dab9c7ec91b71cfc533d7acb8dc.m3u8",
@@ -48,7 +60,7 @@
   "sk-arena-sport-2": {
    "name": "Arena Sport 2",
    "source": "ArenaSport2.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/ArenaSport2.sk%3ASD%3Ahb1605f5f6baf5599a349ab0fde68fb6f.m3u8",
@@ -67,7 +79,7 @@
   "sk-haha": {
    "name": "HAHA TV",
    "source": "HAHATV.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/HAHATV.sk%3ASD%3A7151.m3u8",
@@ -86,7 +98,7 @@
   "sk-jednotka": {
    "name": "Jednotka",
    "source": "Jednotka.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/Jednotka.sk%3ASD%3Ahb21e051cc8bccc9157ac89c92e905bc3.m3u8",
@@ -105,7 +117,7 @@
   "sk-lifetv": {
    "name": "LifeTv",
    "source": "LifeTv.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/LifeTv.sk%3ASD%3A8631.m3u8",
@@ -124,7 +136,7 @@
   "sk-mtr": {
    "name": "MTR",
    "source": "MTR.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/MTR.sk%3ASD%3A9484.m3u8",
@@ -143,7 +155,7 @@
   "sk-markiza-plus1": {
    "name": "Markíza +1",
    "source": "MarkizaPlus1.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/MarkizaPlus1.sk%3ASD%3Ahd9850659d347fdfdee104823f2c068e6.m3u8",
@@ -162,7 +174,7 @@
   "sk-markiza": {
    "name": "Markíza",
    "source": "Markiza.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://cdnsk003.panaccess.com/local/Markiza/index.m3u8",
@@ -170,12 +182,20 @@
      "quality": "",
      "needsHeaders": false
     }
+   ],
+   "blocked": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Markiza.sk%3Afree-tv%3Ahca90ac519cdb43bd85311a15ff4ae1db.m3u8",
+     "status": 404,
+     "error": null,
+     "checkedAt": "2026-11-21T23:18:03.525Z"
+    }
    ]
   },
   "sk-prima-cool": {
    "name": "Prima Cool SK",
    "source": "PrimaCoolSK.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/PrimaCoolSK.sk%3ASD%3Ahbdb7c53836abecebf4939e8e40000cfa.m3u8",
@@ -194,7 +214,7 @@
   "sk-prima-krimi": {
    "name": "Prima Krimi SK",
    "source": "PrimaKrimiSK.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/PrimaKrimiSK.sk%3AHD%3Ah955bcc98a6d7207cb4d27ff11602ae5a.m3u8",
@@ -213,7 +233,7 @@
   "sk-prima": {
    "name": "Prima SK",
    "source": "PrimaSK.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/PrimaSK.sk%3AHD%3Ah0f61eb2ed898968291557b0aeb571a64.m3u8",
@@ -232,7 +252,7 @@
   "sk-prima-love": {
    "name": "Prima Love SK",
    "source": "PrimaloveSK.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/PrimaloveSK.sk%3ASD%3Ah62c34bcdb06c3b8ef9b8fbd64bb6860b.m3u8",
@@ -251,7 +271,7 @@
   "sk-senzi": {
    "name": "Senzi",
    "source": "Senzi.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/Senzi.sk%3ASD%3A13236.m3u8",
@@ -270,7 +290,7 @@
   "sk-stvr-sport": {
    "name": "STVR Šport",
    "source": "Sport.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/Sport.sk%3ASD%3Ah6093db6655a1d328e20ef122d01a87d2.m3u8",
@@ -289,7 +309,7 @@
   "sk-ta3": {
    "name": "TA3",
    "source": "TA3.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/TA3.sk%3Afree-tv%3A446.m3u8",
@@ -308,7 +328,7 @@
   "sk-tv-central": {
    "name": "TV Central",
    "source": "TVCentral.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/TVCentral.sk%3ASD%3A15495.m3u8",
@@ -339,7 +359,7 @@
   "sk-tv-lux": {
    "name": "TV Lux",
    "source": "TVLux.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/TVLux.sk%3ASD%3A15679.m3u8",
@@ -359,12 +379,20 @@
      "quality": "720p",
      "needsHeaders": false
     }
+   ],
+   "blocked": [
+    {
+     "url": "https://stream.tvlux.sk/lux/ngrp:lux.stream_all/playlist.m3u8",
+     "status": 404,
+     "error": null,
+     "checkedAt": "2026-11-21T23:18:03.525Z"
+    }
    ]
   },
   "sk-tv-panorama": {
    "name": "TV Panorama",
    "source": "TVPanorama.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/TVPanorama.sk%3ASD%3A15802.m3u8",
@@ -383,7 +411,7 @@
   "sk-tv8": {
    "name": "TV8",
    "source": "TV8.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/TV8.sk%3ASD%3A15330.m3u8",
@@ -415,12 +443,20 @@
      "quality": "576p",
      "needsHeaders": false
     }
+   ],
+   "blocked": [
+    {
+     "url": "http://109.74.145.11:1935/tv8/ngrp:tv8.stream_all/playlist.m3u8",
+     "status": 404,
+     "error": null,
+     "checkedAt": "2026-11-21T23:18:03.525Z"
+    }
    ]
   },
   "sk-tv9": {
    "name": "TV9",
    "source": "TV9.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/TV9.sk%3ASD%3A15339.m3u8",
@@ -439,7 +475,7 @@
   "sk-turbo-tv": {
    "name": "Turbo TV",
    "source": "TurboTV.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/TurboTV.sk%3ASD%3A15221.m3u8",
@@ -458,7 +494,7 @@
   "sk-ducktv": {
    "name": "ducktv",
    "source": "ducktv.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/ducktv.sk%3AHD%3A5858.m3u8",
@@ -513,7 +549,7 @@
   "sk-ducktv-plus": {
    "name": "ducktv PLUS",
    "source": "ducktvPLUS.sk",
-   "checkedAt": "2026-11-21T22:56:57.189Z",
+   "checkedAt": "2026-11-21T23:18:03.525Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/ducktvPLUS.sk%3ASD%3A5863.m3u8",

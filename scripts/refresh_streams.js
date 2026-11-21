@@ -27,7 +27,7 @@ const PROBE_TIMEOUT_MS = 9000;
 const MAX_MIRRORS = 8;
 
 function parseArgs(argv) {
-  const args = { countries: ['SK'], out: DEFAULT_OUT, dryRun: false };
+  const args = { countries: ['SK'], out: DEFAULT_OUT, dryRun: false, prune: false };
   for (const raw of argv) {
     if (raw.startsWith('--country=')) {
       args.countries = raw.slice('--country='.length).split(',').map(c => c.trim().toUpperCase()).filter(Boolean);
@@ -35,8 +35,10 @@ function parseArgs(argv) {
       args.out = path.resolve(ROOT, raw.slice('--out='.length));
     } else if (raw === '--dry-run') {
       args.dryRun = true;
+    } else if (raw === '--prune') {
+      args.prune = true;
     } else if (raw === '--help' || raw === '-h') {
-      console.log('Usage: npm run streams:refresh -- [--country=SK|HU,SK] [--out=path] [--dry-run]');
+      console.log('Usage: npm run streams:refresh -- [--country=SK|HU,SK] [--prune] [--out=path] [--dry-run]');
       process.exit(0);
     }
   }
@@ -109,8 +111,27 @@ async function probe(url) {
     const text = (await response.text()).slice(0, 400);
     return { ok: text.includes('#EXTM3U'), status: response.status };
   } catch (error) {
-    return { ok: false, error: error.name === 'TimeoutError' ? 'timeout' : error.message };
+    const code = error && error.cause && error.cause.code;
+    return {
+      ok: false,
+      error: error.name === 'TimeoutError' ? 'timeout' : (code || error.message)
+    };
   }
+}
+
+/**
+ * Only deterministic "gone" responses are pruned. 403 is usually geo/protection
+ * (a source can work from the deployment country), 429/5xx/timeouts are
+ * transient, so those stay in the catalog and get retried next run.
+ */
+function isDead(probeResult) {
+  if (!probeResult || probeResult.ok) return false;
+  if (probeResult.status === 404 || probeResult.status === 410) return true;
+  return Boolean(probeResult.error && /^(ENOTFOUND|ECONNREFUSED|ENETUNREACH|EHOSTUNREACH)$/i.test(String(probeResult.error)));
+}
+
+function catalogUrls(channel) {
+  return (channel.streams || []).map(stream => String(stream && stream.url || '').trim()).filter(Boolean);
 }
 
 function buildCatalogIndex() {
@@ -143,7 +164,13 @@ async function main() {
   let matched = 0;
   let playableChannels = 0;
   let mirrorCount = 0;
+  let prunedCount = 0;
   const unmatchedPlayable = [];
+
+  const isCountryChannel = (channel, country) => {
+    const category = String(channel.category || '');
+    return country === 'SK' ? category.startsWith('sk-') : category.startsWith('hu-');
+  };
 
   for (const country of args.countries) {
     console.log(`\n[${country}] GradeTV lista letöltése…`);
@@ -165,6 +192,22 @@ async function main() {
       }
     });
 
+    // Target map: catalog channels of this country + GradeTV candidates.
+    const targets = new Map();
+    const addTarget = (catalogChannel, candidates) => {
+      let target = targets.get(catalogChannel.channelId);
+      if (!target) {
+        target = { channel: catalogChannel, candidates: new Map() };
+        targets.set(catalogChannel.channelId, target);
+      }
+      for (const candidate of candidates) {
+        if (candidate.url && !target.candidates.has(candidate.url)) {
+          target.candidates.set(candidate.url, candidate);
+        }
+      }
+      return target;
+    };
+
     for (const detail of details) {
       if (!detail) continue;
       const catalogChannel = matchChannel(index, detail);
@@ -175,7 +218,7 @@ async function main() {
       for (const stream of detail.streams || []) {
         for (const url of [stream.url, stream.provider_url]) {
           const clean = String(url || '').trim();
-          if (/^https?:\/\//i.test(clean) && !candidates.some(item => item.url === clean)) {
+          if (/^https?:\/\//i.test(clean)) {
             candidates.push({
               url: clean,
               quality: stream.quality || detail.quality || '',
@@ -184,22 +227,35 @@ async function main() {
           }
         }
       }
+      addTarget(catalogChannel, candidates);
+    }
 
-      const probes = await mapPool(candidates, PROBE_CONCURRENCY, async (candidate) => ({
+    // Prune/verify the mirrors already in the curated catalog, even for channels
+    // GradeTV no longer returns.
+    for (const channel of ALL_CHANNELS) {
+      if (!isCountryChannel(channel, country)) continue;
+      addTarget(channel, catalogUrls(channel).map(url => ({ url, quality: '' })));
+    }
+
+    console.log(`[${country}] ${targets.size} katalógus-csatorna vizsgálata…`);
+
+    for (const { channel: catalogChannel, candidates } of targets.values()) {
+      const list = Array.from(candidates.values());
+      const probes = await mapPool(list, PROBE_CONCURRENCY, async (candidate) => ({
         ...candidate,
         ...(await probe(candidate.url))
       }));
+
       const playable = probes.filter(item => item.ok).slice(0, MAX_MIRRORS);
-      if (!playable.length) {
+      const dead = args.prune ? probes.filter(isDead) : [];
+      if (!playable.length && !dead.length) {
         console.log(`  – ${catalogChannel.name}: nincs működő tükör`);
         continue;
       }
 
-      playableChannels += 1;
-      mirrorCount += playable.length;
-      output.channels[catalogChannel.channelId] = {
+      const entry = {
         name: catalogChannel.name,
-        source: detail.id,
+        source: catalogChannel.sourceId || '',
         checkedAt: output.generatedAt,
         mirrors: playable.map(item => ({
           url: item.url,
@@ -208,7 +264,24 @@ async function main() {
           needsHeaders: item.needsHeaders
         }))
       };
-      console.log(`  ✓ ${catalogChannel.name}: ${playable.length}/${probes.length} tükör`);
+
+      if (dead.length) {
+        entry.blocked = dead.map(item => ({
+          url: item.url,
+          status: item.status || null,
+          error: item.error || null,
+          checkedAt: output.generatedAt
+        }));
+        prunedCount += dead.length;
+      }
+
+      if (playable.length) {
+        playableChannels += 1;
+        mirrorCount += playable.length;
+      }
+      output.channels[catalogChannel.channelId] = entry;
+      const deadText = dead.length ? `, ${dead.length} törölt` : '';
+      console.log(`  ${playable.length ? '✓' : '✗'} ${catalogChannel.name}: ${playable.length}/${probes.length} tükör${deadText}`);
     }
 
     // Channels that play but are not in our curated catalog (informational).
@@ -220,13 +293,14 @@ async function main() {
   }
 
   console.log(`\nEredmény: ${playableChannels} csatorna / ${mirrorCount} playable tükör (${matched} egyezés a katalógusból)`);
+  if (args.prune) console.log(`Törölt (nem működő) tükör: ${prunedCount}`);
   if (unmatchedPlayable.length) {
     console.log('\nNem katalogizált, működőnek jelzett adók (ha kellenek, vedd fel a katalógusba):');
     for (const line of unmatchedPlayable.slice(0, 40)) console.log('  + ' + line);
   }
 
-  if (!playableChannels) {
-    console.error('\nNincs playable tükör — az overlay nem íródott felül.');
+  if (!Object.keys(output.channels).length) {
+    console.error('\nNincs feldolgozható tükör — az overlay nem íródott felül.');
     process.exitCode = 1;
     return;
   }
