@@ -1,16 +1,3458 @@
 {
- "generatedAt": "2026-11-21T23:18:03.525Z",
+ "generatedAt": "2026-11-21T23:21:27.712Z",
  "sources": [
   "gradetv.net"
  ],
  "countries": [
+  "HU",
   "SK"
  ],
  "channels": {
+  "1035": {
+   "name": "TV Eger",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TVEger.hu%3ASD%3A15562.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://stream.tveger.hu:8012/live.m3u8",
+     "host": "stream.tveger.hu",
+     "quality": ""
+    }
+   ],
+   "blocked": [
+    {
+     "url": "http://stream.tveger.hu:8010/live.m3u8",
+     "status": 404,
+     "error": null,
+     "checkedAt": "2026-11-21T23:21:27.712Z"
+    }
+   ]
+  },
+  "1802": {
+   "name": "City TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/CityTV.hu%3ASD%3A5001.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://citytv.hu/playlist.m3u8",
+     "host": "citytv.hu",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://citytv.hu:443/playlist.m3u8",
+     "host": "citytv.hu",
+     "quality": ""
+    }
+   ]
+  },
+  "1811": {
+   "name": "Kanizsa TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/KanizsaTV.hu%3ASD%3A8119.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "400p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/freerelay/kanizsavtv.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": "400p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "1812": {
+   "name": "TV Keszthely",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TVKeszthely.hu%3ASD%3A15654.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "360p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/freerelay/keszthelyivtv.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": "360p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "1815": {
+   "name": "Fehérvár TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/FehervarTV.hu%3ASD%3A6440.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "360p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/freerelay/fehervartv.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": "360p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/relay44_1/HDE046.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": ""
+    }
+   ]
+  },
+  "1819": {
+   "name": "Budapest Európa Televízió",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/BudapestEuropaTelevizio.hu%3ASD%3A4028.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "576p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/freerelay/bpetv.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": "576p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "1821": {
+   "name": "Gyöngyösi TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/GyongyosiTV.hu%3ASD%3A7140.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "420p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/relay44_1/HDE043.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": "420p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/GyongyosiTV.hu%3ASD%3A7141.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "576p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront41.lexanetwork.com:1344/relay02/livestream005.sdp/playlist.m3u8",
+     "host": "cloudfront41.lexanetwork.com",
+     "quality": "576p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "1829": {
+   "name": "Zalaegerszegi TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ZalaegerszegiTV.hu%3ASD%3A17045.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "360p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/freerelay/zegtv.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": "360p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "1853": {
+   "name": "Nyíregyházi TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://nytvlive.hu:443/nytv/playlist.m3u8",
+     "host": "nytvlive.hu",
+     "quality": ""
+    }
+   ]
+  },
+  "1901": {
+   "name": "Kecskeméti TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/KecskemetiTV.hu%3ASD%3A8174.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "416p",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://rtmp1.40e.hu:8000/live/ktv.m3u8",
+     "host": "rtmp1.40e.hu",
+     "quality": "416p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/KecskemetiTV.hu%3ASD%3A8175.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "416p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "3858": {
+   "name": "Bajai TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/BajaiTV.hu%3ASD%3A3344.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront41.lexanetwork.com:1344/relay01/livestream002.sdp/playlist.m3u8",
+     "host": "cloudfront41.lexanetwork.com",
+     "quality": "720p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "4247": {
+   "name": "Debrecen TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/relay44_1/livestream002.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": ""
+    }
+   ]
+  },
+  "4590": {
+   "name": "Komáromi TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/relay01/HDE017.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": ""
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/KomaromiTelevizio.hu%3ASD%3A8326.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "4650": {
+   "name": "Móri Városi TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/freerelay/morvtv.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": ""
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/VTVMor.hu%3ASD%3A16649.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/relay01/HDE041.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": ""
+    }
+   ]
+  },
+  "4662": {
+   "name": "Karcag TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/KarcagTV.hu%3ASD%3A8135.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront41.lexanetwork.com:1344/relay03/livestream003.sdp/playlist.m3u8",
+     "host": "cloudfront41.lexanetwork.com",
+     "quality": "720p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "4695": {
+   "name": "Pannon RTV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://stream2.nmih.hu:4102/live.m3u8",
+     "host": "stream2.nmih.hu",
+     "quality": ""
+    }
+   ]
+  },
+  "4699": {
+   "name": "Halom TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "http://212.92.13.108:8080/live/livestream1.m3u8",
+     "host": "212.92.13.108",
+     "quality": ""
+    }
+   ]
+  },
+  "4738": {
+   "name": "Ózdi TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/OzdiVarosiTV.hu%3ASD%3A10713.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    },
+    {
+     "url": "https://stream.nmih.hu:7982/live.m3u8",
+     "host": "stream.nmih.hu",
+     "quality": ""
+    }
+   ],
+   "blocked": [
+    {
+     "url": "http://stream.nmih.hu:7980/live.m3u8",
+     "status": 404,
+     "error": null,
+     "checkedAt": "2026-11-21T23:21:27.712Z"
+    }
+   ]
+  },
+  "4739": {
+   "name": "ATV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ATV.hu%3ASD%3A3141.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "360p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ATV.hu%3ASD%3A3142.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "160p",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://88.212.7.14/live/test_atv_hungary_1200_atk/playlist.m3u8",
+     "host": "88.212.7.14",
+     "quality": "360p",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ATV.hu%3Afree-tv%3Ah1243a5a0c9e7110c64209348b9ee22fe.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "360p",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://141.94.193.53:80/ATV_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": "360p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "4740": {
+   "name": "Hír TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/HirTV.hu%3Afree-tv%3Ah8e2bda4ddc24c0e4c944d6edeab2b43a.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://video11.videa.hu/static/live/8.3754346.2530409.1.0.1.1/index.m3u8",
+     "host": "video11.videa.hu",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://videa.hu/static/live/8.3754346.2530409.1.0.1.1/index.m3u8",
+     "host": "videa.hu",
+     "quality": ""
+    }
+   ]
+  },
+  "4788": {
+   "name": "Szolnok TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/SzolnokTV.hu%3ASD%3A14189.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/relay01/livestream004.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": "1080p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "4792": {
+   "name": "XVTV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/relay01/HDE051.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": ""
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/XVTV.hu%3ASD%3A16952.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "4794": {
+   "name": "Jászsági Térségi TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/JaszsagiTersegiTV.hu%3ASD%3A7865.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "440p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/relay01/broadcast007.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": "440p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront41.lexanetwork.com:1344/relay41_1/livestream001.sdp/playlist.m3u8",
+     "host": "cloudfront41.lexanetwork.com",
+     "quality": ""
+    }
+   ]
+  },
+  "4798": {
+   "name": "EWTN",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://hls.iptvservice.eu/hls/ewtn-hd.m3u8",
+     "host": "hls.iptvservice.eu",
+     "quality": ""
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/BonumTV.hu%3Afree-tv%3A211.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    },
+    {
+     "url": "https://hls.iptvservice.eu:443/hls/ewtn-hd.m3u8",
+     "host": "hls.iptvservice.eu",
+     "quality": ""
+    }
+   ]
+  },
+  "5026": {
+   "name": "Líceum TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/LiceumTV.hu%3ASD%3A8612.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "576p",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://193.225.32.62:8890/live.m3u8",
+     "host": "193.225.32.62",
+     "quality": "576p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "5137": {
+   "name": "Kapos TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/KaposTV.hu%3ASD%3A8130.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/KaposTV.hu%3Afree-tv%3A214.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/relay01/broadcast004.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": "1080p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "5425": {
+   "name": "7.tv (Békéscsaba)",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://stream.y5.hu/stream/stream_bekescsaba/stream.m3u8",
+     "host": "stream.y5.hu",
+     "quality": ""
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/7TV.hu%3ASD%3A2033.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    },
+    {
+     "url": "https://stream.y5.hu:443/stream/stream_bekescsaba/stream.m3u8",
+     "host": "stream.y5.hu",
+     "quality": ""
+    }
+   ]
+  },
+  "5656": {
+   "name": "Vásárhelyi TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://stream.vasarhelyitelevizio.hu/stream/stream.m3u8",
+     "host": "stream.vasarhelyitelevizio.hu",
+     "quality": ""
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/VasarhelyiTelevizio.hu%3ASD%3A16312.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "5838": {
+   "name": "TelePaks",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TelePaks.hu%3ASD%3A14492.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "396p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/relay02/livestream004.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": "396p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "5855": {
+   "name": "Euronews",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "http://141.94.193.53:80/EuroNews_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    },
+    {
+     "url": "https://cdn-euronews.akamaized.net:443/live/eds/euronews-hu/25075/index.m3u8",
+     "host": "cdn-euronews.akamaized.net",
+     "quality": ""
+    }
+   ]
+  },
+  "5901": {
+   "name": "M1",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/M1.hu%3AHD%3Ah9dc76580db845f13ee56f1d4c07ddfb2.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/test_m_1_hungary_1200_atk/playlist.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://141.94.193.53:80/M1_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/M1.hu:HD:8787.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "5902": {
+   "name": "M2 / Petőfi TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "http://88.212.7.14/live/m2_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": ""
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/M2.hu%3ASD%3Ah72bdccb4c976e4728994a4852fb92f76.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/M2.hu:SD:8792.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "5903": {
+   "name": "M4 Sport",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/M4Sport.hu%3ASD%3Ah2c388977d6cbafd9c9614dc4fb054bed.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/uatlmvixrr/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "1080p",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/M4Sport.hu%3ASD%3Ah50d542259abc0eb4ae2e238160ab7624.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://141.94.193.53:80/M4_Sport_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/M4Sport.hu:SD:8795.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "5904": {
+   "name": "M5",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/M5.hu%3ASD%3Ah81b507e77410b005d0e650546bfe938a.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://88.212.7.14/live/test_m_5_hun_atk_1200/playlist.m3u8",
+     "host": "88.212.7.14",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://141.94.193.53:80/M5_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/M5.hu:SD:8798.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "5905": {
+   "name": "Duna",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Duna.hu%3ASD%3Ah2794468769cc760fd6ce20379bf3e387.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/duna_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://141.94.193.53:80/Duna_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/Duna.hu:SD:5871.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "5906": {
+   "name": "Duna World / M4 Sport+",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "http://88.212.7.14/live/duna_world_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": ""
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/DunaWorld.hu%3ASD%3Ahcbe499f1e107c6064f201195be32c03e.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    },
+    {
+     "url": "http://141.94.193.53:80/Duna_World_M4_Sport+_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/DunaWorld.hu%3Afree-tv%3Ah7bd8c4628fe7bf9116a149e2dc7b55b1.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/DunaWorld.hu:SD:5873.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "5911": {
+   "name": "Viasat 3",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Viasat3.hu%3ASD%3Ah163e0a8b2196394a5bb3332d45b04158.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/viasat3/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Viasat3.hu%3Afree-tv%3Ah8357237cdad712db14d0d07292e730bd.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://141.94.193.53:80/VIASAT3_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "5913": {
+   "name": "Balaton TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/BalatonTV.hu%3ASD%3A3351.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "432p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://stream.iptvservice.eu/hls/balatontv.m3u8",
+     "host": "stream.iptvservice.eu",
+     "quality": "432p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://stream.iptvservice.eu:443/hls/balatontv.m3u8",
+     "host": "stream.iptvservice.eu",
+     "quality": ""
+    },
+    {
+     "url": "http://stream.iptvservice.eu:80/hls/balatontv.m3u8",
+     "host": "stream.iptvservice.eu",
+     "quality": ""
+    }
+   ]
+  },
+  "5927": {
+   "name": "Apostol TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ApostolTV.hu%3ASD%3A2912.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "576p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://live.apostoltv.hu/live/playlist.m3u8",
+     "host": "live.apostoltv.hu",
+     "quality": "576p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://live.apostoltv.hu:443/live/playlist.m3u8",
+     "host": "live.apostoltv.hu",
+     "quality": ""
+    }
+   ]
+  },
+  "5936": {
+   "name": "National Geographic",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/NationalGeographic.hu%3ASD%3Ah3bcbfebe04224633822d43631a592a51.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/ngc_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/NationalGeographic.hu:SD:9787.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "5937": {
+   "name": "National Geographic Wild",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/NationalGeographicWild.hu%3ASD%3Ah97034fbbc0683b4b03d0bd594c7188dc.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/ngw_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/NationalGeographicWild.hu:SD:9808.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "5939": {
+   "name": "Lóverseny közvetítés",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Loversenykozvetites.hu%3ASD%3A8729.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "420p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront41.lexanetwork.com:1344/xrelay/loverseny2.sdp/playlist.m3u8",
+     "host": "cloudfront41.lexanetwork.com",
+     "quality": ""
+    }
+   ]
+  },
+  "6141": {
+   "name": "RTL",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/RTL.hu%3ASD%3Ahf6083936cade3711c894e3ebac6bc1b7.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/test_rtl_klub_hungary_1200_atk/playlist.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://141.94.193.53:80/RTL_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    },
+    {
+     "url": "https://m3m8.gradetv.net:443/api/s/RTL.hu%3ASD%3Ahf6083936cade3711c894e3ebac6bc1b7?via=grade",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6142": {
+   "name": "RTL Kettő",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/RTLKetto.hu%3ASD%3Ahae96b92facbd116b0e876c1751205a19.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/test_rtl2_hungary_1200_atk/playlist.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/RTLKetto.hu:SD:12556.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6143": {
+   "name": "TV2",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TV2.hu%3ASD%3Ah66d8a8e8a3d1038652a0709d94a0f4a6.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/test_tv_2_hungary_1200_atk/playlist.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TV2.hu%3Afree-tv%3Ah6cf15649b89a649541b11420bad75551.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://141.94.193.53:80/TV2_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://m3m8.gradetv.net:443/api/s/TV2.hu%3ASD%3Ah66d8a8e8a3d1038652a0709d94a0f4a6.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6144": {
+   "name": "ESTV (Vác)",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/relay01/HDE032.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": ""
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ESTV.hu%3ASD%3A6191.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/relay44_1/HDE040.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": ""
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ESTV.hu%3ASD%3A6192.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6146": {
+   "name": "Cool TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "http://141.94.193.53:80/Cool_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Cool.hu%3Afree-tv%3Ah906fc3e0f3728d14d9decbe4dedfa1cb.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6147": {
+   "name": "RTL Három",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/RTLHarom.hu%3ASD%3Ah83659105fd16be26528745894acf7e43.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/test_rtl_plus_hungary_1200_atk/playlist.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/RTLHarom.hu:SD:12555.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6148": {
+   "name": "RTL Gold",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/RTLGold.hu%3ASD%3A12539.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://budapest-cache-1.antik.sk/live/test_film_plus_2_hungary_1200_atk/playlist.m3u8",
+     "host": "budapest-cache-1.antik.sk",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://budapest-cache-1.antik.sk:443/live/test_film_plus_2_hungary_1200_atk/playlist.m3u8",
+     "host": "budapest-cache-1.antik.sk",
+     "quality": ""
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/RTLGold.hu:SD:12553.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6149": {
+   "name": "Sorozat+",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/SorozatPlus.hu%3ASD%3Ah95d3cac9c594397d3324f447e9933deb.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/test_sorozat_hungary_1200_atk/playlist.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/SorozatPlus.hu:SD:13632.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6150": {
+   "name": "Film+",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/FilmPlus.hu%3ASD%3Ah67e925e5063a665152fe6b957952fe27.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/film_plus_hun_atk/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://141.94.193.53:80/Film+_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/FilmPlus.hu:SD:6529.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6151": {
+   "name": "Muzsika TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/MuzsikaTV.hu%3ASD%3Ahd9b6c9ac18a670b3de14445051efebf0.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/test_muzsika_hungary_1200_atk/playlist.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/MuzsikaTV.hu:SD:9659.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6152": {
+   "name": "Mozi+",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/MoziPlus.hu%3ASD%3Ahf5373b48622d5ca9168d297bbc1bb7b0.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/mozi_plusz/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://141.94.193.53:80/Mozi+_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/MoziPlus.hu:SD:9444.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6159": {
+   "name": "Sláger TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/SlagerTV.hu%3ASD%3Ah70d5723da4f66db1b1fac6cbe1e20d4a.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/test_slager_tv_hungary_1200_atk/playlist.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/SlagerTV.hu:SD:13498.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6162": {
+   "name": "Zenebutik",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Zenebutik.hu%3ASD%3Ahc93465eb9db26da9f2f9da5073381207.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/zenebutik/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/Zenebutik.hu:SD:17121.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6163": {
+   "name": "Izaura TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/IzauraTV.hu%3ASD%3Ahf394f4eff0583739b8917956b9a0c90f.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/izaura/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "1080p",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://141.94.193.53:80/Izaura_TV_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/IzauraTV.hu:SD:7838.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6184": {
+   "name": "TV4",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TV4.hu%3ASD%3Ah050ff0780073cafda6eec4d6b7df7b9b.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/test_tv_4_hun_atk_1200/playlist.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TV4.hu%3Afree-tv%3Ah2468258edf06dae17ad81c1bddb70e46.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://141.94.193.53:80/TV4_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/TV4.hu:SD:15267.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6236": {
+   "name": "Viasat 6",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Viasat6.hu%3ASD%3Ah217b03b18c8d7bc9abf933dbe49bfa21.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/viasat6/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/Viasat6.hu:SD:16395.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6254": {
+   "name": "Film4",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Film4.hu%3ASD%3Ahf2d12259a66c2cea1d04274bb9b6f0c8.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/film4_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://141.94.193.53:80/Film4_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/Film4.hu:SD:6487.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6455": {
+   "name": "FEM3",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/FEM3.hu%3ASD%3Ah1fa44163e2be4480d85fbf5305220b84.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/test_fem3_atktv/playlist.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/FEM3.hu:SD:6439.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6491": {
+   "name": "Alföld TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/AlfoldTV.hu%3ASD%3A2525.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront41.lexanetwork.com:1344/relay01/livestream006.sdp/playlist.m3u8",
+     "host": "cloudfront41.lexanetwork.com",
+     "quality": "1080p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "6589": {
+   "name": "Spektrum Home",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/SpektrumHome.hu%3ASD%3Ahc1c89881df5704828d83d3252fd5f6e3.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/spektrum_home_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://141.94.193.53:80/Spektrum_Home_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    }
+   ]
+  },
+  "6603": {
+   "name": "Life TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/LifeTV.hu%3ASD%3Ah9a6f5e75151cbaa5c3f00c23a77ac0f7.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/lifetv/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/LifeTV.hu:SD:8641.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6638": {
+   "name": "Oroszlányi TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/relay01/broadcast002.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": ""
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/OroszlanyiVarosiTelevizio.hu%3ASD%3A10651.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6652": {
+   "name": "AMC",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "http://141.94.193.53:80/AMC_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    }
+   ]
+  },
+  "6676": {
+   "name": "Móra-Net TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/MoraNetTV.hu%3ASD%3A9360.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "576p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://stream.moranettv.hu/live/index.m3u8",
+     "host": "stream.moranettv.hu",
+     "quality": "576p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://stream.moranettv.hu:443/live/index.m3u8",
+     "host": "stream.moranettv.hu",
+     "quality": ""
+    }
+   ]
+  },
+  "6701": {
+   "name": "Jocky TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/JockyTV.hu%3ASD%3Ahcd80d5de357f3a9f29d9617751ae849f.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/jocky/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/JockyTV.hu:SD:7973.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6704": {
+   "name": "Prime",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Prime.hu%3ASD%3Ah7e56c20ff3b5e655542c1dcef8e29f35.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/prime/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/Prime.hu:SD:11599.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6705": {
+   "name": "Nicktoons",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Nicktoons.hu%3ASD%3Ah4f24a0f925b8ef7494dcdd8d5ce32779.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/nicktoons_hungary/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/Nicktoons.hu:SD:10177.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6707": {
+   "name": "TV2 Kids",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TV2Kids.hu%3ASD%3Ahf5674b1740a12a61d38dae6e37329cca.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/tv2_kids/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/TV2Kids.hu:SD:15245.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6718": {
+   "name": "Sport 1",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Sport1.hu%3ASD%3Ah1a1cbafda50b742e832be1d9798c27d5.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/sport1_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://141.94.193.53:80/Sport_1_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/Sport1.hu:SD:13734.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6719": {
+   "name": "Sport 2",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Sport2.hu%3ASD%3Ah3db8f082735c36145134ece467adae39.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/sport2_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://141.94.193.53:80/Sport_2_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/Sport2.hu:SD:13738.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6720": {
+   "name": "Moziverzum",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Moziverzum.hu%3ASD%3Ahec58430ec2828174ffc7245f281b9e9c.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/moziverzum/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/Moziverzum.hu:SD:9445.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6721": {
+   "name": "Spíler 1 TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "http://88.212.7.14/live/spiler1/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": ""
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Spiler1.hu%3ASD%3Ah6d25ffa748753d799a7cee62b5e9a565.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/Spiler1.hu:SD:13725.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6722": {
+   "name": "Spíler 2 TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "http://88.212.7.14/live/spiler2/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": ""
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Spiler2.hu%3ASD%3Ah178dcbce4ff3247705696430ecd5ebe7.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6723": {
+   "name": "Super TV2",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/SuperTV2.hu%3ASD%3Ah1cddc78e1c15e0d949bcc69af23ea295.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/test_super_tv2_hungary_1200_atk/playlist.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/SuperTV2.hu:SD:14067.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6748": {
+   "name": "TV Paprika",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TVPaprika.hu%3ASD%3Ah023b44ef6a2772d7fc32f7f5486af445.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/parpika_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://141.94.193.53:80/TV_Paprika_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    }
+   ]
+  },
+  "6749": {
+   "name": "Spektrum",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Spektrum.hu%3ASD%3Ah33af341374629476073d2cca96cfc98f.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/spektrum_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://141.94.193.53:80/Spektrum_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/Spektrum.hu:SD:13719.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6751": {
+   "name": "TLC",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TLC.hu%3ASD%3Ahf8e1737fc1316e7280f335874d18a060.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://88.212.7.14/live/tlc_hungary/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://88.212.7.14:80/live/tlc_hungary/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": ""
+    },
+    {
+     "url": "https://m3m8.gradetv.net:443/api/s/TLC.hu%3ASD%3Ahf8e1737fc1316e7280f335874d18a060.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6764": {
+   "name": "Nickelodeon",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Nickelodeon.hu%3ASD%3Ah8ef9c5e88e0dad1b5d23b20265abc480.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/test_nickelodeon_hu_1200_atk/playlist.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/Nickelodeon.hu:SD:10127.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "6765": {
+   "name": "Nick Jr",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/NickJr.hu%3ASD%3Ah53774c1119fc75f0bd2a59609975dc83.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/nick_junior_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/NickJr.hu:SD:10158.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "7060": {
+   "name": "TV2 Comedy",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TV2Comedy.hu%3ASD%3Ahcfd38eed3fbf858d26cc665e1a29960f.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/tv2_comedy/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/TV2Comedy.hu:SD:15244.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "7069": {
+   "name": "HBO",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "http://141.94.193.53:80/HBO_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    }
+   ]
+  },
+  "7074": {
+   "name": "Film Café",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/FilmCafe.hu%3AHungary%3Aha1d37b4e2be581b337ebf214c16fef08.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/film_cafe/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/FilmCafe.hu%3ARomania%3A6525.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/FilmCafe.hu:Hungary:6522.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ],
+   "blocked": [
+    {
+     "url": "https://atlantida1.aquax1.cfd/cofyfilm/usergendxn8lzrnd.m3u8",
+     "status": null,
+     "error": "ENOTFOUND",
+     "checkedAt": "2026-11-21T23:21:27.712Z"
+    }
+   ]
+  },
+  "7079": {
+   "name": "Minimax",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Minimax.hu%3ASD%3Ah830e170de3450d133fa15a29687cd6e4.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/minimax_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Minimax.hu%3Afree-tv%3Ahdb24e9df50ac589b9481553e03338574.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/Minimax.hu:SD:9212.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "7080": {
+   "name": "JimJam",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/JimJam.hu%3ASD%3Ahc2f91c3b2ffd0f8a338b55dc5cde039e.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/jim_jam_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/JimJam.hu:SD:7958.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "7084": {
+   "name": "Arena4",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Arena4.hu%3ASD%3Ahb714938e342762caf6e3f167878e7ac8.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://88.212.7.14/live/arena4/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://m3m8.gradetv.net:443/api/s/Arena4.hu%3ASD%3Ahb714938e342762caf6e3f167878e7ac8.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "7087": {
+   "name": "TV2 Séf",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TV2Sef.hu%3ASD%3Ah1fdf309ab4a90a871aaf5d93429ef2bd.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/test_lichi_tv_atk_tv/playlist.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/TV2Sef.hu:SD:15246.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "7154": {
+   "name": "AXN Black",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "http://141.94.193.53:80/axn_black/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    }
+   ]
+  },
+  "7158": {
+   "name": "HBO 2",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "http://141.94.193.53:80/HBO_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    }
+   ]
+  },
+  "7159": {
+   "name": "HBO 3",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "http://141.94.193.53:80/HBO3_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    }
+   ]
+  },
+  "7325": {
+   "name": "History",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/History.hu%3ASD%3Ahcbd246de3c789c2a8dc1da3cb6dc2d30.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/history_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/History.hu:SD:7313.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "7371": {
+   "name": "Bicskei TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/relay02/broadcast003.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": ""
+    }
+   ]
+  },
+  "7374": {
+   "name": "Hévízi TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/HeviziTV.hu%3ASD%3A7262.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/relay03/livestream003.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": "1080p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "7422": {
+   "name": "Galaxy 4",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://budapest-cache-1.antik.sk/live/test_galaxy_4_atk_1200/playlist.m3u8",
+     "host": "budapest-cache-1.antik.sk",
+     "quality": ""
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Galaxy4.hu%3ASD%3A6808.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    },
+    {
+     "url": "http://141.94.193.53:80/Galaxy4_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    },
+    {
+     "url": "https://budapest-cache-1.antik.sk:443/live/test_galaxy_4_atk_1200/playlist.m3u8",
+     "host": "budapest-cache-1.antik.sk",
+     "quality": ""
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/Galaxy4.hu:SD:6806.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "8124": {
+   "name": "Ozone TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/OzoneTV.hu%3ASD%3Ah963e3b64af54c2438319b94a39a4523b.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/ozone/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/OzoneTV.hu:SD:10728.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "8271": {
+   "name": "Match 4",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "http://141.94.193.53/Match4_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Match4.hu%3ASD%3Ahc38ffc01c7ce66366bd98028553a13ea.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    },
+    {
+     "url": "http://141.94.193.53:80/Match4_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    }
+   ]
+  },
+  "8489": {
+   "name": "Magyar Mozi TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/MagyarMoziTV.hu%3ASD%3Ah526b36b8f6367452a1a5d41b7b2f797b.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/mozi/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/MagyarMoziTV.hu:SD:8843.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "8714": {
+   "name": "Max4",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/MAX4.hu%3ASD%3Ah47850344b5c3103583cec6000e75c380.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://141.94.193.53/MAX4_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://141.94.193.53:80/MAX4_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": ""
+    }
+   ]
+  },
+  "8716": {
+   "name": "Viasat 2",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "http://88.212.7.14/live/viasat2/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": ""
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Viasat2.hu%3ASD%3Ah7440644a2df4fb561c925c404f719e76.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/Viasat2.hu:SD:16393.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "8999": {
+   "name": "RTV-2 Vajdaság",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "http://212.200.230.50:1935/RTV/rtv2/playlist.m3u8",
+     "host": "212.200.230.50",
+     "quality": ""
+    }
+   ]
+  },
+  "9068": {
+   "name": "Sixo TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/SIXOTV.hu%3ASD%3A13439.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "360p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/relay01/HDE038.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": "360p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/relay44_1/HDE038.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": ""
+    }
+   ]
+  },
+  "9073": {
+   "name": "RTV-1 Vajdaság",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "http://212.200.230.50:1935/RTV/rtv2/playlist.m3u8",
+     "host": "212.200.230.50",
+     "quality": ""
+    }
+   ]
+  },
+  "9081": {
+   "name": "Gran TV (Esztergom)",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/GranTV.hu%3ASD%3A7053.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": ""
+    },
+    {
+     "url": "https://grantv.medialivecdn.hu:443/gran/51328567842cc1ba78b4b851ee9c46b4.sdp/playlist.m3u8",
+     "host": "grantv.medialivecdn.hu",
+     "quality": ""
+    }
+   ]
+  },
+  "9309": {
+   "name": "Kölyökklub",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Kolyokklub.hu%3ASD%3Ah2f76fff8d24e1f2f0f45d49b405364af.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/kolyokklub_atk/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/Kolyokklub.hu:SD:8335.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "9310": {
+   "name": "Moziklub",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Moziklub.hu%3ASD%3Ah521350af8cc634df623f7e3d9bc439dd.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/moziklub_atk/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/Moziklub.hu:SD:9443.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "9311": {
+   "name": "RTL Otthon",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/RTLOtthon.hu%3ASD%3Ah2ee512b6493968a09a8124eef20cb172.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/rtl_otthon_atk/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/RTLOtthon.hu:SD:12557.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "9312": {
+   "name": "Sorozatklub",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Sorozatklub.hu%3ASD%3Ah31931df2089da4b07fafcbdc342af03b.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/sorozatklub_atk/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://gradetv.net:443/api/s/Sorozatklub.hu:SD:13631.m3u8?via=grade",
+     "host": "gradetv.net",
+     "quality": ""
+    }
+   ]
+  },
+  "9332": {
+   "name": "Cegléd TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/relay01/HDE031.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": ""
+    }
+   ]
+  },
+  "9745": {
+   "name": "Classics TV Magyarország",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://s01.diazol.hu:9152/live.m3u8",
+     "host": "s01.diazol.hu",
+     "quality": ""
+    }
+   ]
+  },
+  "9800": {
+   "name": "16tv Budapest",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/16tvBudapest.hu%3ASD%3A2085.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "360p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/freerelay/16tv.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": "360p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9801": {
+   "name": "ATV Spirit",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ATVSpirit.hu%3ASD%3A3164.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "360p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ATVSpirit.hu%3ASD%3Ah8675f09aedd818eb8b91421296733a4f.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "360p",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/test_atv_spirit/playlist.m3u8",
+     "host": "88.212.7.14",
+     "quality": "360p",
+     "needsHeaders": true
+    }
+   ]
+  },
+  "9802": {
+   "name": "AXN Spin",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/AXNSpin.hu%3APoland%3A3257.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/AXNSpin.hu%3ASD%3A3258.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    }
+   ],
+   "blocked": [
+    {
+     "url": "https://polska.hach.workers.dev/14847.m3u8",
+     "status": 404,
+     "error": null,
+     "checkedAt": "2026-11-21T23:21:27.712Z"
+    }
+   ]
+  },
+  "9803": {
+   "name": "Animal Planet",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/AnimalPlanet.hu%3ASD%3Ahe6a49505498c493eb4a4b186ec1bd1a7.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://88.212.7.14/live/animal_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9804": {
+   "name": "BTV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/BTV.hu%3ASD%3A4015.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "360p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/freerelay/babolnatv.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": "360p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9805": {
+   "name": "Berente TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/BerenteTV.hu%3ASD%3A3685.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9806": {
+   "name": "Csurgo TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/CsurgoTV.hu%3ASD%3A5286.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/CsurgoTV.hu%3ASD%3A5287.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/CsurgoTV.hu%3ASD%3A5288.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9808": {
+   "name": "DTV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/DTV.hu%3ASD%3A5841.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    }
+   ],
+   "blocked": [
+    {
+     "url": "http://cloudfront44.lexanetwork.com:1732/hlsrelay003/hls/livestream.sdp.m3u8",
+     "status": 404,
+     "error": null,
+     "checkedAt": "2026-11-21T23:21:27.712Z"
+    }
+   ]
+  },
+  "9809": {
+   "name": "Daru TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/DaruTV.hu%3ASD%3A5408.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9810": {
+   "name": "Dikh TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/DikhTV.hu%3ASD%3Ah42c38bf4cd3312eecda6ca1252dcb9df.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/dikh/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    }
+   ]
+  },
+  "9811": {
+   "name": "Discovery Channel",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/DiscoveryChannel.hu%3ASD%3Ahcb466bb867301bd6546a396b2133e133.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://88.212.7.14/live/discovery_hungary/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9812": {
+   "name": "Disney Channel",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/DisneyChannel.hu%3ASD%3Ahe678b067b6f5e5fccb9a70f2692cb1bd.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/disney_channel_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    }
+   ]
+  },
+  "9813": {
+   "name": "EWTN/Bonum TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/EWTNBonumTV.hu%3ASD%3A6316.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://dash2.antik.sk/live/ewtn_bonum/index.m3u8",
+     "host": "dash2.antik.sk",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9814": {
+   "name": "Egyker TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/EgykerTV.hu%3ASD%3A5974.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9815": {
+   "name": "EuroSport1",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Eurosport1.hu%3Afree-tv%3Ahad6db7a7690bf1ac6b9ff88215f7518e.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://141.94.193.53:80/Eurosport_1_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9816": {
+   "name": "FIX TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/FIXTV.hu%3ASD%3A6561.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9817": {
+   "name": "Film Mania",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/FilmMania.hu%3ASD%3Ah7ae0df6fa220ceba59c0965792b3bfbd.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    }
+   ]
+  },
+  "9818": {
+   "name": "Food Network",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/FoodNetwork.hu%3ASD%3Ah3e5d3b4360fba079948c3626841e35ba.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://88.212.7.14/live/fn_hungary/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9819": {
+   "name": "Globo TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/GloboTV.hu%3ASD%3A6950.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9820": {
+   "name": "Golya TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/GolyaTV.hu%3ASD%3A7015.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "480p",
+     "needsHeaders": false
+    }
+   ],
+   "blocked": [
+    {
+     "url": "https://stream.streaming4u.hu/GolyaTV/index.m3u8",
+     "status": 404,
+     "error": null,
+     "checkedAt": "2026-11-21T23:21:27.712Z"
+    }
+   ]
+  },
+  "9821": {
+   "name": "HGTV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/HGTV.hu%3ASD%3Ahbfb42720c447580dbea923563adb760c.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://88.212.7.14/live/hgtv_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9822": {
+   "name": "Hangulat TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/HangulatTV.hu%3ASD%3A7179.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9823": {
+   "name": "Hegyvidek TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/HegyvidekTV.hu%3ASD%3A7236.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "576p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9824": {
+   "name": "Investigation Discovery",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/InvestigationDiscovery.hu%3ASD%3Ahf8ff88717816b388afe55c6542f785e8.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://88.212.7.14/live/id_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9825": {
+   "name": "Kiskoros TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/KiskorosTV.hu%3ASD%3A8278.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9826": {
+   "name": "Komlos TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/KomlosTV.hu%3ASD%3A8329.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9827": {
+   "name": "Makoi Varosi Televizio",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/MakoiVarosiTelevizio.hu%3ASD%3A8858.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "576p",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://makomedia.mikrohalo.hu/hls/makotv.m3u8",
+     "host": "makomedia.mikrohalo.hu",
+     "quality": "576p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9828": {
+   "name": "Mezokovesdi Televizio",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/MezokovesdiTelevizio.hu%3ASD%3A9152.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "360p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/freerelay/mezokovesdvtv.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": "360p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9829": {
+   "name": "Oxygen Music",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/OxygenMusic.hu%3AHD%3A10709.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://oxygenmusic.hu:2443/hls/oxygenmusic.m3u8",
+     "host": "oxygenmusic.hu",
+     "quality": "1080p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9830": {
+   "name": "PVTV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/PVTV.hu%3ASD%3A11710.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/PVTV.hu%3Afree-tv%3A215.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    }
+   ],
+   "blocked": [
+    {
+     "url": "http://91.147.248.75:5080/LiveApp/streams/nvUds5LHykQyOVXZ1706907141950.m3u8",
+     "status": null,
+     "error": "ECONNREFUSED",
+     "checkedAt": "2026-11-21T23:21:27.712Z"
+    }
+   ]
+  },
+  "9831": {
+   "name": "PilisTV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/PilisTV.hu%3ASD%3A10955.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9832": {
+   "name": "RTL Klub",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/RTLKlub.hu%3Afree-tv%3Ahb6282b6588e8583806e959bb0a3682f9.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://141.94.193.53:80/RTL_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9833": {
+   "name": "Rakosmente TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/RakosmenteTV.hu%3ASD%3A12009.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9834": {
+   "name": "RegioPlusz TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/RegioPluszTV.hu%3ASD%3A12254.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9835": {
+   "name": "Soltvadkerti Televizio",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/SoltvadkertiTelevizio.hu%3ASD%3A13552.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9836": {
+   "name": "Story4",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Story4.hu%3ACzechia%3Ah11b2c24005345581f5f21cc67734bce6.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/story_4_cze_atk/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Story4.hu%3ASD%3Ahe8fbdc324bc3a1ce3730a6ea7e9cd022.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/test_story_4_atk_1200/playlist.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/Story4.hu%3Afree-tv%3Ah8f73517d5b38f14e758ac74d32ce23c4.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://141.94.193.53:80/Story4_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9837": {
+   "name": "Szecseny TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/SzecsenyTV.hu%3ASD%3A14188.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9838": {
+   "name": "TV Budakalasz",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TVBudakalasz.hu%3ASD%3A15448.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    }
+   ],
+   "blocked": [
+    {
+     "url": "https://stream.streaming4u.hu/TVBudakalasz/tracks-v1a1/mono.m3u8",
+     "status": 404,
+     "error": null,
+     "checkedAt": "2026-11-21T23:21:27.712Z"
+    }
+   ]
+  },
+  "9839": {
+   "name": "TV Szentendre",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TVSzentendre.hu%3ASD%3A16023.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    }
+   ],
+   "blocked": [
+    {
+     "url": "https://stream.streaming4u.hu/TVSzentendre/index.m3u8",
+     "status": 404,
+     "error": null,
+     "checkedAt": "2026-11-21T23:21:27.712Z"
+    }
+   ]
+  },
+  "9840": {
+   "name": "Tatai TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TataiTV.hu%3ASD%3A14257.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/relay01/broadcast006.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": "1080p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9841": {
+   "name": "The Fishing & Hunting Channel",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TheFishingHuntingChannel.hu%3AHD%3Ahf84ad0a896e80f58a358b00022008225.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "http://88.212.7.14/live/fishing_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TheFishingHuntingChannel.hu%3ASD%3Ah4efffedb7dc6a3233017e19ba48e883e.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://88.212.7.14/live/test_fishing_hunting/playlist.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9842": {
+   "name": "Tisza TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TiszaTV.hu%3ASD%3A14897.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "576p",
+     "needsHeaders": false
+    }
+   ],
+   "blocked": [
+    {
+     "url": "https://www.tiszatv.hu/onlinetv/tiszatv_1.m3u8",
+     "status": 404,
+     "error": null,
+     "checkedAt": "2026-11-21T23:21:27.712Z"
+    }
+   ]
+  },
+  "9843": {
+   "name": "Travel Channel",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TravelChannel.hu%3ASD%3Ah858076ba5e3fbe4a0ba82d1ae0d8ca35.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://88.212.7.14/live/travel_hun/index.m3u8",
+     "host": "88.212.7.14",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9844": {
+   "name": "Trimedio TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/TrimedioTV.hu%3ASD%3A15142.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "1080p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9845": {
+   "name": "VTV Fuzesabony",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/VTVFuzesabony.hu%3ASD%3A16648.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "720p",
+     "needsHeaders": false
+    }
+   ],
+   "blocked": [
+    {
+     "url": "https://stream.nmih.hu:7962/live.m3u8",
+     "status": null,
+     "error": "ECONNREFUSED",
+     "checkedAt": "2026-11-21T23:21:27.712Z"
+    }
+   ]
+  },
+  "9846": {
+   "name": "Viasat Explore",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ViasatExplore.hu%3ASD%3Ahb888983c2129932b708a8fbd15cd1278.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": true
+    },
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ViasatExplore.hu%3Afree-tv%3Aha2ebb27881b523295e80e10c206c2c24.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://141.94.193.53:80/Viasat_Explore_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9847": {
+   "name": "Viasat History",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ViasatHistory.hu%3Afree-tv%3Aha5b2629c4198a79a810eac053d5c0f7b.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "",
+     "needsHeaders": false
+    },
+    {
+     "url": "http://141.94.193.53:80/Viasat_History_HD/index.m3u8",
+     "host": "141.94.193.53",
+     "quality": "",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9849": {
+   "name": "Volgyhid TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/VolgyhidTV.hu%3ASD%3A16549.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "540p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9850": {
+   "name": "Williams TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/WilliamsTV.hu%3ASD%3A16777.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "480p",
+     "needsHeaders": false
+    }
+   ]
+  },
+  "9851": {
+   "name": "Zuglo TV",
+   "source": "",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
+   "mirrors": [
+    {
+     "url": "https://m3m8.gradetv.net/api/s/ZugloTV.hu%3ASD%3A17198.m3u8",
+     "host": "m3m8.gradetv.net",
+     "quality": "360p",
+     "needsHeaders": false
+    },
+    {
+     "url": "https://cloudfront44.lexanetwork.com:1344/freerelay/zuglotv.sdp/playlist.m3u8",
+     "host": "cloudfront44.lexanetwork.com",
+     "quality": "360p",
+     "needsHeaders": false
+    }
+   ]
+  },
   "sk-stvr-24": {
    "name": "STVR :24",
    "source": "24.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/24.sk%3ASD%3Ah883101a4a4e1135611997789650bcaf3.m3u8",
@@ -41,7 +3483,7 @@
   "sk-arena-sport-1": {
    "name": "Arena Sport 1",
    "source": "ArenaSport1.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/ArenaSport1.sk%3ASD%3Ahe9999dab9c7ec91b71cfc533d7acb8dc.m3u8",
@@ -60,7 +3502,7 @@
   "sk-arena-sport-2": {
    "name": "Arena Sport 2",
    "source": "ArenaSport2.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/ArenaSport2.sk%3ASD%3Ahb1605f5f6baf5599a349ab0fde68fb6f.m3u8",
@@ -79,7 +3521,7 @@
   "sk-haha": {
    "name": "HAHA TV",
    "source": "HAHATV.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/HAHATV.sk%3ASD%3A7151.m3u8",
@@ -98,7 +3540,7 @@
   "sk-jednotka": {
    "name": "Jednotka",
    "source": "Jednotka.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/Jednotka.sk%3ASD%3Ahb21e051cc8bccc9157ac89c92e905bc3.m3u8",
@@ -117,7 +3559,7 @@
   "sk-lifetv": {
    "name": "LifeTv",
    "source": "LifeTv.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/LifeTv.sk%3ASD%3A8631.m3u8",
@@ -136,7 +3578,7 @@
   "sk-mtr": {
    "name": "MTR",
    "source": "MTR.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/MTR.sk%3ASD%3A9484.m3u8",
@@ -155,7 +3597,7 @@
   "sk-markiza-plus1": {
    "name": "Markíza +1",
    "source": "MarkizaPlus1.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/MarkizaPlus1.sk%3ASD%3Ahd9850659d347fdfdee104823f2c068e6.m3u8",
@@ -174,7 +3616,7 @@
   "sk-markiza": {
    "name": "Markíza",
    "source": "Markiza.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://cdnsk003.panaccess.com/local/Markiza/index.m3u8",
@@ -188,14 +3630,14 @@
      "url": "https://m3m8.gradetv.net/api/s/Markiza.sk%3Afree-tv%3Ahca90ac519cdb43bd85311a15ff4ae1db.m3u8",
      "status": 404,
      "error": null,
-     "checkedAt": "2026-11-21T23:18:03.525Z"
+     "checkedAt": "2026-11-21T23:21:27.712Z"
     }
    ]
   },
   "sk-prima-cool": {
    "name": "Prima Cool SK",
    "source": "PrimaCoolSK.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/PrimaCoolSK.sk%3ASD%3Ahbdb7c53836abecebf4939e8e40000cfa.m3u8",
@@ -214,7 +3656,7 @@
   "sk-prima-krimi": {
    "name": "Prima Krimi SK",
    "source": "PrimaKrimiSK.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/PrimaKrimiSK.sk%3AHD%3Ah955bcc98a6d7207cb4d27ff11602ae5a.m3u8",
@@ -233,7 +3675,7 @@
   "sk-prima": {
    "name": "Prima SK",
    "source": "PrimaSK.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/PrimaSK.sk%3AHD%3Ah0f61eb2ed898968291557b0aeb571a64.m3u8",
@@ -252,7 +3694,7 @@
   "sk-prima-love": {
    "name": "Prima Love SK",
    "source": "PrimaloveSK.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/PrimaloveSK.sk%3ASD%3Ah62c34bcdb06c3b8ef9b8fbd64bb6860b.m3u8",
@@ -271,7 +3713,7 @@
   "sk-senzi": {
    "name": "Senzi",
    "source": "Senzi.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/Senzi.sk%3ASD%3A13236.m3u8",
@@ -290,7 +3732,7 @@
   "sk-stvr-sport": {
    "name": "STVR Šport",
    "source": "Sport.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/Sport.sk%3ASD%3Ah6093db6655a1d328e20ef122d01a87d2.m3u8",
@@ -309,7 +3751,7 @@
   "sk-ta3": {
    "name": "TA3",
    "source": "TA3.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/TA3.sk%3Afree-tv%3A446.m3u8",
@@ -328,7 +3770,7 @@
   "sk-tv-central": {
    "name": "TV Central",
    "source": "TVCentral.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/TVCentral.sk%3ASD%3A15495.m3u8",
@@ -359,7 +3801,7 @@
   "sk-tv-lux": {
    "name": "TV Lux",
    "source": "TVLux.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/TVLux.sk%3ASD%3A15679.m3u8",
@@ -385,14 +3827,14 @@
      "url": "https://stream.tvlux.sk/lux/ngrp:lux.stream_all/playlist.m3u8",
      "status": 404,
      "error": null,
-     "checkedAt": "2026-11-21T23:18:03.525Z"
+     "checkedAt": "2026-11-21T23:21:27.712Z"
     }
    ]
   },
   "sk-tv-panorama": {
    "name": "TV Panorama",
    "source": "TVPanorama.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/TVPanorama.sk%3ASD%3A15802.m3u8",
@@ -411,7 +3853,7 @@
   "sk-tv8": {
    "name": "TV8",
    "source": "TV8.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/TV8.sk%3ASD%3A15330.m3u8",
@@ -449,14 +3891,14 @@
      "url": "http://109.74.145.11:1935/tv8/ngrp:tv8.stream_all/playlist.m3u8",
      "status": 404,
      "error": null,
-     "checkedAt": "2026-11-21T23:18:03.525Z"
+     "checkedAt": "2026-11-21T23:21:27.712Z"
     }
    ]
   },
   "sk-tv9": {
    "name": "TV9",
    "source": "TV9.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/TV9.sk%3ASD%3A15339.m3u8",
@@ -475,7 +3917,7 @@
   "sk-turbo-tv": {
    "name": "Turbo TV",
    "source": "TurboTV.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/TurboTV.sk%3ASD%3A15221.m3u8",
@@ -494,7 +3936,7 @@
   "sk-ducktv": {
    "name": "ducktv",
    "source": "ducktv.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/ducktv.sk%3AHD%3A5858.m3u8",
@@ -549,7 +3991,7 @@
   "sk-ducktv-plus": {
    "name": "ducktv PLUS",
    "source": "ducktvPLUS.sk",
-   "checkedAt": "2026-11-21T23:18:03.525Z",
+   "checkedAt": "2026-11-21T23:21:27.712Z",
    "mirrors": [
     {
      "url": "https://m3m8.gradetv.net/api/s/ducktvPLUS.sk%3ASD%3A5863.m3u8",

@@ -1,8 +1,8 @@
 {
  "version": "2.7.0",
- "generatedAt": "2026-11-21T22:58:07.615Z",
+ "generatedAt": "2026-11-21T23:28:26.230Z",
  "count": 186,
- "mirrorCount": 515,
+ "mirrorCount": 504,
  "categories": [
   {
    "id": "hu-live-orszagos",
@@ -1113,11 +1113,6 @@
     {
      "url": "https://m3m8.gradetv.net/api/s/FilmCafe.hu%3AHungary%3Aha1d37b4e2be581b337ebf214c16fef08.m3u8",
      "host": "m3m8.gradetv.net",
-     "secure": true
-    },
-    {
-     "url": "https://atlantida1.aquax1.cfd/cofyfilm/usergendxn8lzrnd.m3u8",
-     "host": "atlantida1.aquax1.cfd",
      "secure": true
     },
     {
@@ -2439,11 +2434,6 @@
    "background": "https://nuvio-magyar-http.onrender.com/tv-background/1035.png",
    "mirrors": [
     {
-     "url": "http://stream.tveger.hu:8010/live.m3u8",
-     "host": "stream.tveger.hu",
-     "secure": false
-    },
-    {
      "url": "https://m3m8.gradetv.net/api/s/TVEger.hu%3ASD%3A15562.m3u8",
      "host": "m3m8.gradetv.net",
      "secure": true
@@ -2711,11 +2701,6 @@
    "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/4738.png",
    "background": "https://nuvio-magyar-http.onrender.com/tv-background/4738.png",
    "mirrors": [
-    {
-     "url": "http://stream.nmih.hu:7980/live.m3u8",
-     "host": "stream.nmih.hu",
-     "secure": false
-    },
     {
      "url": "https://m3m8.gradetv.net/api/s/OzdiVarosiTV.hu%3ASD%3A10713.m3u8",
      "host": "m3m8.gradetv.net",
@@ -3217,11 +3202,6 @@
    "background": "https://nuvio-magyar-http.onrender.com/tv-background/9802.png",
    "mirrors": [
     {
-     "url": "https://polska.hach.workers.dev/14847.m3u8",
-     "host": "polska.hach.workers.dev",
-     "secure": true
-    },
-    {
      "url": "https://m3m8.gradetv.net/api/s/AXNSpin.hu%3APoland%3A3257.m3u8",
      "host": "m3m8.gradetv.net",
      "secure": true
@@ -3384,11 +3364,6 @@
    "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/9808.png",
    "background": "https://nuvio-magyar-http.onrender.com/tv-background/9808.png",
    "mirrors": [
-    {
-     "url": "http://cloudfront44.lexanetwork.com:1732/hlsrelay003/hls/livestream.sdp.m3u8",
-     "host": "cloudfront44.lexanetwork.com",
-     "secure": false
-    },
     {
      "url": "https://m3m8.gradetv.net/api/s/DTV.hu%3ASD%3A5841.m3u8",
      "host": "m3m8.gradetv.net",
@@ -3671,11 +3646,6 @@
    "background": "https://nuvio-magyar-http.onrender.com/tv-background/9820.png",
    "mirrors": [
     {
-     "url": "https://stream.streaming4u.hu/GolyaTV/index.m3u8",
-     "host": "stream.streaming4u.hu",
-     "secure": true
-    },
-    {
      "url": "https://m3m8.gradetv.net/api/s/GolyaTV.hu%3ASD%3A7015.m3u8",
      "host": "m3m8.gradetv.net",
      "secure": true
@@ -3921,11 +3891,6 @@
      "secure": true
     },
     {
-     "url": "http://91.147.248.75:5080/LiveApp/streams/nvUds5LHykQyOVXZ1706907141950.m3u8",
-     "host": "91.147.248.75",
-     "secure": false
-    },
-    {
      "url": "https://m3m8.gradetv.net/api/s/PVTV.hu%3Afree-tv%3A215.m3u8",
      "host": "m3m8.gradetv.net",
      "secure": true
@@ -4125,11 +4090,6 @@
    "background": "https://nuvio-magyar-http.onrender.com/tv-background/9838.png",
    "mirrors": [
     {
-     "url": "https://stream.streaming4u.hu/TVBudakalasz/tracks-v1a1/mono.m3u8",
-     "host": "stream.streaming4u.hu",
-     "secure": true
-    },
-    {
      "url": "https://m3m8.gradetv.net/api/s/TVBudakalasz.hu%3ASD%3A15448.m3u8",
      "host": "m3m8.gradetv.net",
      "secure": true
@@ -4147,11 +4107,6 @@
    "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/9839.png",
    "background": "https://nuvio-magyar-http.onrender.com/tv-background/9839.png",
    "mirrors": [
-    {
-     "url": "https://stream.streaming4u.hu/TVSzentendre/index.m3u8",
-     "host": "stream.streaming4u.hu",
-     "secure": true
-    },
     {
      "url": "https://m3m8.gradetv.net/api/s/TVSzentendre.hu%3ASD%3A16023.m3u8",
      "host": "m3m8.gradetv.net",
@@ -4227,11 +4182,6 @@
    "background": "https://nuvio-magyar-http.onrender.com/tv-background/9842.png",
    "mirrors": [
     {
-     "url": "https://www.tiszatv.hu/onlinetv/tiszatv_1.m3u8",
-     "host": "www.tiszatv.hu",
-     "secure": true
-    },
-    {
      "url": "https://m3m8.gradetv.net/api/s/TiszaTV.hu%3ASD%3A14897.m3u8",
      "host": "m3m8.gradetv.net",
      "secure": true
@@ -4295,11 +4245,6 @@
    "poster": "https://nuvio-magyar-http.onrender.com/tv-poster/9845.png",
    "background": "https://nuvio-magyar-http.onrender.com/tv-background/9845.png",
    "mirrors": [
-    {
-     "url": "https://stream.nmih.hu:7962/live.m3u8",
-     "host": "stream.nmih.hu",
-     "secure": true
-    },
     {
      "url": "https://m3m8.gradetv.net/api/s/VTVFuzesabony.hu%3ASD%3A16648.m3u8",
      "host": "m3m8.gradetv.net",

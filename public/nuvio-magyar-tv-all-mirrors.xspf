@@ -920,20 +920,12 @@
       <title>Film Café (3)</title>
       <creator>🎬 Élő TV: Film &amp; Sorozat</creator>
       <album>Nuvio Magyar TV</album>
-      <location>https://atlantida1.aquax1.cfd/cofyfilm/usergendxn8lzrnd.m3u8</location>
-      <image>https://nuvio-magyar-http.onrender.com/tv-logos/7074.png</image>
-      <annotation>Klasszikus romantikus filmek, családi mozik, adaptációk és könnyed hétvégi filmek gazdag választéka.</annotation>
-    </track>
-    <track>
-      <title>Film Café (4)</title>
-      <creator>🎬 Élő TV: Film &amp; Sorozat</creator>
-      <album>Nuvio Magyar TV</album>
       <location>https://m3m8.gradetv.net/api/s/FilmCafe.hu%3ARomania%3A6525.m3u8</location>
       <image>https://nuvio-magyar-http.onrender.com/tv-logos/7074.png</image>
       <annotation>Klasszikus romantikus filmek, családi mozik, adaptációk és könnyed hétvégi filmek gazdag választéka.</annotation>
     </track>
     <track>
-      <title>Film Café (5)</title>
+      <title>Film Café (4)</title>
       <creator>🎬 Élő TV: Film &amp; Sorozat</creator>
       <album>Nuvio Magyar TV</album>
       <location>https://gradetv.net:443/api/s/FilmCafe.hu:Hungary:6522.m3u8?via=grade</location>
@@ -2080,20 +2072,12 @@
       <title>TV Eger</title>
       <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
       <album>Nuvio Magyar TV</album>
-      <location>http://stream.tveger.hu:8010/live.m3u8</location>
-      <image>https://nuvio-magyar-http.onrender.com/tv-logos/1035.png</image>
-      <annotation>Eger és a hevesi térség hírei, borászat, történelem és kulturális események.</annotation>
-    </track>
-    <track>
-      <title>TV Eger (2)</title>
-      <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
-      <album>Nuvio Magyar TV</album>
       <location>https://m3m8.gradetv.net/api/s/TVEger.hu%3ASD%3A15562.m3u8</location>
       <image>https://nuvio-magyar-http.onrender.com/tv-logos/1035.png</image>
       <annotation>Eger és a hevesi térség hírei, borászat, történelem és kulturális események.</annotation>
     </track>
     <track>
-      <title>TV Eger (3)</title>
+      <title>TV Eger (2)</title>
       <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
       <album>Nuvio Magyar TV</album>
       <location>https://stream.tveger.hu:8012/live.m3u8</location>
@@ -2288,20 +2272,12 @@
       <title>Ózdi TV</title>
       <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
       <album>Nuvio Magyar TV</album>
-      <location>http://stream.nmih.hu:7980/live.m3u8</location>
-      <image>https://nuvio-magyar-http.onrender.com/tv-logos/4738.png</image>
-      <annotation>Ózd és a borsodi iparvidék híradója, közéleti és kulturális magazinja.</annotation>
-    </track>
-    <track>
-      <title>Ózdi TV (2)</title>
-      <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
-      <album>Nuvio Magyar TV</album>
       <location>https://m3m8.gradetv.net/api/s/OzdiVarosiTV.hu%3ASD%3A10713.m3u8</location>
       <image>https://nuvio-magyar-http.onrender.com/tv-logos/4738.png</image>
       <annotation>Ózd és a borsodi iparvidék híradója, közéleti és kulturális magazinja.</annotation>
     </track>
     <track>
-      <title>Ózdi TV (3)</title>
+      <title>Ózdi TV (2)</title>
       <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
       <album>Nuvio Magyar TV</album>
       <location>https://stream.nmih.hu:7982/live.m3u8</location>
@@ -2680,7 +2656,7 @@
       <title>AXN Spin</title>
       <creator>🎬 Élő TV: Film &amp; Sorozat</creator>
       <album>Nuvio Magyar TV</album>
-      <location>https://polska.hach.workers.dev/14847.m3u8</location>
+      <location>https://m3m8.gradetv.net/api/s/AXNSpin.hu%3APoland%3A3257.m3u8</location>
       <image>https://nuvio-magyar-http.onrender.com/tv-logos/9802.png</image>
       <annotation>Fiataloknak szóló akció, fantasy és anime sorozatok.</annotation>
     </track>
@@ -2688,20 +2664,12 @@
       <title>AXN Spin (2)</title>
       <creator>🎬 Élő TV: Film &amp; Sorozat</creator>
       <album>Nuvio Magyar TV</album>
-      <location>https://m3m8.gradetv.net/api/s/AXNSpin.hu%3APoland%3A3257.m3u8</location>
-      <image>https://nuvio-magyar-http.onrender.com/tv-logos/9802.png</image>
-      <annotation>Fiataloknak szóló akció, fantasy és anime sorozatok.</annotation>
-    </track>
-    <track>
-      <title>AXN Spin (3)</title>
-      <creator>🎬 Élő TV: Film &amp; Sorozat</creator>
-      <album>Nuvio Magyar TV</album>
       <location>https://cronos.mangora1.cfd/spyn/usergencs85ja0j1rrnd.m3u8</location>
       <image>https://nuvio-magyar-http.onrender.com/tv-logos/9802.png</image>
       <annotation>Fiataloknak szóló akció, fantasy és anime sorozatok.</annotation>
     </track>
     <track>
-      <title>AXN Spin (4)</title>
+      <title>AXN Spin (3)</title>
       <creator>🎬 Élő TV: Film &amp; Sorozat</creator>
       <album>Nuvio Magyar TV</album>
       <location>https://m3m8.gradetv.net/api/s/AXNSpin.hu%3ASD%3A3258.m3u8</location>
@@ -2822,14 +2790,6 @@
     </track>
     <track>
       <title>DTV</title>
-      <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
-      <album>Nuvio Magyar TV</album>
-      <location>http://cloudfront44.lexanetwork.com:1732/hlsrelay003/hls/livestream.sdp.m3u8</location>
-      <image>https://nuvio-magyar-http.onrender.com/tv-logos/9808.png</image>
-      <annotation>DTV helyi és körzeti televízió élő adása.</annotation>
-    </track>
-    <track>
-      <title>DTV (2)</title>
       <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
       <album>Nuvio Magyar TV</album>
       <location>https://m3m8.gradetv.net/api/s/DTV.hu%3ASD%3A5841.m3u8</location>
@@ -3032,14 +2992,6 @@
       <title>Golya TV</title>
       <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
       <album>Nuvio Magyar TV</album>
-      <location>https://stream.streaming4u.hu/GolyaTV/index.m3u8</location>
-      <image>https://nuvio-magyar-http.onrender.com/tv-logos/9820.png</image>
-      <annotation>Golya TV helyi és körzeti televízió élő adása.</annotation>
-    </track>
-    <track>
-      <title>Golya TV (2)</title>
-      <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
-      <album>Nuvio Magyar TV</album>
       <location>https://m3m8.gradetv.net/api/s/GolyaTV.hu%3ASD%3A7015.m3u8</location>
       <image>https://nuvio-magyar-http.onrender.com/tv-logos/9820.png</image>
       <annotation>Golya TV helyi és körzeti televízió élő adása.</annotation>
@@ -3224,14 +3176,6 @@
       <title>PVTV (3)</title>
       <creator>⚽ Élő TV: Sport, Zene &amp; Életmód</creator>
       <album>Nuvio Magyar TV</album>
-      <location>http://91.147.248.75:5080/LiveApp/streams/nvUds5LHykQyOVXZ1706907141950.m3u8</location>
-      <image>https://nuvio-magyar-http.onrender.com/tv-logos/9830.png</image>
-      <annotation>Horgász és vadász közvetítések a természet szerelmeseinek.</annotation>
-    </track>
-    <track>
-      <title>PVTV (4)</title>
-      <creator>⚽ Élő TV: Sport, Zene &amp; Életmód</creator>
-      <album>Nuvio Magyar TV</album>
       <location>https://m3m8.gradetv.net/api/s/PVTV.hu%3Afree-tv%3A215.m3u8</location>
       <image>https://nuvio-magyar-http.onrender.com/tv-logos/9830.png</image>
       <annotation>Horgász és vadász közvetítések a természet szerelmeseinek.</annotation>
@@ -3384,28 +3328,12 @@
       <title>TV Budakalasz</title>
       <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
       <album>Nuvio Magyar TV</album>
-      <location>https://stream.streaming4u.hu/TVBudakalasz/tracks-v1a1/mono.m3u8</location>
-      <image>https://nuvio-magyar-http.onrender.com/tv-logos/9838.png</image>
-      <annotation>TV Budakalasz helyi és körzeti televízió élő adása.</annotation>
-    </track>
-    <track>
-      <title>TV Budakalasz (2)</title>
-      <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
-      <album>Nuvio Magyar TV</album>
       <location>https://m3m8.gradetv.net/api/s/TVBudakalasz.hu%3ASD%3A15448.m3u8</location>
       <image>https://nuvio-magyar-http.onrender.com/tv-logos/9838.png</image>
       <annotation>TV Budakalasz helyi és körzeti televízió élő adása.</annotation>
     </track>
     <track>
       <title>TV Szentendre</title>
-      <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
-      <album>Nuvio Magyar TV</album>
-      <location>https://stream.streaming4u.hu/TVSzentendre/index.m3u8</location>
-      <image>https://nuvio-magyar-http.onrender.com/tv-logos/9839.png</image>
-      <annotation>TV Szentendre helyi és körzeti televízió élő adása.</annotation>
-    </track>
-    <track>
-      <title>TV Szentendre (2)</title>
       <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
       <album>Nuvio Magyar TV</album>
       <location>https://m3m8.gradetv.net/api/s/TVSzentendre.hu%3ASD%3A16023.m3u8</location>
@@ -3464,14 +3392,6 @@
       <title>Tisza TV</title>
       <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
       <album>Nuvio Magyar TV</album>
-      <location>https://www.tiszatv.hu/onlinetv/tiszatv_1.m3u8</location>
-      <image>https://nuvio-magyar-http.onrender.com/tv-logos/9842.png</image>
-      <annotation>Tisza TV helyi és körzeti televízió élő adása.</annotation>
-    </track>
-    <track>
-      <title>Tisza TV (2)</title>
-      <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
-      <album>Nuvio Magyar TV</album>
       <location>https://m3m8.gradetv.net/api/s/TiszaTV.hu%3ASD%3A14897.m3u8</location>
       <image>https://nuvio-magyar-http.onrender.com/tv-logos/9842.png</image>
       <annotation>Tisza TV helyi és körzeti televízió élő adása.</annotation>
@@ -3510,14 +3430,6 @@
     </track>
     <track>
       <title>VTV Fuzesabony</title>
-      <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
-      <album>Nuvio Magyar TV</album>
-      <location>https://stream.nmih.hu:7962/live.m3u8</location>
-      <image>https://nuvio-magyar-http.onrender.com/tv-logos/9845.png</image>
-      <annotation>VTV Fuzesabony helyi és körzeti televízió élő adása.</annotation>
-    </track>
-    <track>
-      <title>VTV Fuzesabony (2)</title>
       <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
       <album>Nuvio Magyar TV</album>
       <location>https://m3m8.gradetv.net/api/s/VTVFuzesabony.hu%3ASD%3A16648.m3u8</location>

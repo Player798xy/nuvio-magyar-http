@@ -664,7 +664,7 @@
       <title>TV Eger</title>
       <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
       <album>Nuvio Magyar TV</album>
-      <location>http://stream.tveger.hu:8010/live.m3u8</location>
+      <location>https://m3m8.gradetv.net/api/s/TVEger.hu%3ASD%3A15562.m3u8</location>
       <image>https://nuvio-magyar-http.onrender.com/tv-logos/1035.png</image>
       <annotation>Eger és a hevesi térség hírei, borászat, történelem és kulturális események.</annotation>
     </track>
@@ -752,7 +752,7 @@
       <title>Ózdi TV</title>
       <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
       <album>Nuvio Magyar TV</album>
-      <location>http://stream.nmih.hu:7980/live.m3u8</location>
+      <location>https://m3m8.gradetv.net/api/s/OzdiVarosiTV.hu%3ASD%3A10713.m3u8</location>
       <image>https://nuvio-magyar-http.onrender.com/tv-logos/4738.png</image>
       <annotation>Ózd és a borsodi iparvidék híradója, közéleti és kulturális magazinja.</annotation>
     </track>
@@ -912,7 +912,7 @@
       <title>AXN Spin</title>
       <creator>🎬 Élő TV: Film &amp; Sorozat</creator>
       <album>Nuvio Magyar TV</album>
-      <location>https://polska.hach.workers.dev/14847.m3u8</location>
+      <location>https://m3m8.gradetv.net/api/s/AXNSpin.hu%3APoland%3A3257.m3u8</location>
       <image>https://nuvio-magyar-http.onrender.com/tv-logos/9802.png</image>
       <annotation>Fiataloknak szóló akció, fantasy és anime sorozatok.</annotation>
     </track>
@@ -960,7 +960,7 @@
       <title>DTV</title>
       <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
       <album>Nuvio Magyar TV</album>
-      <location>http://cloudfront44.lexanetwork.com:1732/hlsrelay003/hls/livestream.sdp.m3u8</location>
+      <location>https://m3m8.gradetv.net/api/s/DTV.hu%3ASD%3A5841.m3u8</location>
       <image>https://nuvio-magyar-http.onrender.com/tv-logos/9808.png</image>
       <annotation>DTV helyi és körzeti televízió élő adása.</annotation>
     </track>
@@ -1056,7 +1056,7 @@
       <title>Golya TV</title>
       <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
       <album>Nuvio Magyar TV</album>
-      <location>https://stream.streaming4u.hu/GolyaTV/index.m3u8</location>
+      <location>https://m3m8.gradetv.net/api/s/GolyaTV.hu%3ASD%3A7015.m3u8</location>
       <image>https://nuvio-magyar-http.onrender.com/tv-logos/9820.png</image>
       <annotation>Golya TV helyi és körzeti televízió élő adása.</annotation>
     </track>
@@ -1200,7 +1200,7 @@
       <title>TV Budakalasz</title>
       <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
       <album>Nuvio Magyar TV</album>
-      <location>https://stream.streaming4u.hu/TVBudakalasz/tracks-v1a1/mono.m3u8</location>
+      <location>https://m3m8.gradetv.net/api/s/TVBudakalasz.hu%3ASD%3A15448.m3u8</location>
       <image>https://nuvio-magyar-http.onrender.com/tv-logos/9838.png</image>
       <annotation>TV Budakalasz helyi és körzeti televízió élő adása.</annotation>
     </track>
@@ -1208,7 +1208,7 @@
       <title>TV Szentendre</title>
       <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
       <album>Nuvio Magyar TV</album>
-      <location>https://stream.streaming4u.hu/TVSzentendre/index.m3u8</location>
+      <location>https://m3m8.gradetv.net/api/s/TVSzentendre.hu%3ASD%3A16023.m3u8</location>
       <image>https://nuvio-magyar-http.onrender.com/tv-logos/9839.png</image>
       <annotation>TV Szentendre helyi és körzeti televízió élő adása.</annotation>
     </track>
@@ -1232,7 +1232,7 @@
       <title>Tisza TV</title>
       <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
       <album>Nuvio Magyar TV</album>
-      <location>https://www.tiszatv.hu/onlinetv/tiszatv_1.m3u8</location>
+      <location>https://m3m8.gradetv.net/api/s/TiszaTV.hu%3ASD%3A14897.m3u8</location>
       <image>https://nuvio-magyar-http.onrender.com/tv-logos/9842.png</image>
       <annotation>Tisza TV helyi és körzeti televízió élő adása.</annotation>
     </track>
@@ -1256,7 +1256,7 @@
       <title>VTV Fuzesabony</title>
       <creator>📍 Élő TV: Helyi &amp; Városi TV-k</creator>
       <album>Nuvio Magyar TV</album>
-      <location>https://stream.nmih.hu:7962/live.m3u8</location>
+      <location>https://m3m8.gradetv.net/api/s/VTVFuzesabony.hu%3ASD%3A16648.m3u8</location>
       <image>https://nuvio-magyar-http.onrender.com/tv-logos/9845.png</image>
       <annotation>VTV Fuzesabony helyi és körzeti televízió élő adása.</annotation>
     </track>

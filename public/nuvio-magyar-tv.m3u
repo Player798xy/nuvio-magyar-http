@@ -164,7 +164,7 @@ https://cloudfront44.lexanetwork.com:1344/freerelay/zegtv.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="5137" tvg-name="Kapos TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/5137.png" group-title="📍 Élő TV: Helyi & Városi TV-k",Kapos TV
 https://cloudfront63.lexanetwork.com:1344/relay01/livestream004.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="1035" tvg-name="TV Eger" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/1035.png" group-title="📍 Élő TV: Helyi & Városi TV-k",TV Eger
-http://stream.tveger.hu:8010/live.m3u8
+https://m3m8.gradetv.net/api/s/TVEger.hu%3ASD%3A15562.m3u8
 #EXTINF:-1 tvg-id="4788" tvg-name="Szolnok TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/4788.png" group-title="📍 Élő TV: Helyi & Városi TV-k",Szolnok TV
 https://cloudfront44.lexanetwork.com:1344/relay01/livestream004.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="1821" tvg-name="Gyöngyösi TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/1821.png" group-title="📍 Élő TV: Helyi & Városi TV-k",Gyöngyösi TV
@@ -186,7 +186,7 @@ https://cloudfront41.lexanetwork.com:1344/relay03/livestream003.sdp/playlist.m3u
 #EXTINF:-1 tvg-id="4699" tvg-name="Halom TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/4699.png" group-title="📍 Élő TV: Helyi & Városi TV-k",Halom TV
 http://212.92.13.108:8080/live/livestream1.m3u8
 #EXTINF:-1 tvg-id="4738" tvg-name="Ózdi TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/4738.png" group-title="📍 Élő TV: Helyi & Városi TV-k",Ózdi TV
-http://stream.nmih.hu:7980/live.m3u8
+https://m3m8.gradetv.net/api/s/OzdiVarosiTV.hu%3ASD%3A10713.m3u8
 #EXTINF:-1 tvg-id="4792" tvg-name="XVTV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/4792.png" group-title="📍 Élő TV: Helyi & Városi TV-k",XVTV
 https://cloudfront44.lexanetwork.com:1344/relay01/HDE051.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="4794" tvg-name="Jászsági Térségi TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/4794.png" group-title="📍 Élő TV: Helyi & Városi TV-k",Jászsági Térségi TV
@@ -226,7 +226,7 @@ https://cloudfront44.lexanetwork.com:1344/freerelay/16tv.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="9801" tvg-name="ATV Spirit" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9801.png" group-title="🔴 Élő TV: Országos & Kereskedelmi",ATV Spirit
 https://streamservers.atv.hu/atvliveedge/_definst_/atvstream_2_aac/playlist.m3u8
 #EXTINF:-1 tvg-id="9802" tvg-name="AXN Spin" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9802.png" group-title="🎬 Élő TV: Film & Sorozat",AXN Spin
-https://polska.hach.workers.dev/14847.m3u8
+https://m3m8.gradetv.net/api/s/AXNSpin.hu%3APoland%3A3257.m3u8
 #EXTINF:-1 tvg-id="9803" tvg-name="Animal Planet" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9803.png" group-title="🌍 Élő TV: Ismeretterjesztő & Doksi",Animal Planet
 http://88.212.7.14/live/animal_hun/index.m3u8
 #EXTINF:-1 tvg-id="9804" tvg-name="BTV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9804.png" group-title="📍 Élő TV: Helyi & Városi TV-k",BTV
@@ -238,7 +238,7 @@ https://cstv.medialivecdn.hu/csurgotv/27725804dc13aa23b3970414524d2dbf.sdp/playl
 #EXTINF:-1 tvg-id="9807" tvg-name="DSTV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9807.png" group-title="📍 Élő TV: Helyi & Városi TV-k",DSTV
 http://79.120.178.90:1935/dstv/dstvlive/playlist.m3u8
 #EXTINF:-1 tvg-id="9808" tvg-name="DTV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9808.png" group-title="📍 Élő TV: Helyi & Városi TV-k",DTV
-http://cloudfront44.lexanetwork.com:1732/hlsrelay003/hls/livestream.sdp.m3u8
+https://m3m8.gradetv.net/api/s/DTV.hu%3ASD%3A5841.m3u8
 #EXTINF:-1 tvg-id="9809" tvg-name="Daru TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9809.png" group-title="📍 Élő TV: Helyi & Városi TV-k",Daru TV
 https://5cd03f21c7193.streamlock.net/darutv/darutvlive/playlist.m3u8
 #EXTINF:-1 tvg-id="9810" tvg-name="Dikh TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9810.png" group-title="🔴 Élő TV: Országos & Kereskedelmi",Dikh TV
@@ -262,7 +262,7 @@ http://88.212.7.14/live/fn_hungary/index.m3u8
 #EXTINF:-1 tvg-id="9819" tvg-name="Globo TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9819.png" group-title="📍 Élő TV: Helyi & Városi TV-k",Globo TV
 https://stream.streaming4u.hu/GloboTV/index.m3u8
 #EXTINF:-1 tvg-id="9820" tvg-name="Golya TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9820.png" group-title="📍 Élő TV: Helyi & Városi TV-k",Golya TV
-https://stream.streaming4u.hu/GolyaTV/index.m3u8
+https://m3m8.gradetv.net/api/s/GolyaTV.hu%3ASD%3A7015.m3u8
 #EXTINF:-1 tvg-id="9821" tvg-name="HGTV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9821.png" group-title="🌍 Élő TV: Ismeretterjesztő & Doksi",HGTV
 http://88.212.7.14/live/hgtv_hun/index.m3u8
 #EXTINF:-1 tvg-id="9822" tvg-name="Hangulat TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9822.png" group-title="📍 Élő TV: Helyi & Városi TV-k",Hangulat TV
@@ -298,21 +298,21 @@ http://88.212.7.14/live/story_4_cze_atk/index.m3u8
 #EXTINF:-1 tvg-id="9837" tvg-name="Szecseny TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9837.png" group-title="📍 Élő TV: Helyi & Városi TV-k",Szecseny TV
 http://iptv.eurocable.co.hu/EC-SZECSENYTVHD/index.m3u8
 #EXTINF:-1 tvg-id="9838" tvg-name="TV Budakalasz" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9838.png" group-title="📍 Élő TV: Helyi & Városi TV-k",TV Budakalasz
-https://stream.streaming4u.hu/TVBudakalasz/tracks-v1a1/mono.m3u8
+https://m3m8.gradetv.net/api/s/TVBudakalasz.hu%3ASD%3A15448.m3u8
 #EXTINF:-1 tvg-id="9839" tvg-name="TV Szentendre" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9839.png" group-title="📍 Élő TV: Helyi & Városi TV-k",TV Szentendre
-https://stream.streaming4u.hu/TVSzentendre/index.m3u8
+https://m3m8.gradetv.net/api/s/TVSzentendre.hu%3ASD%3A16023.m3u8
 #EXTINF:-1 tvg-id="9840" tvg-name="Tatai TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9840.png" group-title="📍 Élő TV: Helyi & Városi TV-k",Tatai TV
 https://cloudfront44.lexanetwork.com:1344/relay01/broadcast006.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="9841" tvg-name="The Fishing & Hunting Channel" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9841.png" group-title="⚽ Élő TV: Sport, Zene & Életmód",The Fishing & Hunting Channel
 http://88.212.7.14/live/fishing_hun/index.m3u8
 #EXTINF:-1 tvg-id="9842" tvg-name="Tisza TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9842.png" group-title="📍 Élő TV: Helyi & Városi TV-k",Tisza TV
-https://www.tiszatv.hu/onlinetv/tiszatv_1.m3u8
+https://m3m8.gradetv.net/api/s/TiszaTV.hu%3ASD%3A14897.m3u8
 #EXTINF:-1 tvg-id="9843" tvg-name="Travel Channel" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9843.png" group-title="🌍 Élő TV: Ismeretterjesztő & Doksi",Travel Channel
 http://88.212.7.14/live/travel_hun/index.m3u8
 #EXTINF:-1 tvg-id="9844" tvg-name="Trimedio TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9844.png" group-title="📍 Élő TV: Helyi & Városi TV-k",Trimedio TV
 https://stream.streaming4u.hu/TriMedioTV/index.m3u8
 #EXTINF:-1 tvg-id="9845" tvg-name="VTV Fuzesabony" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9845.png" group-title="📍 Élő TV: Helyi & Városi TV-k",VTV Fuzesabony
-https://stream.nmih.hu:7962/live.m3u8
+https://m3m8.gradetv.net/api/s/VTVFuzesabony.hu%3ASD%3A16648.m3u8
 #EXTINF:-1 tvg-id="9846" tvg-name="Viasat Explore" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9846.png" group-title="🌍 Élő TV: Ismeretterjesztő & Doksi",Viasat Explore
 http://205.237.104.26:8080/stream/345/index.m3u8
 #EXTINF:-1 tvg-id="9847" tvg-name="Viasat History" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9847.png" group-title="🌍 Élő TV: Ismeretterjesztő & Doksi",Viasat History
@@ -536,7 +536,7 @@ https://cloudfront44.lexanetwork.com:1344/freerelay/zegtv.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="5137" tvg-name="Kapos TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/5137.png" group-title="Összes",Kapos TV
 https://cloudfront63.lexanetwork.com:1344/relay01/livestream004.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="1035" tvg-name="TV Eger" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/1035.png" group-title="Összes",TV Eger
-http://stream.tveger.hu:8010/live.m3u8
+https://m3m8.gradetv.net/api/s/TVEger.hu%3ASD%3A15562.m3u8
 #EXTINF:-1 tvg-id="4788" tvg-name="Szolnok TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/4788.png" group-title="Összes",Szolnok TV
 https://cloudfront44.lexanetwork.com:1344/relay01/livestream004.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="1821" tvg-name="Gyöngyösi TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/1821.png" group-title="Összes",Gyöngyösi TV
@@ -558,7 +558,7 @@ https://cloudfront41.lexanetwork.com:1344/relay03/livestream003.sdp/playlist.m3u
 #EXTINF:-1 tvg-id="4699" tvg-name="Halom TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/4699.png" group-title="Összes",Halom TV
 http://212.92.13.108:8080/live/livestream1.m3u8
 #EXTINF:-1 tvg-id="4738" tvg-name="Ózdi TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/4738.png" group-title="Összes",Ózdi TV
-http://stream.nmih.hu:7980/live.m3u8
+https://m3m8.gradetv.net/api/s/OzdiVarosiTV.hu%3ASD%3A10713.m3u8
 #EXTINF:-1 tvg-id="4792" tvg-name="XVTV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/4792.png" group-title="Összes",XVTV
 https://cloudfront44.lexanetwork.com:1344/relay01/HDE051.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="4794" tvg-name="Jászsági Térségi TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/4794.png" group-title="Összes",Jászsági Térségi TV
@@ -598,7 +598,7 @@ https://cloudfront44.lexanetwork.com:1344/freerelay/16tv.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="9801" tvg-name="ATV Spirit" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9801.png" group-title="Összes",ATV Spirit
 https://streamservers.atv.hu/atvliveedge/_definst_/atvstream_2_aac/playlist.m3u8
 #EXTINF:-1 tvg-id="9802" tvg-name="AXN Spin" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9802.png" group-title="Összes",AXN Spin
-https://polska.hach.workers.dev/14847.m3u8
+https://m3m8.gradetv.net/api/s/AXNSpin.hu%3APoland%3A3257.m3u8
 #EXTINF:-1 tvg-id="9803" tvg-name="Animal Planet" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9803.png" group-title="Összes",Animal Planet
 http://88.212.7.14/live/animal_hun/index.m3u8
 #EXTINF:-1 tvg-id="9804" tvg-name="BTV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9804.png" group-title="Összes",BTV
@@ -610,7 +610,7 @@ https://cstv.medialivecdn.hu/csurgotv/27725804dc13aa23b3970414524d2dbf.sdp/playl
 #EXTINF:-1 tvg-id="9807" tvg-name="DSTV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9807.png" group-title="Összes",DSTV
 http://79.120.178.90:1935/dstv/dstvlive/playlist.m3u8
 #EXTINF:-1 tvg-id="9808" tvg-name="DTV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9808.png" group-title="Összes",DTV
-http://cloudfront44.lexanetwork.com:1732/hlsrelay003/hls/livestream.sdp.m3u8
+https://m3m8.gradetv.net/api/s/DTV.hu%3ASD%3A5841.m3u8
 #EXTINF:-1 tvg-id="9809" tvg-name="Daru TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9809.png" group-title="Összes",Daru TV
 https://5cd03f21c7193.streamlock.net/darutv/darutvlive/playlist.m3u8
 #EXTINF:-1 tvg-id="9810" tvg-name="Dikh TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9810.png" group-title="Összes",Dikh TV
@@ -634,7 +634,7 @@ http://88.212.7.14/live/fn_hungary/index.m3u8
 #EXTINF:-1 tvg-id="9819" tvg-name="Globo TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9819.png" group-title="Összes",Globo TV
 https://stream.streaming4u.hu/GloboTV/index.m3u8
 #EXTINF:-1 tvg-id="9820" tvg-name="Golya TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9820.png" group-title="Összes",Golya TV
-https://stream.streaming4u.hu/GolyaTV/index.m3u8
+https://m3m8.gradetv.net/api/s/GolyaTV.hu%3ASD%3A7015.m3u8
 #EXTINF:-1 tvg-id="9821" tvg-name="HGTV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9821.png" group-title="Összes",HGTV
 http://88.212.7.14/live/hgtv_hun/index.m3u8
 #EXTINF:-1 tvg-id="9822" tvg-name="Hangulat TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9822.png" group-title="Összes",Hangulat TV
@@ -670,21 +670,21 @@ http://88.212.7.14/live/story_4_cze_atk/index.m3u8
 #EXTINF:-1 tvg-id="9837" tvg-name="Szecseny TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9837.png" group-title="Összes",Szecseny TV
 http://iptv.eurocable.co.hu/EC-SZECSENYTVHD/index.m3u8
 #EXTINF:-1 tvg-id="9838" tvg-name="TV Budakalasz" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9838.png" group-title="Összes",TV Budakalasz
-https://stream.streaming4u.hu/TVBudakalasz/tracks-v1a1/mono.m3u8
+https://m3m8.gradetv.net/api/s/TVBudakalasz.hu%3ASD%3A15448.m3u8
 #EXTINF:-1 tvg-id="9839" tvg-name="TV Szentendre" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9839.png" group-title="Összes",TV Szentendre
-https://stream.streaming4u.hu/TVSzentendre/index.m3u8
+https://m3m8.gradetv.net/api/s/TVSzentendre.hu%3ASD%3A16023.m3u8
 #EXTINF:-1 tvg-id="9840" tvg-name="Tatai TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9840.png" group-title="Összes",Tatai TV
 https://cloudfront44.lexanetwork.com:1344/relay01/broadcast006.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="9841" tvg-name="The Fishing & Hunting Channel" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9841.png" group-title="Összes",The Fishing & Hunting Channel
 http://88.212.7.14/live/fishing_hun/index.m3u8
 #EXTINF:-1 tvg-id="9842" tvg-name="Tisza TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9842.png" group-title="Összes",Tisza TV
-https://www.tiszatv.hu/onlinetv/tiszatv_1.m3u8
+https://m3m8.gradetv.net/api/s/TiszaTV.hu%3ASD%3A14897.m3u8
 #EXTINF:-1 tvg-id="9843" tvg-name="Travel Channel" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9843.png" group-title="Összes",Travel Channel
 http://88.212.7.14/live/travel_hun/index.m3u8
 #EXTINF:-1 tvg-id="9844" tvg-name="Trimedio TV" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9844.png" group-title="Összes",Trimedio TV
 https://stream.streaming4u.hu/TriMedioTV/index.m3u8
 #EXTINF:-1 tvg-id="9845" tvg-name="VTV Fuzesabony" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9845.png" group-title="Összes",VTV Fuzesabony
-https://stream.nmih.hu:7962/live.m3u8
+https://m3m8.gradetv.net/api/s/VTVFuzesabony.hu%3ASD%3A16648.m3u8
 #EXTINF:-1 tvg-id="9846" tvg-name="Viasat Explore" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9846.png" group-title="Összes",Viasat Explore
 http://205.237.104.26:8080/stream/345/index.m3u8
 #EXTINF:-1 tvg-id="9847" tvg-name="Viasat History" tvg-logo="https://nuvio-magyar-http.onrender.com/tv-logos/9847.png" group-title="Összes",Viasat History
