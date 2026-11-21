@@ -9,6 +9,7 @@ const SCHEDULE_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 const MAX_SCHEDULE_CACHE = 200;
 const INIT_TIMEOUT_MS = 8000;
 const SCHEDULE_TIMEOUT_MS = 8000;
+const BULK_TIMEOUT_MS = 25000;
 
 // port.hu refuses some consumer ISP ranges at TCP level, so an outbound proxy
 // may be required. Only the port.hu requests go through it: relay, health
@@ -28,6 +29,13 @@ const EPG_REQUEST_GAP_MS = (() => {
   return Math.min(gap, 2000);
 })();
 const EPG_MAX_CONSECUTIVE_FAILURES = 3;
+// tvapi accepts repeated channel_id[] params, so a whole category can be
+// fetched in a handful of requests instead of one per channel.
+const SCHEDULE_BATCH_SIZE = (() => {
+  const raw = Number(process.env.EPG_BATCH_SIZE);
+  const size = Number.isFinite(raw) ? raw : 12;
+  return Math.min(Math.max(size, 1), 30);
+})();
 
 const { ProxyAgent } = (() => {
   try { return require('undici'); } catch (e) { return {}; }
@@ -270,6 +278,49 @@ function formatHm(isoStr) {
   return m ? m[1] : '';
 }
 
+function parsePrograms(rawPrograms) {
+  return rawPrograms
+    .map(p => ({
+      title: String(p.title || '').trim(),
+      episodeTitle: p.episode_title ? String(p.episode_title).trim() : '',
+      shortDesc: p.short_description ? String(p.short_description).trim() : '',
+      startMs: Date.parse(p.start_datetime),
+      endMs: Date.parse(p.end_datetime),
+      startHm: formatHm(p.start_datetime),
+      endHm: formatHm(p.end_datetime)
+    }))
+    .filter(p => p.title && !isNaN(p.startMs) && !isNaN(p.endMs))
+    .sort((a, b) => a.startMs - b.startMs);
+}
+
+/** Flattens the tvapi response (date buckets → channels → programs) into id → programs. */
+function programsByChannelId(data) {
+  const map = new Map();
+  for (const val of Object.values(data || {})) {
+    const chList = Array.isArray(val?.channels) ? val.channels : [];
+    for (const chObj of chList) {
+      if (!chObj || !chObj.id || !Array.isArray(chObj.programs)) continue;
+      const list = map.get(chObj.id) || [];
+      list.push(...chObj.programs);
+      map.set(chObj.id, list);
+    }
+  }
+  return map;
+}
+
+function scheduleCacheValid(portId, todayStr) {
+  const cached = channelScheduleCache.get(portId);
+  return Boolean(cached && cached.dayStr === todayStr && Date.now() - cached.ts < SCHEDULE_CACHE_TTL_MS);
+}
+
+function cacheSchedule(portId, dayStr, programs) {
+  if (channelScheduleCache.size >= MAX_SCHEDULE_CACHE) {
+    const firstKey = channelScheduleCache.keys().next().value;
+    if (firstKey !== undefined) channelScheduleCache.delete(firstKey);
+  }
+  channelScheduleCache.set(portId, { ts: Date.now(), dayStr, programs });
+}
+
 async function fetchChannelSchedule(portId) {
   const { todayStr, tomorrowStr } = getBudapestDateStrings();
   const cached = channelScheduleCache.get(portId);
@@ -294,35 +345,9 @@ async function fetchChannelSchedule(portId) {
         return cached ? cached.programs : [];
       }
       const data = await res.json();
+      const parsed = parsePrograms(programsByChannelId(data).get(portId) || []);
 
-      const programs = [];
-      for (const val of Object.values(data || {})) {
-        const chList = Array.isArray(val?.channels) ? val.channels : [];
-        for (const chObj of chList) {
-          if (chObj.id === portId && Array.isArray(chObj.programs)) {
-            programs.push(...chObj.programs);
-          }
-        }
-      }
-
-      const parsed = programs
-        .map(p => ({
-          title: String(p.title || '').trim(),
-          episodeTitle: p.episode_title ? String(p.episode_title).trim() : '',
-          shortDesc: p.short_description ? String(p.short_description).trim() : '',
-          startMs: Date.parse(p.start_datetime),
-          endMs: Date.parse(p.end_datetime),
-          startHm: formatHm(p.start_datetime),
-          endHm: formatHm(p.end_datetime)
-        }))
-        .filter(p => p.title && !isNaN(p.startMs) && !isNaN(p.endMs))
-        .sort((a, b) => a.startMs - b.startMs);
-
-      if (channelScheduleCache.size >= MAX_SCHEDULE_CACHE) {
-        const firstKey = channelScheduleCache.keys().next().value;
-        if (firstKey !== undefined) channelScheduleCache.delete(firstKey);
-      }
-      channelScheduleCache.set(portId, { ts: Date.now(), dayStr: todayStr, programs: parsed });
+      cacheSchedule(portId, todayStr, parsed);
       markProviderUp();
       return parsed;
     } catch (error) {
@@ -337,6 +362,75 @@ async function fetchChannelSchedule(portId) {
   } finally {
     inflightSchedules.delete(inflightKey);
   }
+}
+
+/**
+ * One tvapi call for up to SCHEDULE_BATCH_SIZE channels. Populates the same
+ * per-channel cache the single-channel path uses, so callers never notice.
+ */
+async function fetchScheduleBatch(portIds) {
+  const { todayStr, tomorrowStr } = getBudapestDateStrings();
+  const missing = (portIds || []).filter(id => !scheduleCacheValid(id, todayStr));
+  if (!missing.length || !providerReady()) return;
+
+  const params = missing.map(id => `channel_id[]=${encodeURIComponent(id)}`).join('&');
+  try {
+    await pacePortRequests();
+    const res = await portFetch(
+      `https://port.hu/tvapi?${params}&i_datetime_from=${todayStr}&i_datetime_to=${tomorrowStr}`,
+      BULK_TIMEOUT_MS
+    );
+    if (!res.ok) {
+      noteScheduleFailure(`HTTP ${res.status}`);
+      if (res.status === 429) markProviderDown('HTTP 429', retryAfterMs(res) || undefined);
+      return;
+    }
+
+    const byId = programsByChannelId(await res.json());
+    for (const id of missing) {
+      cacheSchedule(id, todayStr, parsePrograms(byId.get(id) || []));
+    }
+    markProviderUp();
+  } catch (error) {
+    noteScheduleFailure(error && error.name === 'TimeoutError' ? 'időtúllépés' : (error && error.message));
+  }
+}
+
+/**
+ * Warms the schedule cache for a whole category/guide in a few batched calls.
+ * Returns the number of channels port.hu knows about.
+ */
+let prefetchChain = Promise.resolve();
+
+function prefetchSchedules(channels) {
+  // Serialize concurrent guide/grid/XMLTV warmups so they share the cache
+  // instead of firing duplicate batches.
+  const task = () => prefetchSchedulesInner(channels);
+  const run = prefetchChain.then(task, task);
+  prefetchChain = run.then(() => undefined, () => undefined);
+  return run;
+}
+
+async function prefetchSchedulesInner(channels) {
+  if (!providerReady()) return 0;
+
+  const ids = [];
+  const seen = new Set();
+  for (const channel of channels || []) {
+    const id = await resolvePortChannelId(channel.name, channel.channelId || channel.id);
+    if (id && !seen.has(id)) {
+      seen.add(id);
+      ids.push(id);
+    }
+  }
+
+  const { todayStr } = getBudapestDateStrings();
+  const missing = ids.filter(id => !scheduleCacheValid(id, todayStr));
+  for (let i = 0; i < missing.length; i += SCHEDULE_BATCH_SIZE) {
+    if (!providerReady()) break;
+    await fetchScheduleBatch(missing.slice(i, i + SCHEDULE_BATCH_SIZE));
+  }
+  return ids.length;
 }
 
 /**
@@ -417,6 +511,7 @@ function formatEpgMetaText(epg) {
 module.exports = {
   getChannelEpg,
   getChannelSchedule,
+  prefetchSchedules,
   getEpgProviderStatus,
   formatEpgStreamBanner,
   formatEpgMetaText,

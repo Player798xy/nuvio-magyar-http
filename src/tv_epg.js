@@ -10,7 +10,7 @@
 
 const { createBoundedCache } = require('./cache');
 const { ALL_CHANNELS, ONLINESTREAM_CATEGORIES } = require('./scrapers/onlinestream');
-const { getChannelEpg, getChannelSchedule, getEpgProviderStatus } = require('./epg');
+const { getChannelEpg, getChannelSchedule, prefetchSchedules, getEpgProviderStatus } = require('./epg');
 const { buildXmltv: buildChannelOnlyXmltv } = require('./xtream');
 
 const CHANNEL_CACHE_TTL_MS = 10 * 60 * 1000;
@@ -115,6 +115,7 @@ async function getCategoryEpg(categoryId = '', { fresh = false } = {}) {
 
   return categoryCache.getOrLoad(cacheKey, async () => {
     const channels = ALL_CHANNELS.filter(channel => !wanted || channel.category === wanted);
+    await prefetchSchedules(channels);
     const entries = await mapPool(channels, CHANNEL_CONCURRENCY, async (channel) => {
       const payload = await getChannelEpgPayload(channel.channelId).catch(() => null);
       return {
@@ -163,6 +164,7 @@ async function getScheduleGrid(categoryId = '', { hours = 12, fresh = false } = 
 
   return gridCache.getOrLoad(cacheKey, async () => {
     const channels = ALL_CHANNELS.filter(channel => !wanted || channel.category === wanted);
+    await prefetchSchedules(channels);
     const entries = await mapPool(channels, CHANNEL_CONCURRENCY, async (channel) => {
       let schedule = null;
       try {
@@ -236,6 +238,8 @@ async function buildXmltv() {
     const channels = ALL_CHANNELS.map(channel => ({ ...channel }));
     const fromMs = startedAt - 12 * 3600 * 1000;
     const toMs = startedAt + 36 * 3600 * 1000;
+
+    await prefetchSchedules(channels);
 
     const schedules = await mapPool(channels, BUILD_CONCURRENCY, async (channel) => {
       try {

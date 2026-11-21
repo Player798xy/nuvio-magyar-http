@@ -36,6 +36,15 @@ export ACCESS_KEY
 PREFIX=""
 [ -n "$ACCESS_KEY" ] && PREFIX="/p/$ACCESS_KEY"
 
+# --- EPG proxy (opcionális) ---------------------------------------------------
+# port.hu bizonyos ISP-range-eket TCP szinten tilt; ilyenkor a műsorújsághoz
+# proxy kell. Forrás: env > .epg-proxy fájl.
+EPG_PROXY_FILE=".epg-proxy"
+if [ -z "${EPG_PROXY_URL:-}" ] && [ -s "$EPG_PROXY_FILE" ]; then
+  EPG_PROXY_URL="$(tr -d '\r\n' < "$EPG_PROXY_FILE")"
+fi
+[ -n "${EPG_PROXY_URL:-}" ] && export EPG_PROXY_URL
+
 install_if_needed() {
   if [ ! -d node_modules ] || [ package.json -nt node_modules ]; then
     echo "→ npm install…"
@@ -65,6 +74,11 @@ urls() {
     echo "  Xtream:   host=$base$PREFIX  user/pass=bármi"
   else
     echo "  ⚠ ACCESS_KEY kikapcsolva — mindenki elérheti a listát!"
+  fi
+  if [ -n "${EPG_PROXY_URL:-}" ]; then
+    echo "  EPG proxy: $EPG_PROXY_URL"
+  else
+    echo "  EPG:      nincs proxy (EPG_PROXY_URL / .epg-proxy)"
   fi
 }
 

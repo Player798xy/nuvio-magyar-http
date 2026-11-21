@@ -3,3 +3,4 @@ node_modules/
 .run.pid
 *.log
 .DS_Store
+.epg-proxy
