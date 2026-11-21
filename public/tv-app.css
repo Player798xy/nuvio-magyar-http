@@ -618,6 +618,30 @@ button { background: none; border: 0; cursor: pointer; }
   margin-bottom: 10px;
 }
 .table-tools .grow { flex: 1; }
+.epg-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 9px 11px;
+  border: 1px solid rgba(255, 204, 77, 0.32);
+  border-radius: var(--r-md);
+  background: rgba(255, 204, 77, 0.06);
+  color: var(--dim);
+  font-size: 12px;
+  line-height: 1.5;
+}
+.epg-notice[hidden] { display: none; }
+.epg-notice-k {
+  flex: none;
+  padding: 1px 4px;
+  border: 1px solid rgba(255, 204, 77, 0.45);
+  border-radius: 3px;
+  color: var(--gold);
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
 .progress {
   height: 2px;
   background: var(--line);

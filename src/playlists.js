@@ -100,9 +100,20 @@ function withAllGroup(entries, allGroup) {
   ];
 }
 
+/**
+ * M3U header. Advertising the guide URL lets players (TiviMate, Smarters) pick
+ * up EPG automatically, including the /p/<key> ACCESS_KEY prefix that a plain
+ * host-based auto-detection would drop.
+ */
+function m3uHeader(epgUrl = '') {
+  const attrs = ['name="Nuvio Magyar TV"'];
+  if (epgUrl) attrs.push(`x-tvg-url="${sanitizeAttribute(epgUrl)}"`);
+  return `#EXTM3U ${attrs.join(' ')}`;
+}
+
 function buildM3u(options = {}) {
   const entries = withAllGroup(getPlaylistEntries(options), options.allGroup);
-  const lines = ['#EXTM3U name="Nuvio Magyar TV"'];
+  const lines = [m3uHeader(options.epgUrl)];
 
   for (const entry of entries) {
     const name = sanitizeAttribute(entry.name);
@@ -148,13 +159,13 @@ ${tracks.join('\n')}
  * Every channel gets ONE stable URL that our server resolves to the best live
  * mirror on each request, so the same entry keeps working when a host dies.
  */
-function buildAutoMirrorM3u({ hostUrl = 'https://nuvio-magyar-http.onrender.com', logoBase, logoUrlFor, categoryFilter = null, allGroup = true } = {}) {
+function buildAutoMirrorM3u({ hostUrl = 'https://nuvio-magyar-http.onrender.com', logoBase, logoUrlFor, categoryFilter = null, allGroup = true, epgUrl = '' } = {}) {
   const base = String(hostUrl || '').replace(/\/+$/, '');
   const entries = withAllGroup(
     getPlaylistEntries({ allMirrors: false, logoBase, logoUrlFor, categoryFilter }),
     allGroup
   );
-  const lines = ['#EXTM3U name="Nuvio Magyar TV"'];
+  const lines = [m3uHeader(epgUrl || `${base}/xmltv.php`)];
 
   for (const entry of entries) {
     const name = sanitizeAttribute(entry.name);

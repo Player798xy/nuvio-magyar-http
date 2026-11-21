@@ -144,8 +144,9 @@ function handlePlayerApi(action, query, hostUrl, categoryFilter = null) {
  * Minimal but valid XMLTV document. TiviMate auto-detects /xmltv.php from the
  * Xtream account; without programmes it still maps channel names correctly.
  */
-function buildXmltv(categoryFilter = null) {
+function buildXmltv(categoryFilter = null, hostUrl = '') {
   const payload = getPayload();
+  const assetBase = String(hostUrl || PUBLIC_HOST).replace(/\/+$/, '');
   const escape = (value) => String(value || '').replace(/[<>&'"]/g, c => ({
     '<': '&lt;', '>': '&gt;', '&': '&amp;', '\'': '&apos;', '"': '&quot;'
   }[c]));
@@ -154,7 +155,7 @@ function buildXmltv(categoryFilter = null) {
     .filter(channel => !categoryFilter || categoryFilter.has(channel.category))
     .map(channel => `  <channel id="${escape(channel.channelId)}">
     <display-name>${escape(channel.name)}</display-name>
-    <icon src="${escape(channel.logo)}"/>
+    <icon src="${escape(`${assetBase}/tv-logo/${channel.channelId}.png`)}"/>
   </channel>`);
 
   return `<?xml version="1.0" encoding="UTF-8"?>

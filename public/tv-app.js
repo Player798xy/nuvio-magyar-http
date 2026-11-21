@@ -8,9 +8,22 @@
 
   const BASE_PREFIX = window.__BASE_PREFIX || '';
 
+  /**
+   * Prefixes root-relative artwork/API paths with the optional ACCESS_KEY
+   * prefix so /tv-logo/... keeps working behind /p/<key>/. Absolute, protocol-
+   * relative and data URLs are returned untouched.
+   */
+  function assetUrl(value) {
+    const path = String(value || '');
+    if (!path) return '';
+    if (/^[a-z][a-z0-9+.-]*:/i.test(path) || path.startsWith('//')) return path;
+    if (BASE_PREFIX && (path === BASE_PREFIX || path.startsWith(`${BASE_PREFIX}/`))) return path;
+    return path.startsWith('/') ? `${BASE_PREFIX}${path}` : path;
+  }
+
   const GIT_SOURCES = [
-    { id: 'github', name: 'GitHub', url: 'https://raw.githubusercontent.com/Player798xy/nuvio-magyar-http/main/public/tv-channels.json' },
-    { id: 'jsdelivr', name: 'jsDelivr', url: 'https://cdn.jsdelivr.net/gh/Player798xy/nuvio-magyar-http@main/public/tv-channels.json' },
+    { id: 'github', name: 'GitHub', url: 'https://raw.githubusercontent.com/nairdam88/nuvio-magyar-http/main/public/tv-channels.json' },
+    { id: 'jsdelivr', name: 'jsDelivr', url: 'https://cdn.jsdelivr.net/gh/nairdam88/nuvio-magyar-http@main/public/tv-channels.json' },
     { id: 'local', name: 'Szerver', url: `${BASE_PREFIX}/api/tv/channels` }
   ];
 
@@ -32,6 +45,7 @@
     epgNextTitle: $('epgNextTitle'), epgNextTime: $('epgNextTime'), epgNone: $('epgNone'),
     epgList: $('epgList'), epgGrid: $('epgGrid'), epgGridWrap: $('epgGridWrap'), epgWindow: $('epgWindow'),
     epgViewToggle: $('epgViewToggle'), epgStamp: $('epgStamp'), epgRefresh: $('epgRefresh'), epgProgressBar: $('epgProgressBar'),
+    epgNotice: $('epgNotice'), epgNoticeText: $('epgNoticeText'),
     epgFullscreen: $('epgFullscreen'), epgCats: $('epgCats'), openLiveBtn: $('openLiveBtn'), openGuideBtn: $('openGuideBtn'), copyEpgUrl: $('copyEpgUrl'), epgUrlText: $('epgUrlText'), theaterBtn: $('theaterBtn'), toastWrap: $('toastWrap')
   };
 
@@ -167,9 +181,9 @@
     };
     state.channels = data.channels.map(channel => ({
       ...channel,
-      logo: ownArtwork(channel.logo) || `/tv-logo/${channel.channelId}.png`,
-      poster: ownArtwork(channel.poster) || `/tv-poster/${channel.channelId}.png`,
-      background: ownArtwork(channel.background) || `/tv-background/${channel.channelId}.png`
+      logo: assetUrl(ownArtwork(channel.logo) || `/tv-logo/${channel.channelId}.png`),
+      poster: assetUrl(ownArtwork(channel.poster) || `/tv-poster/${channel.channelId}.png`),
+      background: assetUrl(ownArtwork(channel.background) || `/tv-background/${channel.channelId}.png`)
     }));
     state.categories = data.categories || [];
     state.byId = new Map(data.channels.map(channel => [channel.id, channel]));
@@ -676,6 +690,41 @@
     </div>`;
   }
 
+  /**
+   * Surfaces EPG provider trouble (port.hu blocked / proxy missing) instead of
+   * leaving the guide silently empty. Never throws, never blocks the render.
+   */
+  async function describeEpgStatus() {
+    try {
+      const status = await fetchJson(`${BASE_PREFIX}/api/tv/epg/status`, 8000);
+      const parts = [];
+      if (status.lastError) parts.push(`port.hu: ${status.lastError}`);
+      if (status.retryAt) parts.push(`újra: ${fmtClock(status.retryAt)}`);
+      parts.push(status.proxy ? 'proxy aktív' : 'nincs proxy');
+      return parts.join(' · ');
+    } catch (error) {
+      return '';
+    }
+  }
+
+  function setEpgNotice(message) {
+    if (!el.epgNotice || !el.epgNoticeText) return;
+    el.epgNotice.hidden = !message;
+    el.epgNoticeText.textContent = message || '';
+  }
+
+  async function refreshEpgNotice(data, field, error) {
+    if (!error && data && Number(data[field]) > 0) {
+      setEpgNotice('');
+      return;
+    }
+    const detail = await describeEpgStatus();
+    const head = error
+      ? `A műsorújság betöltése nem sikerült: ${error.message}`
+      : `A port.hu műsorforrás nem érhető el a szerverről (${data ? `${Number(data[field]) || 0}/${data.total}` : '0'} csatorna műsorral).`;
+    setEpgNotice(`${head}${detail ? ` · ${detail}` : ''}`);
+  }
+
   async function renderEpgTab({ force = false } = {}) {
     const category = state.category === 'all' ? '' : state.category;
 
@@ -686,13 +735,14 @@
       const data = await fetchJson(`${BASE_PREFIX}/api/tv/epg?category=${encodeURIComponent(category)}${force ? '&fresh=1' : ''}`, 45000);
       state.epgCategory = category;
       el.epgStamp.textContent = `${data.withEpg}/${data.total} csatorna műsorral · ${fmtTime(data.generatedAt)}`;
+      refreshEpgNotice(data, 'withEpg');
 
       el.epgList.innerHTML = data.channels.map(channel => {
         const now = channel.current;
         const next = channel.next;
         const active = state.current && state.current.channelId === channel.channelId;
         return `<button class="epg-row ${active ? 'on' : ''}" data-epg-id="${escapeHtml(channel.channelId)}">
-          <img src="${escapeHtml(channel.logo)}" alt="" loading="lazy" />
+          <img src="${escapeHtml(assetUrl(channel.logo))}" alt="" loading="lazy" />
           <span class="epg-chname">${escapeHtml(channel.name)}</span>
           <span class="epg-cell now">
             <span class="t">${now ? escapeHtml(now.title) : '<span class="none">nincs műsorinfó</span>'}</span>
@@ -707,6 +757,7 @@
       }).join('');
     } catch (error) {
       el.epgList.innerHTML = `<div class="empty-state">Műsorújság betöltése nem sikerült: ${escapeHtml(error.message)}</div>`;
+      refreshEpgNotice(null, 'withEpg', error);
     } finally {
       el.epgProgressBar.classList.remove('on');
     }
@@ -749,7 +800,7 @@
       }).join('');
 
       return `<div class="eg-row">
-        <div class="eg-ch"><img src="${escapeHtml(channel.logo)}" alt="" loading="lazy" /><span>${escapeHtml(channel.name)}</span></div>
+        <div class="eg-ch"><img src="${escapeHtml(assetUrl(channel.logo))}" alt="" loading="lazy" /><span>${escapeHtml(channel.name)}</span></div>
         <div class="eg-track" style="width:${trackWidth}px">${blocks || '<span class="eg-none">nincs műsorinfó</span>'}</div>
       </div>`;
     }).join('');
@@ -773,12 +824,14 @@
         const data = await fetchJson(`${BASE_PREFIX}/api/tv/epg/grid?category=${encodeURIComponent(category)}&hours=12${force ? '&fresh=1' : ''}`, 60000);
         renderEpgGrid(data);
         el.epgStamp.textContent = `${data.withData}/${data.total} csatorna · ${fmtTime(data.generatedAt)}`;
+        refreshEpgNotice(data, 'withData');
         requestAnimationFrame(() => {
           const offset = Math.round(((Date.now() - data.fromMs) / 60000) * EPG_PX_PER_MIN);
           el.epgGridWrap.scrollLeft = Math.max(0, offset - 180);
         });
       } catch (error) {
         el.epgGrid.innerHTML = `<div class="empty-state">Műsorújság betöltése nem sikerült: ${escapeHtml(error.message)}</div>`;
+        refreshEpgNotice(null, 'withData', error);
       } finally {
         el.epgProgressBar.classList.remove('on');
       }
@@ -860,9 +913,9 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    el.epgUrlText.textContent = `${location.origin}/xmltv.php`;
+    el.epgUrlText.textContent = `${location.origin}${BASE_PREFIX}/xmltv.php`;
     el.copyEpgUrl.addEventListener('click', async () => {
-      const url = `${location.origin}/xmltv.php`;
+      const url = `${location.origin}${BASE_PREFIX}/xmltv.php`;
       try {
         await navigator.clipboard.writeText(url);
       } catch (error) {

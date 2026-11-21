@@ -16,18 +16,18 @@ const path = require('path');
 const { buildM3u, buildXspf } = require('../src/playlists');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
-const HOST_URL = 'https://nuvio-magyar-http.onrender.com';
+const HOST_URL = String(process.env.PUBLIC_BASE_URL || 'https://nuvio-magyar-http.onrender.com').replace(/\/+$/, '');
 
 const TARGETS = [
   {
     file: 'nuvio-magyar-tv.m3u',
     label: 'M3U (1 stream / csatorna)',
-    build: () => buildM3u({ allMirrors: false })
+    build: () => buildM3u({ allMirrors: false, epgUrl: `${HOST_URL}/xmltv.php` })
   },
   {
     file: 'nuvio-magyar-tv-all-mirrors.m3u',
     label: 'M3U (összes tükör)',
-    build: () => buildM3u({ allMirrors: true })
+    build: () => buildM3u({ allMirrors: true, epgUrl: `${HOST_URL}/xmltv.php` })
   },
   {
     file: 'nuvio-magyar-tv.xspf',

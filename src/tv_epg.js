@@ -10,7 +10,7 @@
 
 const { createBoundedCache } = require('./cache');
 const { ALL_CHANNELS, ONLINESTREAM_CATEGORIES } = require('./scrapers/onlinestream');
-const { getChannelEpg, getChannelSchedule } = require('./epg');
+const { getChannelEpg, getChannelSchedule, getEpgProviderStatus } = require('./epg');
 const { buildXmltv: buildChannelOnlyXmltv } = require('./xtream');
 
 const CHANNEL_CACHE_TTL_MS = 10 * 60 * 1000;
@@ -18,6 +18,12 @@ const CATEGORY_CACHE_TTL_MS = 5 * 60 * 1000;
 const XMLTV_TTL_MS = 6 * 60 * 60 * 1000;
 const CHANNEL_CONCURRENCY = 6;
 const BUILD_CONCURRENCY = 5;
+
+// XMLTV <icon> URLs must come from the host serving the guide (including the
+// optional /p/<key> ACCESS_KEY prefix), not a hardcoded deployment host. The
+// cached document stores this placeholder and gets it filled per request.
+const ASSET_BASE_TOKEN = '__ASSET_BASE__';
+const DEFAULT_ASSET_BASE = String(process.env.PUBLIC_BASE_URL || 'https://nuvio-magyar-http.onrender.com').replace(/\/+$/, '');
 
 const channelCache = createBoundedCache({ maxEntries: 400, ttlMs: CHANNEL_CACHE_TTL_MS });
 const categoryCache = createBoundedCache({ maxEntries: 16, ttlMs: CATEGORY_CACHE_TTL_MS });
@@ -91,7 +97,7 @@ async function getChannelEpgPayload(channelId, { fresh = false } = {}) {
       hasData: Boolean(epg),
       updatedAt: Date.now()
     };
-  }, { ttlMs: CHANNEL_CACHE_TTL_MS, shouldCache: () => true });
+  }, { ttlMs: CHANNEL_CACHE_TTL_MS, shouldCache: (payload) => Boolean(payload && payload.hasData) });
 }
 
 /**
@@ -129,7 +135,7 @@ async function getCategoryEpg(categoryId = '', { fresh = false } = {}) {
       withEpg: entries.filter(entry => entry.hasData).length,
       channels: entries
     };
-  }, { ttlMs: CATEGORY_CACHE_TTL_MS, shouldCache: () => true });
+  }, { ttlMs: CATEGORY_CACHE_TTL_MS, shouldCache: (payload) => Boolean(payload && payload.withEpg > 0) });
 }
 
 
@@ -191,7 +197,7 @@ async function getScheduleGrid(categoryId = '', { hours = 12, fresh = false } = 
       withData: entries.filter(entry => entry.programmes.length).length,
       channels: entries
     };
-  }, { ttlMs: 10 * 60 * 1000, shouldCache: () => true });
+  }, { ttlMs: 10 * 60 * 1000, shouldCache: (payload) => Boolean(payload && payload.withData > 0) });
 }
 
 /* ---------------- XMLTV ---------------- */
@@ -249,7 +255,7 @@ async function buildXmltv() {
     for (const { channel, schedule } of schedules) {
       const channelLine = `  <channel id="${escapeXml(channel.channelId)}">
     <display-name>${escapeXml(channel.name)}</display-name>
-    <icon src="${escapeXml(`https://nuvio-magyar-http.onrender.com/tv-logo/${channel.channelId}.png`)}"/>
+    <icon src="${ASSET_BASE_TOKEN}/tv-logo/${escapeXml(channel.channelId)}.png"/>
   </channel>`;
       channelLines.push(channelLine);
       channelEntries.push({ channelId: channel.channelId, category: channel.category, line: channelLine });
@@ -309,16 +315,16 @@ ${programmeLines.join('\n')}
  * Serves the cached XMLTV immediately. When the cache is missing or stale the
  * rebuild runs in the background, so TiviMate never waits on a 162-channel crawl.
  */
-function composeXmltv(channelEntries, programmeEntries) {
+function composeXmltv(channelEntries, programmeEntries, assetBase = DEFAULT_ASSET_BASE) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <tv generator-info-name="Nuvio Magyar TV" source-info-name="port.hu">
 ${channelEntries.map(entry => entry.line).join('\n')}
 ${programmeEntries.map(entry => entry.line).join('\n')}
 </tv>
-`;
+`.replace(new RegExp(ASSET_BASE_TOKEN, 'g'), String(assetBase || DEFAULT_ASSET_BASE).replace(/\/+$/, ''));
 }
 
-function getXmltvDocument(categoryFilter = null) {
+function getXmltvDocument(categoryFilter = null, assetBase = DEFAULT_ASSET_BASE) {
   const stale = !xmlState.xml || Date.now() - xmlState.builtAt > XMLTV_TTL_MS;
   if (stale && !xmlState.building) {
     buildXmltv().catch(() => {});
@@ -328,10 +334,11 @@ function getXmltvDocument(categoryFilter = null) {
     const channels = xmlState.channelEntries.filter(entry => categoryFilter.has(entry.category));
     const allowed = new Set(channels.map(entry => entry.channelId));
     const programmes = (xmlState.programmeEntries || []).filter(entry => allowed.has(entry.channelId));
-    return composeXmltv(channels, programmes);
+    return composeXmltv(channels, programmes, assetBase);
   }
 
-  return xmlState.xml || buildChannelOnlyXmltv(categoryFilter);
+  if (xmlState.xml) return composeXmltv(xmlState.channelEntries || [], xmlState.programmeEntries || [], assetBase);
+  return buildChannelOnlyXmltv(categoryFilter, assetBase);
 }
 
 function getXmltvStatus() {
@@ -342,7 +349,8 @@ function getXmltvStatus() {
     channels: xmlState.channels,
     programmes: xmlState.programmes,
     durationMs: xmlState.durationMs,
-    ttlMs: XMLTV_TTL_MS
+    ttlMs: XMLTV_TTL_MS,
+    ...getEpgProviderStatus()
   };
 }
 

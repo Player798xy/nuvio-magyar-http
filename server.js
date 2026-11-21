@@ -758,6 +758,7 @@ app.get(['/playlist.m3u', '/playlist.m3u8', '/playlist-all.m3u', '/playlist-all.
     allMirrors,
     categoryFilter: requestCategoryFilter(req),
     allGroup: !isFalseQuery(req.query.allgroup),
+    epgUrl: `${hostUrl}/xmltv.php`,
     logoUrlFor: (channelId) => rewriteStaticAssetUrl(`${hostUrl}/tv-logos/${channelId}.png`, cdnBase)
   });
 
@@ -896,6 +897,7 @@ app.get(['/tv.m3u', '/tv.m3u8', '/get.php'], async (req, res) => {
     hostUrl,
     categoryFilter: requestCategoryFilter(req),
     allGroup: !isFalseQuery(req.query.allgroup),
+    epgUrl: `${hostUrl}/xmltv.php`,
     logoUrlFor: (channelId) => rewriteStaticAssetUrl(`${hostUrl}/tv-logos/${channelId}.png`, cdnBase)
   });
 
@@ -981,7 +983,7 @@ app.get('/xmltv.php', (req, res) => {
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Cache-Control', 'public, max-age=600, s-maxage=3600, stale-while-revalidate=21600');
-  res.send(getXmltvDocument(requestCategoryFilter(req)));
+  res.send(getXmltvDocument(requestCategoryFilter(req), getHostUrl(req)));
 });
 
 // Xtream live stream path: /live/<user>/<pass>/<streamId>(.m3u8|.ts)

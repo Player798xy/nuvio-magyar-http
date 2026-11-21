@@ -31,4 +31,4 @@ fs.writeFileSync(outputPath, `${JSON.stringify(payload, null, 1)}\n`, 'utf8');
 
 const sizeKb = (fs.statSync(outputPath).size / 1024).toFixed(1);
 console.log(`tv-channels.json  ${payload.count} csatorna  ${payload.mirrorCount} tükör  ${sizeKb} KB`);
-console.log(`Git URL: https://raw.githubusercontent.com/Player798xy/nuvio-magyar-http/main/public/tv-channels.json`);
+console.log(`Git URL: https://raw.githubusercontent.com/nairdam88/nuvio-magyar-http/main/public/tv-channels.json`);
