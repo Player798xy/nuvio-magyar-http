@@ -123,6 +123,16 @@ const VERIFIED_POPULAR_SERIES_POOL = [
  *Catalog Definitions
  */
 const CATALOG_DEFINITIONS = [
+  // 0. Combined Slovak catalog (all SK channels in one list)
+  {
+    id: 'sk-live-tv',
+    name: '🇸🇰 Szlovák TV (összes adó)',
+    type: 'movie',
+    category: 'livetv',
+    description: '24 szlovák élő adó egy katalógusban: Jednotka, :24, Markíza, TA3, TV Lux, Arena Sport, Prima SK, ducktv, stb.',
+    defaultEnabled: true
+  },
+
   // 1. Live TV Catalogs (6 Categories in Popularity Order)
   ...ONLINESTREAM_CATEGORIES.map(c => ({
     id: c.id,
@@ -406,7 +416,7 @@ async function fetchTwoTmdbPages(buildUrlFn, isSeries = false, allowRecentDays =
  * Fetches catalog items for a given catalog ID and options
  */
 async function fetchCatalogItems(catalogId, type, { search = '', skip = 0, hostUrl = null } = {}) {
-  if (catalogId && catalogId.startsWith('hu-live-')) {
+  if (catalogId && (catalogId.startsWith('hu-live-') || catalogId.startsWith('sk-live-'))) {
     const liveChannels = getOnlineStreamChannels(catalogId === 'hu-live-tv' ? 'all' : catalogId, search, hostUrl);
     return liveChannels.map(ch => ({
       id: ch.id,

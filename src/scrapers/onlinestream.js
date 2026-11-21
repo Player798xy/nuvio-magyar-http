@@ -6577,6 +6577,16 @@ const ALL_CHANNELS = [
 const CHANNELS_BY_ID = new Map(ALL_CHANNELS.map(ch => [ch.id, ch]));
 const CHANNELS_BY_NUM_ID = new Map(ALL_CHANNELS.map(ch => [ch.channelId, ch]));
 
+/** Rebuilds the id lookups after a catalog push/hot-swap. */
+function rebuildChannelIndexes() {
+  CHANNELS_BY_ID.clear();
+  CHANNELS_BY_NUM_ID.clear();
+  for (const channel of ALL_CHANNELS) {
+    CHANNELS_BY_ID.set(channel.id, channel);
+    CHANNELS_BY_NUM_ID.set(channel.channelId, channel);
+  }
+}
+
 function normalize(str) {
   return (str || '')
     .toLowerCase()
@@ -6592,7 +6602,10 @@ function normalize(str) {
  */
 function getOnlineStreamChannels(catalogId, query = '', hostUrl = HOST_URL) {
   let list = ALL_CHANNELS;
-  if (catalogId && catalogId !== 'all') {
+  if (catalogId === 'sk-live-tv') {
+    // Combined Slovak catalog used by the addon manifest.
+    list = ALL_CHANNELS.filter(ch => String(ch.category || '').startsWith('sk-'));
+  } else if (catalogId && catalogId !== 'all') {
     list = list.filter(ch => ch.category === catalogId);
   }
   if (query) {
@@ -6641,6 +6654,8 @@ function getOnlineStreamMeta(id, arg2 = 'movie', arg3 = null) {
       id: ch.id,
       type: type || 'movie',
       name: ch.name,
+      category: ch.category,
+      ...(ch.epgId ? { epgId: ch.epgId } : {}),
       poster: `${cleanHost}/tv-posters/${ch.channelId}.png`,
       background: `${cleanHost}/tv-backgrounds/${ch.channelId}.png`,
       logo: `${cleanHost}/tv-logos/${ch.channelId}.png`,
@@ -7052,9 +7067,38 @@ async function getOnlineStreamStreams(channelIdOrKey, clientIp = null, hostUrl =
   return results;
 }
 
+/**
+ * Hot-swaps the live TV catalog at runtime (Git auto-sync).
+ * Both arrays are mutated in place so every module that captured a reference
+ * at require-time (server, addon, catalogs, health, playlists, xtream) sees the
+ * new channels immediately, without a restart.
+ */
+function applyRuntimeCatalog(channels, categories) {
+  if (!Array.isArray(channels) || !channels.length) return false;
+
+  if (Array.isArray(categories) && categories.length) {
+    ONLINESTREAM_CATEGORIES.length = 0;
+    ONLINESTREAM_CATEGORIES.push(...categories);
+  }
+
+  ALL_CHANNELS.length = 0;
+  ALL_CHANNELS.push(...channels);
+  rebuildChannelIndexes();
+  return true;
+}
+
+// Slovak live TV catalog lives in its own module so the generated Hungarian
+// list stays untouched. Both arrays are mutated in place, so playlists, the
+// viewer, Xtream, the addon and the health probes all see SK channels.
+const { SK_CHANNELS, SK_CATEGORIES } = require('./slovak');
+ONLINESTREAM_CATEGORIES.push(...SK_CATEGORIES);
+ALL_CHANNELS.push(...SK_CHANNELS);
+rebuildChannelIndexes();
+
 module.exports = {
   ONLINESTREAM_CATEGORIES,
   ALL_CHANNELS,
+  applyRuntimeCatalog,
   getOnlineStreamChannels,
   getOnlineStreamMeta,
   getOnlineStreamStreams

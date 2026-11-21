@@ -15,6 +15,7 @@ const { searchNetMozi, getNetMoziMovieMeta, getNetMoziSeriesEpisodes } = require
 const { fetchCatalogItems, rotateWeekly } = require('./catalogs');
 const { getOnlineStreamChannels, getOnlineStreamMeta } = require('./scrapers/onlinestream');
 const { getChannelEpg, formatEpgMetaText } = require('./epg');
+const { getSkChannelEpg } = require('./epg_sk');
 const { createBoundedCache } = require('./cache');
 
 const HUNGARIAN_CLASSIC_SERIES_IDS = new Set([
@@ -422,7 +423,7 @@ async function searchCatalog(type, query, catalogId = null, extra = {}) {
     }
 
     // If Live TV catalog requested (either by catalog id or by type)
-    if (catalogId && (catalogId.startsWith('hu-live-') || catalogId === 'hu-live-tv' || catalogId === 'hu-live-tv-channel' || type === 'tv' || type === 'channel')) {
+    if (catalogId && (catalogId.startsWith('hu-live-') || catalogId.startsWith('sk-live-') || catalogId === 'hu-live-tv' || catalogId === 'hu-live-tv-channel' || type === 'tv' || type === 'channel')) {
       const baseHost = (extra && extra.hostUrl) || process.env.HOST_URL || 'http://127.0.0.1:7000';
       return getOnlineStreamChannels(catalogId === 'hu-live-tv' ? 'all' : catalogId, trimmedQuery, baseHost).map(ch => ({
         id: ch.id,
@@ -776,7 +777,10 @@ async function fetchMetaUncached(type, id, baseHost) {
     }
 
     if (liveResult && liveResult.meta) {
-      const epg = await getChannelEpg(liveResult.meta.name, liveResult.meta.id).catch(() => null);
+      const isSk = String(liveResult.meta.category || '').startsWith('sk-') || String(id || '').startsWith('onlinestream-live-sk-');
+      const epg = isSk
+        ? await getSkChannelEpg(liveResult.meta.epgId, liveResult.meta.name).catch(() => null)
+        : await getChannelEpg(liveResult.meta.name, liveResult.meta.id).catch(() => null);
       if (epg) {
         const metaCopy = { ...liveResult.meta };
         const epgText = formatEpgMetaText(epg);
