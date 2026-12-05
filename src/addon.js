@@ -58,6 +58,8 @@ const DEFAULT_CONFIG = {
   catalogs: CATALOG_DEFINITIONS.filter(c => c.defaultEnabled).map(c => c.id),
   qualities: ['1080p', '720p', '480p', '360p'],
   subtitles: true,
+  vodCatalogs: true,
+  liveCatalogs: true,
   maxResults: 25
 };
 
@@ -234,6 +236,8 @@ function parseConfig(configStr, query = {}) {
     catalogs: [...DEFAULT_CONFIG.catalogs],
     qualities: [...DEFAULT_CONFIG.qualities],
     subtitles: DEFAULT_CONFIG.subtitles,
+    vodCatalogs: DEFAULT_CONFIG.vodCatalogs,
+    liveCatalogs: DEFAULT_CONFIG.liveCatalogs,
     timeoutMs: 6500,
     maxResults: 25
   };
@@ -254,6 +258,8 @@ function parseConfig(configStr, query = {}) {
   } else if (query.noSubs !== undefined) {
     config.subtitles = !parseBoolFlag(query.noSubs, false);
   }
+  if (query.vodCatalogs !== undefined) config.vodCatalogs = parseBoolFlag(query.vodCatalogs, true);
+  if (query.liveCatalogs !== undefined) config.liveCatalogs = parseBoolFlag(query.liveCatalogs, true);
   if (query.stage) {
     config.stage = String(query.stage).trim().toLowerCase();
   }
@@ -285,6 +291,8 @@ function parseConfig(configStr, query = {}) {
       } else if (parsed.noSubs !== undefined) {
         config.subtitles = !parseBoolFlag(parsed.noSubs, false);
       }
+      if (parsed.vodCatalogs !== undefined) config.vodCatalogs = parseBoolFlag(parsed.vodCatalogs, true);
+      if (parsed.liveCatalogs !== undefined) config.liveCatalogs = parseBoolFlag(parsed.liveCatalogs, true);
       if (parsed.timeout) {
         const t = parseInt(parsed.timeout, 10);
         if (!isNaN(t)) config.timeoutMs = t <= 60 ? t * 1000 : t;
@@ -308,6 +316,10 @@ function parseConfig(configStr, query = {}) {
       config.qualities = val.split(',').map(r => r.trim().toLowerCase()).filter(Boolean);
     } else if (key === 'subtitles' || key === 'subs') {
       config.subtitles = parseBoolFlag(val, true);
+    } else if (key === 'vodcatalogs' || key === 'vod') {
+      config.vodCatalogs = parseBoolFlag(val, true);
+    } else if (key === 'livecatalogs' || key === 'live') {
+      config.liveCatalogs = parseBoolFlag(val, true);
     } else if (key === 'nosubs') {
       config.subtitles = !parseBoolFlag(val, false);
     } else if (key === 'timeout') {
@@ -376,7 +388,10 @@ function getManifest(config = {}) {
     });
   }
 
-  const catalogs = getEnabledManifestCatalogs(config.catalogs);
+  const catalogs = getEnabledManifestCatalogs(config.catalogs, {
+    vod: config.vodCatalogs,
+    live: config.liveCatalogs
+  });
   if (catalogs.length > 0) {
     resources.push({
       name: 'catalog',

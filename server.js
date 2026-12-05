@@ -429,12 +429,8 @@ async function handleCatalog(req, res) {
   const normSearch = String(searchQuery || '').trim().toLowerCase();
   const cacheHostKey = cdnBase ? `cdn:${cdnBase}` : `host:${hostUrl}`;
   const weekSeed = getWeeklyRotationSeed();
-  // Live TV (type "tv") catalog: genre picks one live category; without it, every category enabled in the config
-  let liveCategories;
-  if (cleanId === LIVE_TV_CATALOG_ID) {
-    const config = parseConfig(req.params.config, req.query);
-    liveCategories = resolveLiveTvCategories(genre, config.catalogs);
-  }
+  // "Magyar TV" (type tv) catalog: the genre picks one live category; "Összes" or none = all of them
+  const liveCategories = cleanId === LIVE_TV_CATALOG_ID ? resolveLiveTvCategories(genre) : undefined;
   const liveKey = liveCategories ? `:live=${liveCategories.join(',')}` : '';
   const respCacheKey = `${type}:${cleanId}:${skip}:${normSearch}:w${weekSeed}:${cacheHostKey}${liveKey}`;
 

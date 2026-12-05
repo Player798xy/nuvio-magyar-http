@@ -771,6 +771,19 @@
       user-select: none;
       transition: background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
     }
+    .catalog-toggle-card {
+      margin: 0 0 8px;
+    }
+    .catalog-hint {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--dim-2);
+    }
+    .dropdown-wrap.is-disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
     .subtitle-toggle-card:hover {
       background: var(--panel);
     }
@@ -2349,6 +2362,24 @@
         </div>
       </div>
 
+      <p class="catalog-hint">Bekapcsolt csoportnál <strong>minden katalógus megtalálható</strong> a Nuvio / Stremio Felfedezésben (TV → Magyar TV → műfaj). A <strong>bepipált</strong> katalógusok sávként a kezdőképernyőn is megjelennek. Kikapcsolt csoportból egy katalógus sem kerül az addonba.</p>
+
+      <label class="subtitle-toggle-card catalog-toggle-card" id="vodCatalogsToggleCard" for="vodCatalogsToggle">
+        <div class="subtitle-toggle-info">
+          <div class="subtitle-toggle-title-row">
+            <span class="subtitle-toggle-title">🎬 Film &amp; Sorozat katalógusok</span>
+          </div>
+          <span class="subtitle-toggle-desc">Toplisták és streaming polcok (Netflix, Max, Disney+ …) a Felfedezésben és a kezdőképernyőn.</span>
+        </div>
+        <div class="subtitle-toggle-control">
+          <span class="subtitle-state-pill" id="vodCatalogsToggleBadge">BEKAPCSOLVA</span>
+          <span class="switch-pill">
+            <input type="checkbox" id="vodCatalogsToggle" checked onchange="onConfigChange()" aria-label="Film és sorozat katalógusok engedélyezése" />
+            <span class="switch-slider" aria-hidden="true"></span>
+          </span>
+        </div>
+      </label>
+
       <!-- Dropdown 3: Film & Sorozat Katalógusok (11 Polc) -->
       <div class="dropdown-wrap" id="vodCatalogsDropdownWrap">
         <div class="dropdown-trigger">
@@ -2456,6 +2487,22 @@
           </div>
         </div>
       </div>
+
+      <label class="subtitle-toggle-card catalog-toggle-card" id="liveCatalogsToggleCard" for="liveCatalogsToggle">
+        <div class="subtitle-toggle-info">
+          <div class="subtitle-toggle-title-row">
+            <span class="subtitle-toggle-title">📺 TV katalógus (Magyar TV)</span>
+          </div>
+          <span class="subtitle-toggle-desc">162 élő adó külön TV típusként, a 6 kategória műfajként választható a Felfedezésben.</span>
+        </div>
+        <div class="subtitle-toggle-control">
+          <span class="subtitle-state-pill" id="liveCatalogsToggleBadge">BEKAPCSOLVA</span>
+          <span class="switch-pill">
+            <input type="checkbox" id="liveCatalogsToggle" checked onchange="onConfigChange()" aria-label="TV katalógus engedélyezése" />
+            <span class="switch-slider" aria-hidden="true"></span>
+          </span>
+        </div>
+      </label>
 
       <!-- Dropdown 4: Élő TV Katalógusok (6 Kategória - 162 Adó) -->
       <div class="dropdown-wrap" id="liveCatalogsDropdownWrap">
@@ -2809,6 +2856,20 @@
       return cb ? Boolean(cb.checked) : true;
     }
 
+    function getCatalogGroupEnabled(group) {
+      const cb = document.getElementById(group + 'CatalogsToggle');
+      return cb ? Boolean(cb.checked) : true;
+    }
+
+    function updateCatalogGroupToggleUi(group, enabled) {
+      const card = document.getElementById(group + 'CatalogsToggleCard');
+      const badge = document.getElementById(group + 'CatalogsToggleBadge');
+      const wrap = document.getElementById(group + 'CatalogsDropdownWrap');
+      if (card) card.classList.toggle('is-off', !enabled);
+      if (badge) badge.textContent = enabled ? 'BEKAPCSOLVA' : 'KIKAPCSOLVA';
+      if (wrap) wrap.classList.toggle('is-disabled', !enabled);
+    }
+
     function updateSubtitleToggleUi(enabled) {
       const card = document.getElementById('subtitleToggleCard');
       const badge = document.getElementById('subtitlesStateBadge');
@@ -2863,11 +2924,16 @@
       const selectedCats = getSelectedCatalogs();
       const subtitlesEnabled = getSubtitlesEnabled();
       updateSubtitleToggleUi(subtitlesEnabled);
+      const vodCatalogsEnabled = getCatalogGroupEnabled('vod');
+      const liveCatalogsEnabled = getCatalogGroupEnabled('live');
+      updateCatalogGroupToggleUi('vod', vodCatalogsEnabled);
+      updateCatalogGroupToggleUi('live', liveCatalogsEnabled);
+      const activeCatCount = (vodCatalogsEnabled ? selectedVodCats.length : 0) + (liveCatalogsEnabled ? selectedLiveCats.length : 0);
 
       // Top summary badge
       const summaryEl = document.getElementById('activeSummaryBadge');
       if (summaryEl) {
-        summaryEl.textContent = `${selectedSources.length} forrás · ${selectedCats.length} katalógus · ${selectedRes.length} felbontás · HU felirat ${subtitlesEnabled ? 'BE' : 'KI'}`;
+        summaryEl.textContent = `${selectedSources.length} forrás · ${activeCatCount} katalógus · ${selectedRes.length} felbontás · HU felirat ${subtitlesEnabled ? 'BE' : 'KI'}`;
       }
 
       // 1. VOD Sources Dropdown badge & preview
@@ -2976,6 +3042,12 @@
       }
       if (!subtitlesEnabled) {
         cfgObj.subtitles = false;
+      }
+      if (!vodCatalogsEnabled) {
+        cfgObj.vodCatalogs = false;
+      }
+      if (!liveCatalogsEnabled) {
+        cfgObj.liveCatalogs = false;
       }
 
       currentConfigSlug = '';
@@ -3434,6 +3506,11 @@
             cb.checked = set.has(cb.value);
           });
         }
+        ['vod', 'live'].forEach(group => {
+          const val = cfg[group + 'Catalogs'];
+          const groupCb = document.getElementById(group + 'CatalogsToggle');
+          if (groupCb && typeof val === 'boolean') groupCb.checked = val;
+        });
         if (typeof cfg.subtitles === 'boolean') {
           const subCb = document.getElementById('subtitlesToggle');
           if (subCb) subCb.checked = cfg.subtitles;

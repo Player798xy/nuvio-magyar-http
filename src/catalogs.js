@@ -633,48 +633,16 @@ async function fetchCatalogItems(catalogId, type, { search = '', skip = 0, hostU
 }
 
 /**
- * Returns the manifest catalogs filtered by user configuration
- */
-function getEnabledManifestCatalogs(configuredCatalogIds = null) {
-  let list = CATALOG_DEFINITIONS;
-
-  if (Array.isArray(configuredCatalogIds)) {
-    // An empty array is an explicit "no catalogs" selection
-    const set = new Set(configuredCatalogIds.map(c => c.trim().toLowerCase()));
-    const liveIds = new Set(getEnabledLiveCategoryIds(configuredCatalogIds));
-    list = CATALOG_DEFINITIONS.filter(def => set.has(def.id.toLowerCase()) || liveIds.has(def.id));
-  } else {
-    // Default enabled catalogs
-    list = CATALOG_DEFINITIONS.filter(def => def.defaultEnabled);
-  }
-
-  const result = [];
-  const enabledLive = list.filter(c => c.category === 'livetv');
-  for (const c of list) {
-    if (c.category === 'livetv') {
-      // All enabled live categories collapse into one "tv" catalog; the categories become its genres
-      if (c === enabledLive[0]) result.push(buildLiveTvManifestCatalog(enabledLive));
-      continue;
-    }
-    result.push({
-      type: c.type,
-      id: c.id,
-      name: c.name,
-      extra: [
-        { name: 'search', isRequired: false },
-        { name: 'skip', isRequired: false }
-      ]
-    });
-  }
-  return result;
-}
-
-/**
- * Live TV is exposed as a single catalog of type "tv" (its own section in Stremio/Nuvio Discover);
- * the six live categories are offered as its genre filter.
+ * Live TV in Discover: one catalog of type "tv" ("Magyar TV"); the six live categories are its genres.
  */
 const LIVE_TV_CATALOG_ID = 'hu-live-tv';
-const LIVE_TV_CATALOG_NAME = '📺 Élő TV';
+const LIVE_TV_CATALOG_NAME = 'Magyar TV';
+const ALL_GENRE_OPTION = 'Összes';
+
+const SEARCH_SKIP_EXTRA = [
+  { name: 'search', isRequired: false },
+  { name: 'skip', isRequired: false }
+];
 
 function getLiveGenreName(categoryId) {
   const cat = ONLINESTREAM_CATEGORIES.find(c => c.id === categoryId);
@@ -682,46 +650,91 @@ function getLiveGenreName(categoryId) {
   return cat.name.replace(/^.*?Élő TV:\s*/, '').trim();
 }
 
-function buildLiveTvManifestCatalog(enabledLiveDefs) {
+/**
+ * Discover-only catalog: a required genre extra keeps a catalog off the Stremio/Nuvio home screen
+ * while it stays browsable in Discover (the first option is preselected there).
+ */
+function discoverOnly(catalog, genreOptions = [ALL_GENRE_OPTION]) {
   return {
-    type: 'tv',
-    id: LIVE_TV_CATALOG_ID,
-    name: LIVE_TV_CATALOG_NAME,
-    genres: enabledLiveDefs.map(c => getLiveGenreName(c.id)),
+    ...catalog,
+    genres: genreOptions,
     extra: [
-      { name: 'genre', isRequired: false, options: enabledLiveDefs.map(c => getLiveGenreName(c.id)) },
-      { name: 'search', isRequired: false },
-      { name: 'skip', isRequired: false }
+      { name: 'genre', isRequired: true, options: genreOptions },
+      ...SEARCH_SKIP_EXTRA
     ],
-    extraSupported: ['genre', 'search', 'skip']
+    extraRequired: ['genre'],
+    extraSupported: ['genre', 'search', 'skip'],
+    showInHome: false
   };
+}
+
+function homeRow(catalog) {
+  return { ...catalog, extra: [...SEARCH_SKIP_EXTRA] };
+}
+
+/**
+ * Normalises the user's ticked catalog ids ("home rows"); null means the defaults.
+ */
+function getHomeCatalogIdSet(configuredCatalogIds = null) {
+  if (!Array.isArray(configuredCatalogIds)) {
+    return new Set(CATALOG_DEFINITIONS.filter(def => def.defaultEnabled).map(def => def.id));
+  }
+  const set = new Set(configuredCatalogIds.map(c => String(c).trim().toLowerCase()));
+  // Old configs may list the collapsed "hu-live-tv" id: treat it as every live category
+  if (set.has(LIVE_TV_CATALOG_ID)) {
+    CATALOG_DEFINITIONS.filter(def => def.category === 'livetv').forEach(def => set.add(def.id));
+  }
+  return new Set(CATALOG_DEFINITIONS.filter(def => set.has(def.id.toLowerCase())).map(def => def.id));
+}
+
+/**
+ * Returns the manifest catalogs for the user's configuration.
+ *  - options.vod / options.live switch the Film & Sorozat / TV catalogs on or off as a whole
+ *    (off = none of them in the manifest).
+ *  - When a group is on, every catalog of it is browsable in Discover; the ticked ones
+ *    (configuredCatalogIds) also get a row on the home screen.
+ */
+function getEnabledManifestCatalogs(configuredCatalogIds = null, options = {}) {
+  const vodEnabled = options.vod !== false;
+  const liveEnabled = options.live !== false;
+  const home = getHomeCatalogIdSet(configuredCatalogIds);
+  const result = [];
+
+  if (liveEnabled) {
+    const liveDefs = CATALOG_DEFINITIONS.filter(def => def.category === 'livetv');
+    result.push(discoverOnly(
+      { type: 'tv', id: LIVE_TV_CATALOG_ID, name: LIVE_TV_CATALOG_NAME },
+      [ALL_GENRE_OPTION, ...liveDefs.map(def => getLiveGenreName(def.id))]
+    ));
+    for (const def of liveDefs) {
+      if (home.has(def.id)) result.push(homeRow({ type: 'tv', id: def.id, name: def.name }));
+    }
+  }
+
+  if (vodEnabled) {
+    for (const def of CATALOG_DEFINITIONS) {
+      if (def.category === 'livetv') continue;
+      const base = { type: def.type, id: def.id, name: def.name };
+      result.push(home.has(def.id) ? homeRow(base) : discoverOnly(base));
+    }
+  }
+
+  return result;
 }
 
 /**
  * Resolves which live category ids a "hu-live-tv" catalog request covers.
- * @param {string} genre - selected genre name (optional)
- * @param {string[]|null} configuredCatalogIds - the user's catalog selection (null = defaults)
+ * @param {string} genre - selected genre name; empty or "Összes" = every category
  * @returns {string[]} live category ids
  */
-function resolveLiveTvCategories(genre, configuredCatalogIds = null) {
-  const enabled = getEnabledLiveCategoryIds(configuredCatalogIds);
+function resolveLiveTvCategories(genre) {
+  const allIds = ONLINESTREAM_CATEGORIES.map(c => c.id);
   const g = String(genre || '').trim().toLowerCase();
-  if (!g) return enabled;
+  if (!g || g === ALL_GENRE_OPTION.toLowerCase()) return allIds;
   const match = ONLINESTREAM_CATEGORIES.find(c =>
     c.id.toLowerCase() === g || (getLiveGenreName(c.id) || '').toLowerCase() === g
   );
-  return match && enabled.includes(match.id) ? [match.id] : [];
-}
-
-function getEnabledLiveCategoryIds(configuredCatalogIds = null) {
-  const liveDefs = CATALOG_DEFINITIONS.filter(c => c.category === 'livetv');
-  if (!Array.isArray(configuredCatalogIds)) {
-    return liveDefs.filter(c => c.defaultEnabled).map(c => c.id);
-  }
-  const set = new Set(configuredCatalogIds.map(c => String(c).trim().toLowerCase()));
-  // Old configs may only list the collapsed "hu-live-tv" id
-  if (set.has(LIVE_TV_CATALOG_ID)) return liveDefs.map(c => c.id);
-  return liveDefs.filter(c => set.has(c.id.toLowerCase())).map(c => c.id);
+  return match ? [match.id] : [];
 }
 
 module.exports = {
