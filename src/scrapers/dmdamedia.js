@@ -6,6 +6,7 @@
 
 const {
   extractVideaStreams,
+  isTitleMatch,
   isValidRuntime,
   checkPageMetadata,
   extractCandidateYears
@@ -290,7 +291,7 @@ async function scrapeDMDAMedia(meta) {
           if (!cleanItemTitle || cleanItemTitle.length < 2) cleanItemTitle = hu;
 
           for (const ifr of iframes) {
-            let iframeSrc = ifr.startsWith('//') ? 'https:' + ifr : ifr;
+            const iframeSrc = ifr.startsWith('//') ? 'https:' + ifr : ifr;
             if (seenUrls.has(iframeSrc)) continue;
             seenUrls.add(iframeSrc);
 

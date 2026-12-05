@@ -101,7 +101,7 @@ async function getVideoInfo(videoId) {
 }
 
 // 🎬 Extract stream data
-async function extractStreamData(videoId, playerId, token) {
+async function extractStreamData(videoId, _playerId, _token) {
   try {
     const url = `${RPM_CONFIG.baseUrl}/api/v1/video?id=${videoId}&w=1920&h=1080&r=`;
     const response = await fetch(url, {

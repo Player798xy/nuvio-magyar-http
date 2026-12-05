@@ -396,6 +396,8 @@ function deriveM3uListName(url) {
 }
 
 function cleanListName(name) {
+  // Control characters are stripped on purpose
+  // eslint-disable-next-line no-control-regex
   return String(name || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
 }
 
