@@ -151,7 +151,7 @@ app.use((req, res, next) => {
       return res.json({
         status: 'discontinued',
         publicHosting: false,
-        version: pkg.version || '2.7.0',
+        version: pkg.version || '2.8.0',
         github: GITHUB_REPO_URL,
         timestamp: new Date().toISOString()
       });
@@ -160,7 +160,7 @@ app.use((req, res, next) => {
     if (req.path === '/manifest.json' || req.path.endsWith('/manifest.json')) {
       return res.json({
         id: 'hu.nuvio.magyar.streams',
-        version: pkg.version || '2.7.0',
+        version: pkg.version || '2.8.0',
         name: 'Magyar Streaming Pro [Nyilvános szerver leállítva]',
         description: `A publikus hosztolás megszűnt. Nyiss saját ingyenes Vercel vagy Docker példányt: ${GITHUB_REPO_URL}`,
         logo: `${GITHUB_REPO_URL}/raw/main/public/logo.png`,
@@ -1421,7 +1421,7 @@ app.post('/api/stats/import', express.json({ limit: '512kb' }), (req, res) => {
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
-    version: pkg.version || '2.7.0',
+    version: pkg.version || '2.8.0',
     uptime: process.uptime(),
     timestamp: new Date().toISOString()
   });
