@@ -7,7 +7,5 @@ npm-debug.log*
 api
 render.yaml
 vercel.json
-GEMINI_HYDROGEN_CONTEXT.md
-gradetv_hu_channels.json
-scripts/test_*.js
+tests
 *.log
