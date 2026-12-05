@@ -14,6 +14,7 @@ const {
 const { isVercelRequest } = require('../middleware');
 const { getHostUrl } = require('../request');
 const express = require('express');
+const crypto = require('node:crypto');
 const fs = require('fs');
 const path = require('path');
 const CACHE = require('../cache-control');
@@ -137,9 +138,20 @@ router.get('/api/health', (req, res) => {
 });
 
 let cachedIndexHtml = null;
+
+/** Short content hash of the configurator's CSS + JS, so a new release is never served from cache. */
+function getConfiguratorAssetVersion() {
+  const hash = crypto.createHash('sha1');
+  for (const file of ['configurator.css', 'configurator.js']) {
+    hash.update(fs.readFileSync(path.join(ROOT_DIR, 'public', 'assets', file)));
+  }
+  return hash.digest('hex').slice(0, 10);
+}
+
 function sendConfiguratorHtml(req, res) {
   if (!cachedIndexHtml) {
-    cachedIndexHtml = fs.readFileSync(path.join(ROOT_DIR, 'public', 'index.html'), 'utf8');
+    cachedIndexHtml = fs.readFileSync(path.join(ROOT_DIR, 'public', 'index.html'), 'utf8')
+      .replace(/__ASSET_VERSION__/g, getConfiguratorAssetVersion());
   }
   const prefix = req._privatePrefix || '';
   if (!prefix) {
@@ -148,7 +160,7 @@ function sendConfiguratorHtml(req, res) {
   }
   res.setHeader('Cache-Control', 'private, no-store');
   const rewritten = cachedIndexHtml.replace(
-    /(href|src)="\/(logo\.svg|logo\.png|favicon\.ico|configure|playlist\.xspf|playlist\.m3u|live_stream_speed_benchmark\.xlsx|live_tv_1080p_audit\.xlsx)/g,
+    /(href|src)="\/(assets\/|logo\.svg|logo\.png|favicon\.ico|configure|playlist\.xspf|playlist\.m3u|live_stream_speed_benchmark\.xlsx|live_tv_1080p_audit\.xlsx)/g,
     `$1="${prefix}/$2`
   );
   return res.type('html').send(rewritten);

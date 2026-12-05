@@ -35,6 +35,10 @@ module.exports = [
     languageOptions: {
       sourceType: 'script',
       globals: { ...globals.browser }
+    },
+    rules: {
+      // Top-level functions are called from the page's on* attributes, which ESLint cannot see
+      'no-unused-vars': ['error', { vars: 'local', args: 'after-used', caughtErrors: 'none' }]
     }
   }
 ];

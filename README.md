@@ -248,7 +248,7 @@ A projekt szabadon klónozható és telepíthető bármilyen saját Vercel, Rend
 - [`src/xmltv.js`](src/xmltv.js) — Saját listák XMLTV műsorújsága (`url-tvg`), darabonkénti (stream) feldolgozással.
 - [`src/netguard.js`](src/netguard.js) — Védelem a felhasználó által megadott linkek letöltésénél (csak nyilvános `http(s)` címek, korlátozott méret).
 - [`src/scrapers/`](src/scrapers/) — A 13 magyar forrás-modul (`videa.js`, `jobbmintatv.js`, `filmezek.js`, `filmvilag.js`, `mesefilm.js`, `videakid.js`, `indavideo.js`, `mediaklikk.js`, `netmozi.js`, `onlinefilmek.js`, `sorozatok_net.js`, `hdmozi.js`, `dmdamedia.js`).
-- [`public/index.html`](public/index.html) — Mobilbarát webes konfigurátor, felirat-kapcsoló és élő stream tesztelő.
+- [`public/index.html`](public/index.html) — Mobilbarát webes konfigurátor (HTML); stílus: [`public/assets/configurator.css`](public/assets/configurator.css), logika: [`public/assets/configurator.js`](public/assets/configurator.js) (tartalom-alapú `?v=` verzióval szolgálva).
 - [`tests/`](tests/) — Automata tesztek (`npm test`): M3U feldolgozás, párosítás, összevonás, linkellenőrzés, műsorújság, katalógusok.
 - [`scripts/verify.js`](scripts/verify.js) — Végpont-, EPG-, felirat-, Zero-Proxy és VOD ellenőrző script élő forrásokkal (`npm run verify`).
 - [`vercel.json`](vercel.json) — Európai (`fra1` Frankfurt) Serverless routing és statikus cache szabályok.

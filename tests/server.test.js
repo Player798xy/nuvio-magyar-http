@@ -68,3 +68,14 @@ test('ACCESS_KEY: only the /p/<key>/ prefix works', async () => {
     delete process.env.ACCESS_KEY;
   }
 });
+
+test('configurator assets are versioned by content and served', async () => {
+  const html = await (await fetch(`${base}/configure`)).text();
+  const css = html.match(/\/assets\/configurator\.css\?v=([a-f0-9]{10})/);
+  const js = html.match(/\/assets\/configurator\.js\?v=([a-f0-9]{10})/);
+  assert.ok(css && js, 'versioned asset links');
+  assert.equal(css[1], js[1]);
+  assert.ok(!html.includes('__ASSET_VERSION__'));
+  assert.equal((await fetch(`${base}/assets/configurator.js`)).status, 200);
+  assert.equal((await fetch(`${base}/assets/configurator.css`)).status, 200);
+});
