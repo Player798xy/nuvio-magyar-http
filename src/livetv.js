@@ -28,6 +28,7 @@ const M3U_MAX_ENTRIES = 3000;
 
 const CUSTOM_GENRE_FALLBACK = 'Saját lista';
 const M3U_ID_PREFIX = 'm3u-live-';
+const HOME_LIST_CATALOG_PREFIX = 'hu-live-m3u-';
 
 // Built-in channels that are duplicates of another built-in channel: alias name -> canonical name
 const BUILTIN_DUPLICATES = {
@@ -413,7 +414,10 @@ function normalizeM3uConfig(value) {
       ? !(item.enabled === false || item.on === false || item.off === true)
       : true;
     const name = cleanListName(typeof item === 'object' && item !== null ? (item.name || item.n) : '');
-    out.push(name ? { url, enabled, name } : { url, enabled });
+    const home = typeof item === 'object' && item !== null && item.home === true;
+    const norm = name ? { url, enabled, name } : { url, enabled };
+    if (home) norm.home = true;
+    out.push(norm);
     if (out.length >= M3U_MAX_LISTS) break;
   }
   return out;
@@ -422,7 +426,17 @@ function normalizeM3uConfig(value) {
 function getActiveM3uLists(config = {}) {
   return normalizeM3uConfig(config.m3u)
     .filter(l => l.enabled)
-    .map(l => ({ url: l.url, name: l.name || cleanListName(deriveM3uListName(l.url)) || CUSTOM_GENRE_FALLBACK }));
+    .map(l => ({ url: l.url, home: Boolean(l.home), name: l.name || cleanListName(deriveM3uListName(l.url)) || CUSTOM_GENRE_FALLBACK }));
+}
+
+/**
+ * Home-screen rows of own playlists (playlist rows ticked "Sáv a kezdőképernyőn"):
+ * [{ id: 'hu-live-m3u-<hash>', name }]; a row lists the playlist's new channels.
+ */
+function getHomeListCatalogs(config = {}) {
+  return getActiveM3uLists(config)
+    .filter(l => l.home)
+    .map(l => ({ id: `${HOME_LIST_CATALOG_PREFIX}${shortHash(l.url)}`, name: l.name }));
 }
 
 function getActiveM3uUrls(config = {}) {
@@ -569,7 +583,10 @@ function builtinChannelHasUrl(ch, normUrl) {
  */
 function selectLiveChannels(set, catalogId, genre = '') {
   let list = set.channels;
-  if (catalogId === 'hu-live-tv') {
+  if (catalogId && catalogId.startsWith(HOME_LIST_CATALOG_PREFIX)) {
+    const key = catalogId.slice(HOME_LIST_CATALOG_PREFIX.length);
+    list = list.filter(ch => ch.category === 'custom' && ch.listKey === key);
+  } else if (catalogId === 'hu-live-tv') {
     const g = String(genre || '').trim().toLowerCase();
     if (g && g !== 'összes') {
       list = list.filter(ch => String(ch.genre || '').toLowerCase() === g || ch.category === g);
@@ -733,6 +750,8 @@ module.exports = {
   normalizeM3uConfig,
   getActiveM3uUrls,
   hasCustomLiveConfig,
+  getHomeListCatalogs,
+  HOME_LIST_CATALOG_PREFIX,
   deriveM3uListName,
   getLiveConfigKey,
   buildLiveChannelSet,

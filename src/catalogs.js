@@ -696,6 +696,7 @@ function getHomeCatalogIdSet(configuredCatalogIds = null) {
  */
 function getEnabledManifestCatalogs(configuredCatalogIds = null, options = {}) {
   const liveExtraGenres = Array.isArray(options.liveExtraGenres) ? options.liveExtraGenres : [];
+  const liveHomeLists = Array.isArray(options.liveHomeLists) ? options.liveHomeLists : [];
   const vodEnabled = options.vod !== false;
   const liveEnabled = options.live !== false;
   const home = getHomeCatalogIdSet(configuredCatalogIds);
@@ -710,6 +711,8 @@ function getEnabledManifestCatalogs(configuredCatalogIds = null, options = {}) {
     for (const def of liveDefs) {
       if (home.has(def.id)) result.push(homeRow({ type: 'tv', id: def.id, name: def.name }));
     }
+    // Own playlists ticked for the home screen: one row with the playlist's new channels
+    for (const l of liveHomeLists) result.push(homeRow({ type: 'tv', id: l.id, name: `📺 ${l.name}` }));
   }
 
   if (vodEnabled) {

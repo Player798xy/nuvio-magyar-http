@@ -811,6 +811,16 @@
     .m3u-row-line .m3u-name {
       flex: 0 0 150px;
     }
+    .m3u-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex: none;
+      font-size: 12.5px;
+      color: var(--dim);
+      cursor: pointer;
+      white-space: nowrap;
+    }
     .m3u-row-line .switch-pill {
       flex: none;
     }
@@ -2950,7 +2960,7 @@
       row.querySelector('.m3u-name').placeholder = url ? deriveM3uListName(url) : 'Lista neve';
     }
 
-    function addM3uRow(url = '', enabled = true, focus = false, name = '') {
+    function addM3uRow(url = '', enabled = true, focus = false, name = '', home = false) {
       const wrap = document.getElementById('m3uLists');
       if (!wrap || wrap.children.length >= M3U_MAX_LISTS) return;
       const row = document.createElement('div');
@@ -2963,6 +2973,7 @@
             <input type="checkbox" class="m3u-enabled" aria-label="M3U lista engedélyezése" />
             <span class="switch-slider" aria-hidden="true"></span>
           </span>
+          <label class="m3u-home" title="A lista új csatornái külön sávként a kezdőképernyőn"><input type="checkbox" class="m3u-home-cb" /> Sáv</label>
           <button type="button" class="btn-chip chip-mini m3u-check">Ellenőrzés</button>
           <button type="button" class="btn-chip chip-mini m3u-refresh" title="A lista újratöltése a forrásból most">↻ Frissítés</button>
           <button type="button" class="btn-chip chip-mini m3u-remove" aria-label="Lista törlése">✕</button>
@@ -2977,6 +2988,9 @@
       updateM3uNamePlaceholder(row);
       urlInput.addEventListener('input', () => { setM3uStatus(row, '', ''); updateM3uNamePlaceholder(row); onConfigChange(); });
       nameInput.addEventListener('input', onConfigChange);
+      const homeCb = row.querySelector('.m3u-home-cb');
+      homeCb.checked = home;
+      homeCb.addEventListener('change', onConfigChange);
       urlInput.addEventListener('change', () => { if (urlInput.value.trim()) checkM3uRow(row); });
       enabledCb.addEventListener('change', onConfigChange);
       row.querySelector('.m3u-check').addEventListener('click', () => checkM3uRow(row));
@@ -3090,6 +3104,7 @@
           // The name is only stored when it differs from the automatic one
           const name = row.querySelector('.m3u-name').value.trim();
           if (name && name !== deriveM3uListName(item.url)) item.name = name;
+          if (row.querySelector('.m3u-home-cb').checked) item.home = true;
           return item;
         })
         .filter(item => /^https?:\/\/\S+$/i.test(item.url));
@@ -3771,7 +3786,8 @@
             const url = typeof item === 'string' ? item : (item && item.url) || '';
             const enabled = !(item && typeof item === 'object' && item.enabled === false);
             const name = (item && typeof item === 'object' && item.name) || '';
-            if (url) addM3uRow(url, enabled, false, name);
+            const home = Boolean(item && typeof item === 'object' && item.home === true);
+            if (url) addM3uRow(url, enabled, false, name, home);
           });
         }
         ['vod', 'live'].forEach(group => {

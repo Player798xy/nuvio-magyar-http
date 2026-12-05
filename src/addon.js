@@ -14,7 +14,7 @@ const { scrapeMediaKlikk, getLiveChannelStreams, LIVE_CHANNELS } = require('./sc
 const { getOnlineStreamStreams, getOnlineStreamMeta } = require('./scrapers/onlinestream');
 const { buildLiveStreamBehaviorHints } = require('./scrapers/mediaklikk');
 const livecheck = require('./livecheck');
-const { M3U_ID_PREFIX, normalizeM3uConfig, buildLiveChannelSet, buildM3uStreams, normalizeStreamUrl, getLiveChannelEpg } = require('./livetv');
+const { M3U_ID_PREFIX, normalizeM3uConfig, buildLiveChannelSet, buildM3uStreams, normalizeStreamUrl, getLiveChannelEpg, getHomeListCatalogs } = require('./livetv');
 const { getSubtitles } = require('./subtitles');
 const { getChannelEpg, formatEpgStreamBanner } = require('./epg');
 const { scrapeNetMozi } = require('./scrapers/netmozi');
@@ -403,7 +403,8 @@ function getManifest(config = {}) {
   const catalogs = getEnabledManifestCatalogs(config.catalogs, {
     vod: config.vodCatalogs,
     live: config.liveCatalogs,
-    liveExtraGenres: config.liveCustomGenres
+    liveExtraGenres: config.liveCustomGenres,
+    liveHomeLists: getHomeListCatalogs(config)
   });
   if (catalogs.length > 0) {
     resources.push({
