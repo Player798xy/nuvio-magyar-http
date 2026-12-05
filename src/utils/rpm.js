@@ -5,6 +5,8 @@
  */
 
 const { webcrypto } = require('node:crypto');
+const log = require('./logger');
+const { fetch } = require('./http');
 const { subtle } = webcrypto;
 
 const RPM_CONFIG = {
@@ -101,7 +103,7 @@ async function getVideoInfo(videoId) {
 }
 
 // 🎬 Extract stream data
-async function extractStreamData(videoId, playerId, token) {
+async function extractStreamData(videoId, _playerId, _token) {
   try {
     const url = `${RPM_CONFIG.baseUrl}/api/v1/video?id=${videoId}&w=1920&h=1080&r=`;
     const response = await fetch(url, {
@@ -249,13 +251,13 @@ async function extractRpmStream(videoId) {
           }
         }
       } catch (err) {
-        console.warn('[RPM] Master URL parse error:', err.message);
+        log.warn('[RPM] Master URL parse error:', err.message);
       }
     }
 
     return result;
   } catch (error) {
-    console.warn(`[RPM] Extraction failed: ${error.message}`);
+    log.warn(`[RPM] Extraction failed: ${error.message}`);
     return null;
   }
 }

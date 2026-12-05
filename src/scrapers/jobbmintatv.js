@@ -10,16 +10,9 @@ const {
 } = require('./videa');
 const { extractIndavideoStreams } = require('./indavideo');
 const { extractOkRuStreams, resolveVideaEmbed } = require('./filmezek');
+const { normalizeSearchText } = require('../utils/text');
+const { fetch } = require('../utils/http');
 
-function normalize(str) {
-  return (str || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 
 async function scrapeJobbMintATV(meta) {
   const streams = [];
@@ -28,14 +21,14 @@ async function scrapeJobbMintATV(meta) {
 
   const searchTerms = [];
   const addTerm = (t) => {
-    const n = normalize(t);
+    const n = normalizeSearchText(t);
     if (n && n.length >= 2 && !searchTerms.includes(n)) searchTerms.push(n);
   };
   addTerm(hu);
   const baseHu = hu.split(/[:\-–&]/)[0].trim();
   if (baseHu && baseHu.length >= 3) addTerm(baseHu);
 
-  if (meta.englishTitle && normalize(meta.englishTitle) !== normalize(hu)) {
+  if (meta.englishTitle && normalizeSearchText(meta.englishTitle) !== normalizeSearchText(hu)) {
     addTerm(meta.englishTitle);
     const baseEn = meta.englishTitle.split(/[:\-–&]/)[0].trim();
     if (baseEn && baseEn.length >= 3) addTerm(baseEn);
@@ -72,7 +65,7 @@ async function scrapeJobbMintATV(meta) {
 
         if (links.length === 0) continue;
 
-        const normTarget = normalize(hu);
+        const normTarget = normalizeSearchText(hu);
         const targetSlug = normTarget.replace(/\s+/g, '_');
         const targetYear = meta.year ? parseInt(meta.year, 10) : null;
         const isSeries = Boolean(meta.season && meta.episode);
@@ -90,7 +83,7 @@ async function scrapeJobbMintATV(meta) {
             continue;
           }
 
-          const normTitle = normalize(item.title);
+          const normTitle = normalizeSearchText(item.title);
           let score = 0;
           const urlLower = item.url.toLowerCase();
           if (normTitle === normTarget || urlLower.includes('/' + targetSlug + '/') || urlLower.includes('/' + targetSlug + '_')) {
@@ -149,7 +142,7 @@ async function scrapeJobbMintATV(meta) {
             const allEmbeds = [...new Set([...iframes, ...dataUrls])];
 
             for (const ifr of allEmbeds) {
-              let iframeSrc = ifr.startsWith('//') ? 'https:' + ifr : ifr;
+              const iframeSrc = ifr.startsWith('//') ? 'https:' + ifr : ifr;
 
               // 1. Videa embed (both v= and f=) -> decode direct MP4s
               if (iframeSrc.includes('videa.hu')) {

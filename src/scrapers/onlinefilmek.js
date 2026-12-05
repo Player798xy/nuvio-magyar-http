@@ -6,22 +6,15 @@ const { extractVoeDirectStreams } = require('../utils/crypto_decoders');
 
 const { extractOkRuStreams, resolveVideaEmbed } = require('./filmezek');
 const { extractIndavideoStreams } = require('./indavideo');
-const { isValidRuntime, checkPageMetadata } = require('./videa');
+const { isTitleMatch, checkPageMetadata } = require('./videa');
+const { normalizeSearchText } = require('../utils/text');
+const { fetch } = require('../utils/http');
 
-function normalize(str) {
-  return (str || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 
 function findBestDooPlayItem(results, meta) {
   if (!results || typeof results !== 'object') return null;
-  const targetHu = normalize(meta.hungarianTitle);
-  const targetEn = normalize(meta.englishTitle);
+  const targetHu = normalizeSearchText(meta.hungarianTitle);
+  const targetEn = normalizeSearchText(meta.englishTitle);
   const targetYear = meta.year ? parseInt(meta.year, 10) : null;
   const isSeries = !!meta.season;
 
@@ -38,7 +31,7 @@ function findBestDooPlayItem(results, meta) {
     if (isSeries && !isTvShow) continue;
     if (!isSeries && isTvShow) continue;
 
-    const itemTitle = normalize(item.title);
+    const itemTitle = normalizeSearchText(item.title);
     const itemYear = item.extra?.date ? parseInt(item.extra.date, 10) : null;
 
     let score = 0;
@@ -81,55 +74,6 @@ function findBestDooPlayItem(results, meta) {
   return bestScore >= 40 ? bestItem : null;
 }
 
-function formatHosterStream(embedUrl, movieTitle, providerName = 'OnlineFilmek') {
-  const locLower = embedUrl.toLowerCase();
-  let hosterName = 'Hoster';
-  let height = 720;
-  let finalUrl = embedUrl.replace(/&amp;/g, '&');
-
-  if (locLower.includes('filemoon')) {
-    const fmMatch = embedUrl.match(/filemoon\.(?:sx|to|nl|wf|com)\/(?:e\/|d\/)?([a-zA-Z0-9]+)/i);
-    hosterName = 'Filemoon';
-    if (fmMatch) finalUrl = `https://filemoon.sx/e/${fmMatch[1]}`;
-  } else if (locLower.includes('voe.sx') || locLower.includes('voe-network') || locLower.includes('voe.')) {
-    const voeMatch = embedUrl.match(/voe\.(?:sx|net|to)\/(?:e\/)?([a-zA-Z0-9]+)/i);
-    hosterName = 'VOE';
-    if (voeMatch) finalUrl = `https://voe.sx/e/${voeMatch[1]}`;
-  } else if (locLower.includes('vidmoly')) {
-    const molyMatch = embedUrl.match(/vidmoly\.(?:to|me|net)\/(?:embed-|w\/)?([a-zA-Z0-9]+)/i);
-    hosterName = 'Vidmoly';
-    if (molyMatch) finalUrl = `https://vidmoly.to/embed-${molyMatch[1]}.html`;
-  } else if (locLower.includes('streamruby') || locLower.includes('rubystream')) {
-    const rubyMatch = embedUrl.match(/(?:streamruby|rubystream)\.(?:com|net)\/(?:embed-|e\/)?([a-zA-Z0-9]+)/i);
-    hosterName = 'StreamRuby';
-    if (rubyMatch) finalUrl = `https://streamruby.com/embed-${rubyMatch[1]}.html`;
-  } else if (locLower.includes('streamwish')) {
-    const wishMatch = embedUrl.match(/streamwish\.(?:to|com)\/(?:e\/)?([a-zA-Z0-9]+)/i);
-    hosterName = 'Streamwish';
-    if (wishMatch) finalUrl = `https://streamwish.to/e/${wishMatch[1]}`;
-  } else if (locLower.includes('dood')) {
-    hosterName = 'DoodStream';
-  } else if (locLower.includes('mixdrop')) {
-    hosterName = 'Mixdrop';
-  } else {
-    try {
-      const u = new URL(embedUrl);
-      hosterName = u.hostname.replace(/^www\./, '');
-    } catch (e) {}
-  }
-
-  const qualBadge = height >= 1080 ? '1080p FHD' : '720p HD';
-  return {
-    name: `[HU] ${providerName} (${hosterName}) ${qualBadge}`,
-    title: `${movieTitle} [${qualBadge}]\n🇭🇺 ${providerName} / ${hosterName} • Szinkron • Közvetlen Lejátszó`,
-    url: finalUrl,
-    playerUrl: finalUrl,
-    quality: height >= 1080 ? '1080p' : '720p',
-    height,
-    source: providerName.toLowerCase(),
-    behaviorHints: { bingeGroup: `hu-${providerName.toLowerCase()}-${hosterName.toLowerCase()}` }
-  };
-}
 
 async function resolveDooPlayPlayer(post, nume, type, referer) {
   // 1. Try modern wp-json/dooplayer/v2/ endpoint first (super fast)
@@ -250,8 +194,6 @@ async function scrapeOnlineFilmek(meta) {
               continue;
             }
 
-            const normMTitle = normalize(mTitle);
-            const normHu = normalize(hu);
             if (isTitleMatch(hu, mTitle, meta.year, Boolean(meta.season))) {
               itemUrl = mUrl;
               postTitle = mTitle;
