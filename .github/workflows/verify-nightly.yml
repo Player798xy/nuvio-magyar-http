@@ -1,0 +1,37 @@
+name: Nightly live source check
+
+# Runs the end-to-end check (scripts/verify.js) against the real sources every night.
+# Sources change without notice; a failure here means a scraper or a live link needs a look.
+# It does not block builds or releases.
+on:
+  schedule:
+    - cron: "17 3 * * *" # every day 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: npm run verify (live sources)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Verify endpoints and sources
+        env:
+          # Repository secret (Settings -> Secrets and variables -> Actions); TMDB checks need it
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          LIVE_CHECK: "0"
+        run: npm run verify

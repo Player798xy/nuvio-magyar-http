@@ -213,7 +213,7 @@ cd nuvio-magyar-http
 npm install
 TMDB_API_KEY=<a-te-kulcsod> npm start
 ```
-Az addon elérhető lesz a `http://127.0.0.1:7000/manifest.json` (valamint a helyi hálózati IP-címeden) keresztül. Ellenőrzéshez: `npm test` (automata tesztek, hálózat nélkül) és `npm run verify` (végpont-ellenőrzés élő forrásokkal, `scripts/verify.js`).
+Az addon elérhető lesz a `http://127.0.0.1:7000/manifest.json` (valamint a helyi hálózati IP-címeden) keresztül. Ellenőrzéshez: `npm test` (automata tesztek, hálózat nélkül), `npm run lint` (ESLint), `npm run typecheck` (JSDoc típusellenőrzés a `// @ts-check` fájlokra) és `npm run verify` (végpont-ellenőrzés élő forrásokkal, `scripts/verify.js`; GitHubon éjszakánként is fut, ehhez a repó `TMDB_API_KEY` titkos változója kell).
 
 ### C) Android telefon / TV Box (Termux)
 ```bash
@@ -250,7 +250,8 @@ A projekt szabadon klónozható és telepíthető bármilyen saját Vercel, Rend
 - [`src/netguard.js`](src/netguard.js) — Védelem a felhasználó által megadott linkek letöltésénél (csak nyilvános `http(s)` címek, korlátozott méret).
 - [`src/scrapers/`](src/scrapers/) — A 13 magyar forrás-modul (`videa.js`, `jobbmintatv.js`, `filmezek.js`, `filmvilag.js`, `mesefilm.js`, `videakid.js`, `indavideo.js`, `mediaklikk.js`, `netmozi.js`, `onlinefilmek.js`, `sorozatok_net.js`, `hdmozi.js`, `dmdamedia.js`).
 - [`public/index.html`](public/index.html) — Mobilbarát webes konfigurátor (HTML); stílus: [`public/assets/configurator.css`](public/assets/configurator.css), logika: [`public/assets/configurator.js`](public/assets/configurator.js) (tartalom-alapú `?v=` verzióval szolgálva).
-- [`tests/`](tests/) — Automata tesztek (`npm test`): M3U feldolgozás, párosítás, összevonás, linkellenőrzés, műsorújság, katalógusok.
+- [`tests/`](tests/) — Automata tesztek (`npm test`, hálózat nélkül): konfiguráció, M3U feldolgozás és párosítás, csatornaadatok, linkellenőrzés, műsorújság, HTTP-szabályzás, szerver-bekötés, valamint a scraperek cím/év/játékidő/epizód-egyeztetése HTML-mintákkal (`tests/fixtures/`).
+- [`src/types.js`](src/types.js) — A Stremio protokoll objektumainak JSDoc típusai (`npm run typecheck`).
 - [`scripts/verify.js`](scripts/verify.js) — Végpont-, EPG-, felirat-, Zero-Proxy és VOD ellenőrző script élő forrásokkal (`npm run verify`).
 - [`vercel.json`](vercel.json) — Európai (`fra1` Frankfurt) Serverless routing és statikus cache szabályok.
 
