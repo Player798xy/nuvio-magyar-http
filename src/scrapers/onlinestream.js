@@ -4,7 +4,7 @@
  * Features Real-Time HLS Variant Extraction (1080p FHD + Auto Master) + Universal HLS Streaming Proxy.
  */
 
-const fetch = globalThis.fetch;
+const { fetch } = require('../utils/http');
 const { getLiveChannelStreams, buildLiveStreamBehaviorHints } = require('./mediaklikk');
 const { createBoundedCache } = require('../cache');
 const { normalizeSearchText } = require('../utils/text');

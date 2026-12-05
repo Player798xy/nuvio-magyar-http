@@ -1,3 +1,4 @@
+const { fetch } = require('../utils/http');
 /**
  * Videa.hu Scraper & Direct Stream Extractor
  * Extracts 1080p, 720p, etc. direct MP4 streams using native RC4 XML decryption.

@@ -17,6 +17,7 @@ const { getOnlineStreamChannels, getOnlineStreamMeta } = require('./scrapers/onl
 const { getChannelEpg, formatEpgMetaText } = require('./epg');
 const { createBoundedCache } = require('./cache');
 const { normalizeSearchText } = require('./utils/text');
+const { fetch } = require('./utils/http');
 
 const HUNGARIAN_CLASSIC_SERIES_IDS = new Set([
   'tt0154077', 'tt0861751', 'tt0129719', 'tt0056789', 'tt0136650',

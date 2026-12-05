@@ -11,6 +11,7 @@ const {
 const { extractIndavideoStreams } = require('./indavideo');
 const { extractOkRuStreams, resolveVideaEmbed } = require('./filmezek');
 const { normalizeSearchText } = require('../utils/text');
+const { fetch } = require('../utils/http');
 
 
 async function scrapeJobbMintATV(meta) {

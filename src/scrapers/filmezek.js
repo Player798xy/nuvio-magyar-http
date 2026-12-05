@@ -1,3 +1,4 @@
+const { fetch } = require('../utils/http');
 /**
  * Filmezek.com Scraper
  * Uses Filmezek's fast JSON autocomplete API (searchinput.php) and extracts Videa/OK.ru direct streams.

@@ -4,6 +4,7 @@
  */
 
 const { TMDB_API_KEY } = require('./config');
+const { fetch } = require('./utils/http');
 const SUBTITLES_CACHE = new Map();
 const IMDB_FROM_TMDB_CACHE = new Map();
 const CACHE_TTL_MS = 2 * 60 * 60 * 1000;

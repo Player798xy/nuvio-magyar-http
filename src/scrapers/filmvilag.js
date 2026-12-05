@@ -7,6 +7,7 @@ const { isTitleMatch, isValidRuntime, checkPageMetadata } = require('./videa');
 const { extractIndavideoStreams } = require('./indavideo');
 const { resolveVideaEmbed, extractOkRuStreams } = require('./filmezek');
 const { normalizeSearchText } = require('../utils/text');
+const { fetch } = require('../utils/http');
 
 
 async function scrapeFilmvilag(meta) {

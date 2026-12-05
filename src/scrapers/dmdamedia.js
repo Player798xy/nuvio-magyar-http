@@ -14,6 +14,7 @@ const {
 const { extractIndavideoStreams } = require('./indavideo');
 const { netmoziTlsRequest } = require('./netmozi');
 const { normalizeSearchText } = require('../utils/text');
+const { fetch } = require('../utils/http');
 
 
 /**

@@ -12,6 +12,7 @@ const { isDownloadOnlyHost, isUrlIpLocked } = require('../utils/netmozi_hosters'
 const { createBoundedMap } = require('../cache');
 const { normalizeSearchText } = require('../utils/text');
 const log = require('../utils/logger');
+const { fetch } = require('../utils/http');
 
 function escapeRegex(str) {
   return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');

@@ -13,6 +13,7 @@ const {
   matchesEpisode
 } = require('./videa');
 const { extractIndavideoStreams } = require('./indavideo');
+const { fetch } = require('../utils/http');
 
 async function searchMeseKincstar(query) {
   const results = [];

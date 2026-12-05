@@ -1,5 +1,6 @@
 const crypto = require('node:crypto');
 const { UA } = require('./meta');
+const { fetch } = require('./http');
 
 /**
  * 1. NetMozi LinkPayload Decoder (FNV-1a + xorshift32 v2 & v1)

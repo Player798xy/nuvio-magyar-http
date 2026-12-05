@@ -1,3 +1,4 @@
+const { fetch } = require('../utils/http');
 /**
  * Indavideo.hu Scraper
  * Extracts direct MP4 streams with authenticated CDN tokens from Indavideo.

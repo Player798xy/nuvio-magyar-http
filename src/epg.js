@@ -1,3 +1,4 @@
+const { fetch } = require('./utils/http');
 /**
  * Live Hungarian TV EPG (Electronic Program Guide) via Port.hu JSON API.
  * Fetches channel schedules lazily per channel and caches daily timetables in memory

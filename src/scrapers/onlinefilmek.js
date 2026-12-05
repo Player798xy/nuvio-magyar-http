@@ -8,6 +8,7 @@ const { extractOkRuStreams, resolveVideaEmbed } = require('./filmezek');
 const { extractIndavideoStreams } = require('./indavideo');
 const { isTitleMatch, checkPageMetadata } = require('./videa');
 const { normalizeSearchText } = require('../utils/text');
+const { fetch } = require('../utils/http');
 
 
 function findBestDooPlayItem(results, meta) {

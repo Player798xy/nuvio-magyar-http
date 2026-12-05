@@ -9,6 +9,7 @@
 const { createBoundedMap } = require('../cache');
 const { normalizeSearchText } = require('../utils/text');
 const log = require('../utils/logger');
+const { fetch } = require('../utils/http');
 const HOST_URL = process.env.HOST_URL || 'http://127.0.0.1:7000';
 
 const LIVE_CHANNELS = [

@@ -11,6 +11,7 @@ const { createBoundedCache } = require('./cache');
 const { TMDB_API_KEY } = require('./config');
 const { normalizeSearchText } = require('./utils/text');
 const log = require('./utils/logger');
+const { fetch } = require('./utils/http');
 const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
 
 // Bounded in-memory catalog (24h, invalidated immediately on weekly seed rotation) and IMDb mapping (7d) caches

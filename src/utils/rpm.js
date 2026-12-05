@@ -6,6 +6,7 @@
 
 const { webcrypto } = require('node:crypto');
 const log = require('./logger');
+const { fetch } = require('./http');
 const { subtle } = webcrypto;
 
 const RPM_CONFIG = {

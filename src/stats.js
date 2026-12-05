@@ -1,5 +1,6 @@
 const crypto = require('node:crypto');
 const log = require('./utils/logger');
+const { fetch } = require('./utils/http');
 
 const STATS_SALT = process.env.STATS_SALT || 'nuvio-magyar-stats-v1';
 const UPSTASH_URL = String(process.env.UPSTASH_REDIS_REST_URL || '').trim().replace(/\/+$/, '');
