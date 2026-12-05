@@ -638,7 +638,8 @@ async function fetchCatalogItems(catalogId, type, { search = '', skip = 0, hostU
 function getEnabledManifestCatalogs(configuredCatalogIds = null) {
   let list = CATALOG_DEFINITIONS;
 
-  if (Array.isArray(configuredCatalogIds) && configuredCatalogIds.length > 0) {
+  if (Array.isArray(configuredCatalogIds)) {
+    // An empty array is an explicit "no catalogs" selection
     const set = new Set(configuredCatalogIds.map(c => c.trim().toLowerCase()));
     list = CATALOG_DEFINITIONS.filter(def => set.has(def.id.toLowerCase()));
   } else {
