@@ -8,11 +8,11 @@
  *   channel; an unmatched entry becomes a new channel ("m3u-live-..." id).
  * - The same stream URL is never listed twice for a channel.
  */
-const dns = require('dns').promises;
-const net = require('net');
+const { assertPublicUrl, guardedFetch, readLimitedBuffer } = require('./netguard');
 const crypto = require('crypto');
 const { ONLINESTREAM_CATEGORIES, ALL_CHANNELS } = require('./scrapers/onlinestream');
 const { createBoundedCache } = require('./cache');
+const livecheck = require('./livecheck');
 
 // Playlists are re-downloaded in the background when older than this (env M3U_REFRESH_MINUTES, min 5)
 const M3U_REFRESH_MS = Math.max(5, parseInt(process.env.M3U_REFRESH_MINUTES || '60', 10) || 60) * 60 * 1000;
@@ -166,87 +166,16 @@ function matchBuiltin(entry) {
 // M3U fetching (SSRF-safe) and parsing
 // ---------------------------------------------------------------------------
 
-function isPrivateAddress(ip) {
-  if (net.isIPv4(ip)) {
-    const [a, b] = ip.split('.').map(Number);
-    return a === 0 || a === 10 || a === 127 || (a === 169 && b === 254) ||
-      (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) ||
-      (a === 100 && b >= 64 && b <= 127) || a >= 224;
-  }
-  if (net.isIPv6(ip)) {
-    const v = ip.toLowerCase();
-    if (v.startsWith('::ffff:')) return isPrivateAddress(v.slice(7));
-    return v === '::' || v === '::1' || v.startsWith('fc') || v.startsWith('fd') || v.startsWith('fe80');
-  }
-  return true;
-}
-
-async function assertPublicUrl(rawUrl) {
-  let u;
-  try {
-    u = new URL(String(rawUrl || '').trim());
-  } catch (e) {
-    throw new Error('Érvénytelen link');
-  }
-  if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new Error('Csak http(s) link adható meg');
-  if (u.username || u.password) throw new Error('A link nem tartalmazhat jelszót');
-  const host = u.hostname.replace(/^\[|\]$/g, '');
-  // Self-hosted installs may allow playlists from the local network (e.g. a NAS): M3U_ALLOW_PRIVATE_HOSTS=1
-  if (/^(1|true|yes)$/i.test(String(process.env.M3U_ALLOW_PRIVATE_HOSTS || ''))) {
-    if (!host) throw new Error('Érvénytelen link');
-    return u;
-  }
-  if (!host || host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.local') || host.endsWith('.internal')) {
-    throw new Error('Belső hálózati cím nem engedélyezett');
-  }
-  const addrs = net.isIP(host) ? [{ address: host }] : await dns.lookup(host, { all: true }).catch(() => []);
-  if (addrs.length === 0) throw new Error('A szerver nem található');
-  if (addrs.some(a => isPrivateAddress(a.address))) throw new Error('Belső hálózati cím nem engedélyezett');
-  return u;
-}
-
-async function readLimitedText(res) {
-  const reader = res.body && res.body.getReader ? res.body.getReader() : null;
-  if (!reader) {
-    const text = await res.text();
-    if (text.length > M3U_MAX_BYTES) throw new Error('A lista túl nagy (max 2 MB)');
-    return text;
-  }
-  const chunks = [];
-  let total = 0;
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    total += value.byteLength;
-    if (total > M3U_MAX_BYTES) {
-      try { await reader.cancel(); } catch (e) {}
-      throw new Error('A lista túl nagy (max 2 MB)');
-    }
-    chunks.push(Buffer.from(value));
-  }
-  return Buffer.concat(chunks).toString('utf8');
-}
-
 async function downloadM3u(url) {
-  let current = url;
-  const deadline = AbortSignal.timeout(M3U_TIMEOUT_MS);
-  for (let hop = 0; hop <= M3U_MAX_REDIRECTS; hop++) {
-    const u = await assertPublicUrl(current);
-    const res = await fetch(u.toString(), {
-      redirect: 'manual',
-      signal: deadline,
-      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; MagyarStreamingPro/2.7; +M3U)' }
-    });
-    if (res.status >= 300 && res.status < 400 && res.headers.get('location')) {
-      current = new URL(res.headers.get('location'), u).toString();
-      continue;
-    }
-    if (!res.ok) throw new Error(`A lista nem tölthető le (HTTP ${res.status})`);
-    const text = await readLimitedText(res);
-    if (!/^﻿?\s*#EXTM3U/i.test(text)) throw new Error('Nem M3U lista (#EXTM3U hiányzik)');
-    return text;
-  }
-  throw new Error('Túl sok átirányítás');
+  const res = await guardedFetch(url, {
+    signal: AbortSignal.timeout(M3U_TIMEOUT_MS),
+    maxRedirects: M3U_MAX_REDIRECTS,
+    headers: { 'User-Agent': 'Mozilla/5.0 (compatible; MagyarStreamingPro/2.8; +M3U)' }
+  });
+  if (!res.ok) throw new Error(`A lista nem tölthető le (HTTP ${res.status})`);
+  const text = (await readLimitedBuffer(res, M3U_MAX_BYTES, { tooBigMessage: 'A lista túl nagy (max 2 MB)' })).toString('utf8');
+  if (!/^\uFEFF?\s*#EXTM3U/i.test(text)) throw new Error('Nem M3U lista (#EXTM3U hiányzik)');
+  return text;
 }
 
 function parseAttrs(str) {
@@ -611,7 +540,50 @@ function selectLiveChannels(set, catalogId, genre = '') {
   } else if (catalogId && catalogId.startsWith('hu-live-')) {
     list = list.filter(ch => ch.category === catalogId);
   }
-  return list;
+  // Channels whose every link is dead are hidden (see livecheck.js for the safety rules)
+  return list.filter(ch => !isChannelDead(ch));
+}
+
+/** Every stream link of a channel: built-in links (when used) and playlist links. */
+function getChannelLinks(ch) {
+  const links = [];
+  if (ch.useBuiltinStreams && ch.builtinId) {
+    const ids = [ch.builtinId, ...(ch.builtinAliases || [])];
+    for (const b of ALL_CHANNELS) {
+      if (!ids.includes(b.id)) continue;
+      for (const s of b.streams || []) {
+        links.push({ url: s.url || s.onlineUrl || s.playerUrl, headers: {} });
+      }
+    }
+  }
+  for (const src of ch.extraSources || []) links.push({ url: src.url, headers: src.headers || {} });
+  return links.filter(l => l.url);
+}
+
+function isChannelDead(ch) {
+  if (ch.useBuiltinStreams && ch.builtinId) {
+    const b = ALL_CHANNELS.find(x => x.id === ch.builtinId);
+    if (b && b.mtvaKey) return false; // official MTVA streams are resolved on demand
+  }
+  const links = getChannelLinks(ch);
+  if (links.length === 0) return false;
+  return links.every(l => livecheck.isProbeable(l.url) && livecheck.isDead(l.url));
+}
+
+/**
+ * Links for the periodic health sweep: every built-in link plus the links of the playlists
+ * held in memory (the ones users have used).
+ */
+function getLiveCheckItems() {
+  const items = [];
+  for (const b of ALL_CHANNELS) {
+    if (b.mtvaKey) continue;
+    for (const s of b.streams || []) if (s.url) items.push({ url: s.url, headers: {} });
+  }
+  for (const state of M3U_STORE.values()) {
+    for (const e of state.entries || []) items.push({ url: e.url, headers: e.headers || {} });
+  }
+  return items;
 }
 
 /**
@@ -700,13 +672,19 @@ function summarizeM3uEntries(entries) {
       if (e.group) groups.add(e.group);
     }
   }
+  // Link health of the playlist (checks start in the background; the configurator polls)
+  const linkItems = entries.map(e => ({ url: e.url, headers: e.headers || {} }));
+  livecheck.checkLinks(linkItems).catch(() => {});
+  const links = livecheck.summarizeLinks(entries.map(e => e.url));
   return {
     total: entries.length,
     matched,
     matchedBy,
     newCount: newChannels.length,
     newChannels: newChannels.slice(0, 40),
-    groups: [...groups]
+    groups: [...groups],
+    links,
+    linkCheckEnabled: !/^(0|false|no|off)$/i.test(String(process.env.LIVE_CHECK || '1'))
   };
 }
 
@@ -729,5 +707,8 @@ module.exports = {
   getM3uListStatus,
   getLiveDataVersion,
   summarizeM3uEntries,
+  getLiveCheckItems,
+  getChannelLinks,
+  isChannelDead,
   normalizeStreamUrl
 };

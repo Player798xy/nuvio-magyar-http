@@ -29,8 +29,10 @@ const {
   toLiveMetaPreview,
   previewM3uList,
   forceRefreshM3uList,
-  getM3uListStatus
+  getM3uListStatus,
+  getLiveCheckItems
 } = require('./src/livetv');
+const { startSweep: startLiveLinkSweep, getHealthVersion } = require('./src/livecheck');
 const { getMediaMeta, getSeriesEpisodes } = require('./src/utils/meta');
 const { getLiveHlsStream, getRewrittenMasterPlaylist } = require('./src/scrapers/mediaklikk');
 const {
@@ -485,7 +487,7 @@ async function handleCatalog(req, res) {
   // (built-in channels unless switched off + the user's M3U playlists)
   const isLiveCatalog = cleanId.startsWith('hu-live-');
   const liveConfig = isLiveCatalog ? parseConfig(req.params.config, req.query) : null;
-  const liveKey = isLiveCatalog ? `:live=${getLiveConfigKey(liveConfig)}:g=${String(genre || '').toLowerCase()}` : '';
+  const liveKey = isLiveCatalog ? `:live=${getLiveConfigKey(liveConfig)}:g=${String(genre || '').toLowerCase()}:h${getHealthVersion()}` : '';
   const respCacheKey = `${type}:${cleanId}:${skip}:${normSearch}:w${weekSeed}:${cacheHostKey}${liveKey}`;
 
   const loadLiveMetas = async () => {
@@ -518,6 +520,8 @@ async function handleCatalog(req, res) {
           ? 'public, max-age=120, s-maxage=300'
           : customLiveCatalog
             ? 'public, max-age=600, s-maxage=600, stale-while-revalidate=3600'
+            : isLiveCatalog
+              ? 'public, max-age=1800, s-maxage=1800, stale-while-revalidate=3600'
             : (normSearch
               ? 'public, max-age=1800, s-maxage=7200, stale-while-revalidate=86400'
               : 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800');
@@ -1454,6 +1458,8 @@ if (require.main === module) {
     console.log(`📋 Manifest URL: http://localhost:${PORT}/manifest.json`);
     console.log(`⚙️ Configurator: http://localhost:${PORT}/configure`);
     console.log(`======================================================\n`);
+    // Periodic live link health sweep (built-in channels + playlists in use)
+    startLiveLinkSweep(getLiveCheckItems);
   });
 
   const shutdown = (signal) => {

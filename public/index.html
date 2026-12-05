@@ -815,6 +815,7 @@
       flex: none;
     }
     .m3u-status {
+      white-space: pre-line;
       margin: 5px 0 0;
       font-size: 12.5px;
       line-height: 1.45;
@@ -3015,7 +3016,11 @@
         setM3uStatus(row, 'Adj meg egy http(s) kezdetű M3U linket.', 'err');
         return;
       }
-      setM3uStatus(row, mode === 'refresh' ? 'Lista újratöltése…' : 'Lista ellenőrzése…', '');
+      // 'poll' keeps the current text while the link counts update
+      if (mode !== 'poll') {
+        row._m3uPolls = 0;
+        setM3uStatus(row, mode === 'refresh' ? 'Lista újratöltése…' : 'Lista ellenőrzése…', '');
+      }
       try {
         const base = window.location.origin + privatePrefix;
         const res = mode === 'refresh'
@@ -3036,7 +3041,29 @@
           when += data.changed ? ' · ✨ a lista megváltozott, a csatornák frissültek' : ' · nem változott';
         }
         if (data.lastError) when += ` · ⚠️ utolsó frissítés hibás (${data.lastError}), a korábbi változat él`;
-        setM3uStatus(row, `✅ ${data.total} csatorna · ${data.matched} azonos a beépítettel · ${data.newCount} új${sample}${groups}${when}`, 'ok');
+        let linkLine = '';
+        let pending = 0;
+        if (data.linkCheckEnabled && data.links) {
+          const l = data.links;
+          pending = (l.checking || 0) + (l.unknown || 0);
+          linkLine = `\n🔗 Linkek: ${l.alive || 0} működik · ${l.dead || 0} nem működik` +
+            (pending ? ` · ${pending} ellenőrzés alatt…` : '') +
+            (l.dead ? ' (a nem működők el vannak rejtve)' : '');
+        }
+        setM3uStatus(row, `✅ ${data.total} csatorna · ${data.matched} azonos a beépítettel · ${data.newCount} új${sample}${groups}${when}${linkLine}`, 'ok');
+        // While links are being checked, refresh the counts every 3 s (max ~2 min)
+        if (pending > 0) {
+          const polls = (row._m3uPolls || 0) + 1;
+          row._m3uPolls = polls;
+          if (polls <= 40) {
+            clearTimeout(row._m3uPollTimer);
+            row._m3uPollTimer = setTimeout(() => {
+              if (row.isConnected && row.querySelector('.m3u-url').value.trim() === url) checkM3uRow(row, 'poll');
+            }, 3000);
+          }
+        } else {
+          row._m3uPolls = 0;
+        }
       } catch (e) {
         setM3uStatus(row, '❌ A lista ellenőrzése nem sikerült.', 'err');
       }

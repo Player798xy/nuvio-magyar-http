@@ -13,6 +13,7 @@ const { scrapeHDMozi } = require('./scrapers/hdmozi');
 const { scrapeMediaKlikk, getLiveChannelStreams, LIVE_CHANNELS } = require('./scrapers/mediaklikk');
 const { getOnlineStreamStreams, getOnlineStreamMeta } = require('./scrapers/onlinestream');
 const { buildLiveStreamBehaviorHints } = require('./scrapers/mediaklikk');
+const livecheck = require('./livecheck');
 const { M3U_ID_PREFIX, normalizeM3uConfig, buildLiveChannelSet, buildM3uStreams, normalizeStreamUrl } = require('./livetv');
 const { getSubtitles } = require('./subtitles');
 const { getChannelEpg, formatEpgStreamBanner } = require('./epg');
@@ -474,9 +475,18 @@ async function getStreams(type, rawId, config = {}) {
       channelName ? getChannelEpg(channelName, id).catch(() => null) : Promise.resolve(null)
     ]);
 
-    const streams = setCh
+    const allStreams = setCh
       ? [...builtinStreams, ...buildM3uStreams(setCh, builtinStreams, buildLiveStreamBehaviorHints)]
       : builtinStreams;
+    // Link health: dead links dropped, working ones ordered by response time (official MTVA first).
+    // Links without a result yet are checked in the background for the next request.
+    livecheck.checkLinks(allStreams.map(s => ({ url: s.url, headers: s.behaviorHints?.proxyHeaders?.request || {} }))).catch(() => {});
+    const streams = livecheck.sortAndFilterStreams(
+      allStreams,
+      s => /MTVA/.test(String(s.title || '')),
+      // Known throttled backup host (also when it comes from an own playlist)
+      s => /Tartalék/.test(String(s.name || '')) || String(s.url || '').includes('141.94.193.53')
+    );
 
     const epgBanner = formatEpgStreamBanner(epg);
     const enrichedLiveStreams = (epgBanner && Array.isArray(streams) && streams.length > 0)
