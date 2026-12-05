@@ -13,6 +13,8 @@ const crypto = require('crypto');
 const { ONLINESTREAM_CATEGORIES, ALL_CHANNELS } = require('./scrapers/onlinestream');
 const { createBoundedCache } = require('./cache');
 const livecheck = require('./livecheck');
+const xmltv = require('./xmltv');
+const { getChannelEpg } = require('./epg');
 
 // Playlists are re-downloaded in the background when older than this (env M3U_REFRESH_MINUTES, min 5)
 const M3U_REFRESH_MS = Math.max(5, parseInt(process.env.M3U_REFRESH_MINUTES || '60', 10) || 60) * 60 * 1000;
@@ -178,6 +180,31 @@ async function downloadM3u(url) {
   return text;
 }
 
+/**
+ * Guide links of a playlist header: #EXTM3U url-tvg="a,b" (or x-tvg-url). http(s) only, max 3.
+ */
+function parseM3uGuideUrls(text) {
+  const first = String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/, 1)[0] || '';
+  if (!/^#EXTM3U/i.test(first.trim())) return [];
+  const attrs = parseAttrs(first);
+  const raw = attrs['url-tvg'] || attrs['x-tvg-url'] || '';
+  return raw.split(',').map(u => u.trim()).filter(u => /^https?:\/\//i.test(u)).slice(0, 3);
+}
+
+/**
+ * Program guide of a live channel: port.hu by channel name first, then the XMLTV guide of the
+ * playlist the channel came from.
+ */
+async function getLiveChannelEpg(ch, channelName, channelId) {
+  const name = channelName || (ch && ch.name) || '';
+  const portEpg = name ? await getChannelEpg(name, channelId).catch(() => null) : null;
+  if (portEpg) return portEpg;
+  if (ch && ch.guide) {
+    return xmltv.getGuideEpg(ch.guide.epgUrls, { tvgId: ch.guide.tvgId, name }).catch(() => null);
+  }
+  return null;
+}
+
 function parseAttrs(str) {
   const attrs = {};
   const re = /([a-zA-Z0-9_-]+)="([^"]*)"/g;
@@ -245,6 +272,7 @@ function refreshM3uList(url) {
       const changed = state.hash !== null && state.hash !== hash;
       if (state.hash !== hash) {
         state.entries = parseM3u(text);
+        state.epgUrls = parseM3uGuideUrls(text);
         state.hash = hash;
         state.changedAt = Date.now();
         liveDataVersion++;
@@ -325,8 +353,11 @@ async function forceRefreshM3uList(url) {
 
 function getM3uListStatus(url) {
   const state = M3U_STORE.get(String(url || '').trim());
-  if (!state) return { fetchedAt: null, changedAt: null, lastError: null };
+  if (!state) return { fetchedAt: null, changedAt: null, lastError: null, guides: [] };
+  const epgUrls = state.epgUrls || [];
+  if (epgUrls.length > 0) xmltv.warmGuides(epgUrls);
   return {
+    guides: epgUrls.map(u => ({ url: u, ...xmltv.getGuideStatus(u) })),
     fetchedAt: state.fetchedAt ? new Date(state.fetchedAt).toISOString() : null,
     changedAt: state.changedAt ? new Date(state.changedAt).toISOString() : null,
     lastError: state.error || null,
@@ -467,9 +498,10 @@ async function buildLiveChannelSetUncached(config) {
     nameSeen[name] = (nameSeen[name] || 0) + 1;
     const label = nameCount[name] > 1 ? `${name} ${nameSeen[name]}` : name;
     try {
-      return { url, label, entries: await loadM3uList(url) };
+      const entries = await loadM3uList(url);
+      return { url, label, entries, epgUrls: (M3U_STORE.get(url) || {}).epgUrls || [] };
     } catch (err) {
-      return { url, label, entries: [], error: err.message };
+      return { url, label, entries: [], epgUrls: [], error: err.message };
     }
   }));
 
@@ -479,6 +511,8 @@ async function buildLiveChannelSetUncached(config) {
 
   for (const list of lists) {
     const listLabel = list.label;
+    const listKey = shortHash(list.url);
+    if (list.epgUrls.length > 0) xmltv.warmGuides(list.epgUrls);
     for (const entry of list.entries) {
       const source = { url: entry.url, headers: entry.headers, listLabel, entryName: entry.name };
       const match = matchBuiltin(entry);
@@ -497,6 +531,7 @@ async function buildLiveChannelSetUncached(config) {
             name: entry.name.replace(/\s+(HD|FHD|SD)$/i, '').trim() || entry.name,
             category: 'custom',
             genre,
+            listKey,
             logo: /^https?:\/\//i.test(entry.logo) ? entry.logo : null,
             description: `${entry.name} élő adása (${listLabel}).`,
             useBuiltinStreams: false,
@@ -505,6 +540,8 @@ async function buildLiveChannelSetUncached(config) {
           customByName.set(nameKey, ch);
         }
       }
+      // Program guide of the playlist (fallback when port.hu has no schedule for the channel)
+      if (!ch.guide && list.epgUrls.length > 0) ch.guide = { tvgId: entry.tvgId || '', epgUrls: list.epgUrls };
       const norm = normalizeStreamUrl(entry.url);
       const duplicate = ch.extraSources.some(s => normalizeStreamUrl(s.url) === norm) ||
         (ch.useBuiltinStreams && idx.builtinUrlSet.has(norm) && builtinChannelHasUrl(ch, norm));
@@ -707,6 +744,8 @@ module.exports = {
   getM3uListStatus,
   getLiveDataVersion,
   summarizeM3uEntries,
+  parseM3uGuideUrls,
+  getLiveChannelEpg,
   getLiveCheckItems,
   getChannelLinks,
   isChannelDead,

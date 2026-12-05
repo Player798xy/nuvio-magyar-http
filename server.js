@@ -30,8 +30,10 @@ const {
   previewM3uList,
   forceRefreshM3uList,
   getM3uListStatus,
-  getLiveCheckItems
+  getLiveCheckItems,
+  getLiveChannelEpg
 } = require('./src/livetv');
+const { formatEpgMetaText } = require('./src/epg');
 const { startSweep: startLiveLinkSweep, getHealthVersion } = require('./src/livecheck');
 const { getMediaMeta, getSeriesEpisodes } = require('./src/utils/meta');
 const { getLiveHlsStream, getRewrittenMasterPlaylist } = require('./src/scrapers/mediaklikk');
@@ -582,6 +584,9 @@ async function handleMeta(req, res) {
       res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=180, stale-while-revalidate=300');
       if (!ch) return res.json({ meta: null });
       const m = toLiveMetaPreview(ch, type === 'movie' ? 'movie' : 'tv', getHostUrl(req));
+      const epg = await getLiveChannelEpg(ch, ch.name, ch.id).catch(() => null);
+      const epgText = formatEpgMetaText(epg);
+      if (epgText) m.description = `${epgText}\n\n${m.description || ''}`.trim();
       Object.keys(m).forEach(k => m[k] === undefined && delete m[k]);
       return res.json({ meta: m });
     }

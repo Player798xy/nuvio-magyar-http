@@ -14,7 +14,7 @@ const { scrapeMediaKlikk, getLiveChannelStreams, LIVE_CHANNELS } = require('./sc
 const { getOnlineStreamStreams, getOnlineStreamMeta } = require('./scrapers/onlinestream');
 const { buildLiveStreamBehaviorHints } = require('./scrapers/mediaklikk');
 const livecheck = require('./livecheck');
-const { M3U_ID_PREFIX, normalizeM3uConfig, buildLiveChannelSet, buildM3uStreams, normalizeStreamUrl } = require('./livetv');
+const { M3U_ID_PREFIX, normalizeM3uConfig, buildLiveChannelSet, buildM3uStreams, normalizeStreamUrl, getLiveChannelEpg } = require('./livetv');
 const { getSubtitles } = require('./subtitles');
 const { getChannelEpg, formatEpgStreamBanner } = require('./epg');
 const { scrapeNetMozi } = require('./scrapers/netmozi');
@@ -472,7 +472,7 @@ async function getStreams(type, rawId, config = {}) {
 
     const [builtinStreams, epg] = await Promise.all([
       loadBuiltinStreams(),
-      channelName ? getChannelEpg(channelName, id).catch(() => null) : Promise.resolve(null)
+      channelName ? getLiveChannelEpg(setCh, channelName, id).catch(() => null) : Promise.resolve(null)
     ]);
 
     const allStreams = setCh

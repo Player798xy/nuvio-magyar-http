@@ -3050,7 +3050,18 @@
             (pending ? ` · ${pending} ellenőrzés alatt…` : '') +
             (l.dead ? ' (a nem működők el vannak rejtve)' : '');
         }
-        setM3uStatus(row, `✅ ${data.total} csatorna · ${data.matched} azonos a beépítettel · ${data.newCount} új${sample}${groups}${when}${linkLine}`, 'ok');
+        let guideLine = '';
+        if (Array.isArray(data.guides) && data.guides.length > 0) {
+          const loaded = data.guides.filter(g => g.loaded);
+          const loading = data.guides.some(g => g.loading || (!g.loaded && !g.error));
+          if (loading) pending += 1;
+          const channels = loaded.reduce((n, g) => n + (g.channels || 0), 0);
+          const err = data.guides.find(g => g.error && !g.loaded);
+          guideLine = '\n📺 Műsorújság a listából: ' + (loaded.length
+            ? `betöltve (${channels} csatorna műsora)`
+            : (loading ? 'letöltés alatt…' : `nem érhető el${err ? ` (${err.error})` : ''}`));
+        }
+        setM3uStatus(row, `✅ ${data.total} csatorna · ${data.matched} azonos a beépítettel · ${data.newCount} új${sample}${groups}${when}${linkLine}${guideLine}`, 'ok');
         // While links are being checked, refresh the counts every 3 s (max ~2 min)
         if (pending > 0) {
           const polls = (row._m3uPolls || 0) + 1;
