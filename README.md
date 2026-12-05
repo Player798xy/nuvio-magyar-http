@@ -195,6 +195,7 @@ Kézi frissítés bármikor Watchtower nélkül: `docker compose pull && docker 
 | `LIVE_CHECK` | be | `0`: kikapcsolja az élő linkek ellenőrzését (nincs elrejtés és rendezés). |
 | `LIVE_CHECK_MINUTES` | `30` | Az élő linkek ellenőrzésének gyakorisága (perc, min. 5). |
 | `LOG_LEVEL` | `info` | Naplózási szint: `error`, `warn`, `info` vagy `debug` (pl. `warn`: csak a problémák a Docker logban). |
+| `CF_ANALYTICS_TOKEN` | – | Saját Cloudflare Web Analytics token a konfigurátor oldalhoz. Nélküle az oldal nem tölt be külső analitikát. |
 
 Vagy egyetlen `docker run` paranccsal:
 ```bash

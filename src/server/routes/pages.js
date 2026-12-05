@@ -148,10 +148,21 @@ function getConfiguratorAssetVersion() {
   return hash.digest('hex').slice(0, 10);
 }
 
+/**
+ * Cloudflare Web Analytics only when the operator configures their own token
+ * (CF_ANALYTICS_TOKEN); self-hosted pages no longer report to someone else's account.
+ */
+function getAnalyticsSnippet() {
+  const token = String(process.env.CF_ANALYTICS_TOKEN || '').trim();
+  if (!/^[a-f0-9]{16,64}$/i.test(token)) return '';
+  return `<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "${token}"}'></script>`;
+}
+
 function sendConfiguratorHtml(req, res) {
   if (!cachedIndexHtml) {
     cachedIndexHtml = fs.readFileSync(path.join(ROOT_DIR, 'public', 'index.html'), 'utf8')
-      .replace(/__ASSET_VERSION__/g, getConfiguratorAssetVersion());
+      .replace(/__ASSET_VERSION__/g, getConfiguratorAssetVersion())
+      .replace('<!--__ANALYTICS__-->', getAnalyticsSnippet());
   }
   const prefix = req._privatePrefix || '';
   if (!prefix) {

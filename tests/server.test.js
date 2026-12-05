@@ -79,3 +79,9 @@ test('configurator assets are versioned by content and served', async () => {
   assert.equal((await fetch(`${base}/assets/configurator.js`)).status, 200);
   assert.equal((await fetch(`${base}/assets/configurator.css`)).status, 200);
 });
+
+test('no third-party analytics unless CF_ANALYTICS_TOKEN is set', async () => {
+  const html = await (await fetch(`${base}/configure`)).text();
+  assert.ok(!html.includes('cloudflareinsights'));
+  assert.ok(!html.includes('__ANALYTICS__'));
+});
