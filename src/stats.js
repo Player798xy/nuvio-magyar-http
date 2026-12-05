@@ -1,4 +1,6 @@
 const crypto = require('node:crypto');
+const log = require('./utils/logger');
+const { fetch } = require('./utils/http');
 
 const STATS_SALT = process.env.STATS_SALT || 'nuvio-magyar-stats-v1';
 const UPSTASH_URL = String(process.env.UPSTASH_REDIS_REST_URL || '').trim().replace(/\/+$/, '');
@@ -223,7 +225,7 @@ async function flushPendingToUpstash() {
       await upstashPipeline(cmds);
     }
   } catch (err) {
-    console.warn('[Stats] Upstash flush warning:', err.message);
+    log.warn('[Stats] Upstash flush warning:', err.message);
   } finally {
     pending.flushing = false;
   }

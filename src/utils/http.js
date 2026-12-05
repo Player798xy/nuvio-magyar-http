@@ -1,194 +1,73 @@
-const tls = require('node:tls');
-const zlib = require('node:zlib');
-const crypto = require('node:crypto');
-const { UA } = require('./meta');
-
 /**
- * Custom TLS 1.2/1.3 client with SSL_OP_NO_TICKET and modern browser cipher suite order.
- * Bypasses Cloudflare standard JS/TLS fingerprint blocks on Vercel serverless functions
- * without requiring headless browsers.
+ * Outbound HTTP policy in one place: a drop-in replacement for the global fetch().
+ *
+ * - Every request gets a timeout (DEFAULT_TIMEOUT_MS) unless the caller passes its own signal.
+ * - TMDB GET requests are retried once on 429 / 5xx / network errors (honouring Retry-After,
+ *   at most RETRY_MAX_DELAY_MS) - TMDB rate-limits bursts such as catalog warm-ups.
+ * - Everything else is passed through unchanged (scrapers set their own site-specific headers).
  */
-function cfRequest(urlStr, options = {}, redirectCount = 4) {
-  const {
-    method = 'GET',
-    headers = {},
-    body = null,
-    timeoutMs = 8500
-  } = options;
+const log = require('./logger');
 
-  return new Promise((resolve) => {
-    let parsed;
-    try {
-      parsed = new URL(urlStr);
-    } catch {
-      return resolve(null);
-    }
+const DEFAULT_TIMEOUT_MS = 10 * 1000;
+const RETRY_STATUSES = new Set([429, 500, 502, 503, 504]);
+const RETRY_BASE_DELAY_MS = 400;
+const RETRY_MAX_DELAY_MS = 2000;
+const RETRY_HOSTS = new Set(['api.themoviedb.org']);
 
-    if (parsed.protocol === 'http:') {
-      fetch(urlStr, {
-        method,
-        headers: { 'User-Agent': UA, ...headers },
-        body,
-        redirect: redirectCount > 0 ? 'follow' : 'manual',
-        signal: AbortSignal.timeout(timeoutMs)
-      })
-        .then(async (r) => {
-          const text = await r.text();
-          resolve({
-            status: r.status,
-            text,
-            finalUrl: r.url || urlStr,
-            headers: Object.fromEntries(r.headers.entries())
-          });
-        })
-        .catch(() => resolve(null));
-      return;
-    }
+const BROWSER_USER_AGENT = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';
 
-    let settled = false;
-    const done = (val) => {
-      if (!settled) {
-        settled = true;
-        resolve(val);
-      }
-    };
+const nativeFetch = globalThis.fetch;
 
-    const timer = setTimeout(() => {
-      try { socket.destroy(); } catch {}
-      done(null);
-    }, timeoutMs);
-
-    const socket = tls.connect(
-      {
-        host: parsed.hostname,
-        port: parsed.port ? parseInt(parsed.port, 10) : 443,
-        servername: parsed.hostname,
-        ALPNProtocols: ['http/1.1'],
-        minVersion: 'TLSv1.2',
-        maxVersion: 'TLSv1.3',
-        ciphers: [
-          'TLS_AES_128_GCM_SHA256',
-          'TLS_AES_256_GCM_SHA384',
-          'TLS_CHACHA20_POLY1305_SHA256',
-          'ECDHE-ECDSA-AES128-GCM-SHA256',
-          'ECDHE-RSA-AES128-GCM-SHA256',
-          'ECDHE-ECDSA-AES256-GCM-SHA384',
-          'ECDHE-RSA-AES256-GCM-SHA384'
-        ].join(':'),
-        ecdhCurve: 'X25519:P-256:P-384',
-        secureOptions: crypto.constants.SSL_OP_NO_TICKET
-      },
-      () => {
-        const reqPath = (parsed.pathname || '/') + (parsed.search || '');
-        const bodyBuf = body ? Buffer.from(body) : null;
-        const defaultHeaders = {
-          Host: parsed.hostname,
-          'User-Agent': UA,
-          Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-          'Accept-Language': 'hu-HU,hu;q=0.9,en-US;q=0.8,en;q=0.7',
-          'Accept-Encoding': 'gzip, deflate',
-          Connection: 'close',
-          ...headers
-        };
-        if (bodyBuf) {
-          defaultHeaders['Content-Length'] = String(bodyBuf.length);
-        }
-
-        const reqLines = [
-          `${method} ${reqPath} HTTP/1.1`,
-          ...Object.entries(defaultHeaders).map(([k, v]) => `${k}: ${v}`)
-        ];
-        socket.write(reqLines.join('\r\n') + '\r\n\r\n');
-        if (bodyBuf) socket.write(bodyBuf);
-      }
-    );
-
-    const MAX_CF_BODY_BYTES = 4 * 1024 * 1024;
-    const chunks = [];
-    let totalBytes = 0;
-    socket.on('data', (c) => {
-      totalBytes += c.length;
-      if (totalBytes > MAX_CF_BODY_BYTES) {
-        chunks.length = 0;
-        clearTimeout(timer);
-        try { socket.destroy(); } catch {}
-        return done(null);
-      }
-      chunks.push(c);
-    });
-    socket.on('end', async () => {
-      clearTimeout(timer);
-      const raw = Buffer.concat(chunks);
-      chunks.length = 0;
-      const sep = raw.indexOf('\r\n\r\n');
-      if (sep === -1) return done(null);
-
-      const headerPart = raw.subarray(0, sep).toString('utf8');
-      const statusMatch = headerPart.match(/^HTTP\/1\.[01]\s+(\d+)/);
-      const status = statusMatch ? parseInt(statusMatch[1], 10) : 0;
-
-      const respHeaders = {};
-      const lines = headerPart.split('\r\n').slice(1);
-      for (const line of lines) {
-        const idx = line.indexOf(':');
-        if (idx > 0) {
-          const k = line.slice(0, idx).trim().toLowerCase();
-          const v = line.slice(idx + 1).trim();
-          if (k === 'set-cookie') {
-            respHeaders[k] = respHeaders[k] ? `${respHeaders[k]}; ${v.split(';')[0]}` : v.split(';')[0];
-          } else {
-            respHeaders[k] = v;
-          }
-        }
-      }
-
-      if ([301, 302, 303, 307, 308].includes(status) && redirectCount > 0 && respHeaders.location) {
-        let nextUrl;
-        try {
-          nextUrl = new URL(respHeaders.location, urlStr).href;
-        } catch {
-          return done(null);
-        }
-        return done(await cfRequest(nextUrl, options, redirectCount - 1));
-      }
-
-      let bodyBuf = raw.subarray(sep + 4);
-      if (/transfer-encoding:\s*chunked/i.test(headerPart)) {
-        const unchunked = [];
-        let pos = 0;
-        while (pos < bodyBuf.length) {
-          const lineEnd = bodyBuf.indexOf('\r\n', pos);
-          if (lineEnd === -1) break;
-          const sizeHex = bodyBuf.subarray(pos, lineEnd).toString('ascii').trim().split(';')[0];
-          const size = parseInt(sizeHex, 16);
-          if (isNaN(size) || size === 0) break;
-          unchunked.push(bodyBuf.subarray(lineEnd + 2, lineEnd + 2 + size));
-          pos = lineEnd + 2 + size + 2;
-        }
-        bodyBuf = Buffer.concat(unchunked);
-      }
-
-      try {
-        if (/content-encoding:\s*gzip/i.test(headerPart)) {
-          bodyBuf = zlib.gunzipSync(bodyBuf);
-        } else if (/content-encoding:\s*deflate/i.test(headerPart)) {
-          bodyBuf = zlib.inflateSync(bodyBuf);
-        }
-      } catch {}
-
-      done({
-        status,
-        text: bodyBuf.toString('utf8'),
-        finalUrl: urlStr,
-        headers: respHeaders
-      });
-    });
-
-    socket.on('error', () => {
-      clearTimeout(timer);
-      done(null);
-    });
-  });
+function hostOf(input) {
+  try {
+    return new URL(typeof input === 'string' ? input : input.url).hostname;
+  } catch (e) {
+    return '';
+  }
 }
 
-module.exports = { cfRequest };
+function retryDelayMs(res) {
+  const header = res && res.headers && res.headers.get('retry-after');
+  const seconds = header ? Number(header) : NaN;
+  if (!isNaN(seconds) && seconds >= 0) return Math.min(seconds * 1000, RETRY_MAX_DELAY_MS);
+  return RETRY_BASE_DELAY_MS;
+}
+
+const sleep = (ms, signal) => new Promise((resolve, reject) => {
+  if (signal && signal.aborted) return reject(signal.reason);
+  const t = setTimeout(resolve, ms);
+  if (signal) signal.addEventListener('abort', () => { clearTimeout(t); reject(signal.reason); }, { once: true });
+});
+
+/**
+ * fetch() with the policy above. Same arguments and result as the global fetch.
+ */
+async function fetch(input, init = {}) {
+  const options = { ...init };
+  if (!options.signal) options.signal = AbortSignal.timeout(DEFAULT_TIMEOUT_MS);
+
+  const method = String(options.method || 'GET').toUpperCase();
+  const retryable = method === 'GET' && RETRY_HOSTS.has(hostOf(input));
+  if (!retryable) return nativeFetch(input, options);
+
+  try {
+    const res = await nativeFetch(input, options);
+    if (!RETRY_STATUSES.has(res.status)) return res;
+    const delay = retryDelayMs(res);
+    try { await res.body?.cancel(); } catch (e) {}
+    log.debug(`[HTTP] ${hostOf(input)} answered ${res.status}, retrying in ${delay} ms`);
+    await sleep(delay, options.signal);
+  } catch (err) {
+    if (options.signal.aborted) throw err; // timeout / caller abort: no retry
+    log.debug(`[HTTP] ${hostOf(input)} request failed (${err.message}), retrying`);
+    await sleep(RETRY_BASE_DELAY_MS, options.signal);
+  }
+  return nativeFetch(input, options);
+}
+
+module.exports = {
+  fetch,
+  _internal: { RETRY_HOSTS },
+  BROWSER_USER_AGENT,
+  DEFAULT_TIMEOUT_MS
+};

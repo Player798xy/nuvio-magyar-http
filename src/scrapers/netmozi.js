@@ -1,4 +1,3 @@
-const { extractVoeDirectStreams } = require('../utils/crypto_decoders');
 /**
  * NetMozi Scraper (Kodi NetMozi Addon Port for Nuvio & Stremio)
  * Scrapes netmozi.com with full Cloudflare TLS bypass (OP_NO_TICKET) and linkpayload unpacking.
@@ -10,10 +9,10 @@ const crypto = require('crypto');
 const { URL } = require('url');
 const { unpack, resolveContent } = require('../utils/linkpayload');
 const { isDownloadOnlyHost, isUrlIpLocked } = require('../utils/netmozi_hosters');
-const { extractVideaStreams } = require('./videa');
-const { extractIndavideoStreams } = require('./indavideo');
-const { extractOkRuStreams } = require('./filmezek');
 const { createBoundedMap } = require('../cache');
+const { normalizeSearchText } = require('../utils/text');
+const log = require('../utils/logger');
+const { fetch } = require('../utils/http');
 
 function escapeRegex(str) {
   return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -53,15 +52,6 @@ function getNetMoziSlug(mid) {
   return netmoziSlugCache.get(String(mid)) || '';
 }
 
-function normalize(str) {
-  return (str || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 
 function decodeChunkedBuffer(buf) {
   let pos = 0;
@@ -238,7 +228,7 @@ function netmoziTlsRequest(targetUrl, options = {}, cookieJar = new Map()) {
  */
 async function netmoziFetchWithRedirects(targetUrl, options = {}, cookieJar = new Map(), maxRedirects = 3) {
   let currentUrl = targetUrl;
-  let currentOptions = { ...options };
+  const currentOptions = { ...options };
 
   for (let i = 0; i <= maxRedirects; i++) {
     const res = await netmoziTlsRequest(currentUrl, currentOptions, cookieJar);
@@ -290,7 +280,7 @@ function parseCandidatesFromHtml(html, isSeries, normTarget, targetYear) {
       }
       const itemDesc = descMatch ? descMatch[1].replace(/<[^>]+>/g, '').trim() : '';
 
-      const normItem = normalize(itemTitle);
+      const normItem = normalizeSearchText(itemTitle);
       const safeTarget = escapeRegex(normTarget);
       const safeItem = escapeRegex(normItem);
       const isWordMatch = normTarget.length <= 3
@@ -349,7 +339,7 @@ function parseCandidatesFromHtml(html, isSeries, normTarget, targetYear) {
       }
       const itemDesc = descMatch ? descMatch[1].replace(/<[^>]+>/g, '').trim() : '';
 
-      const normItem = normalize(itemTitle);
+      const normItem = normalizeSearchText(itemTitle);
       const safeTarget = escapeRegex(normTarget);
       const safeItem = escapeRegex(normItem);
       const isWordMatch = normTarget.length <= 3
@@ -385,125 +375,6 @@ function parseCandidatesFromHtml(html, isSeries, normTarget, targetYear) {
   return candidates;
 }
 
-function formatNetMoziStream(loc, cleanTitle) {
-  if (!loc) return null;
-  const locLower = loc.toLowerCase();
-
-  // Skip search fallbacks and file download hosts
-  if (
-    locLower.includes('videa.hu/kereses/') ||
-    locLower.includes('katfile') ||
-    locLower.includes('rapidgator') ||
-    locLower.includes('nitroflare') ||
-    locLower.includes('turbobit') ||
-    locLower.includes('1fichier') ||
-    locLower.includes('filefactory') ||
-    locLower.includes('limewire.com')
-  ) {
-    return null;
-  }
-
-  let hosterName = 'Hoster';
-  let height = 720;
-  let finalUrl = loc;
-
-  // 1. Filemoon
-  const fMatch = loc.match(/filemoon\.(?:to|sx|org|me)\/(?:d\/|e\/)?([a-zA-Z0-9]+)/i);
-  if (fMatch) {
-    hosterName = 'Filemoon';
-    height = 720;
-    finalUrl = `https://filemoon.to/e/${fMatch[1]}`;
-  }
-  // 2. VOE
-  else if (locLower.includes('voe.sx') || locLower.includes('voe.')) {
-    const voeMatch = loc.match(/voe\.(?:sx|net|to|org)\/(?:e\/)?([a-zA-Z0-9]+)/i);
-    hosterName = 'VOE';
-    height = 1080;
-    if (voeMatch) finalUrl = `https://voe.sx/e/${voeMatch[1]}`;
-  }
-  // 3. Vidmoly
-  else if (locLower.includes('vidmoly')) {
-    const vMatch = loc.match(/vidmoly\.(?:me|to|net|biz|org)\/(?:embed-|w\/|v\/|dl\/)?([0-9a-zA-Z]+)/i);
-    hosterName = 'Vidmoly';
-    height = 720;
-    if (vMatch) finalUrl = `https://vidmoly.me/embed-${vMatch[1]}.html`;
-  }
-  // 4. StreamRuby / RubyStream
-  else if (locLower.includes('streamruby') || locLower.includes('rubystream') || locLower.includes('rubyvidhub')) {
-    const sMatch = loc.match(/(?:streamruby|sruby|rubystream|rubyvidhub)\.(?:com|xyz|buzz)\/(?:embed-|e\/|d\/)?([a-zA-Z0-9]+)/i);
-    hosterName = 'StreamRuby';
-    height = 720;
-    if (sMatch) finalUrl = `https://streamruby.com/embed-${sMatch[1]}.html`;
-  }
-  // 5. Vinovo
-  else if (locLower.includes('vinovo')) {
-    const vinMatch = loc.match(/vinovo\.(?:to|com|net)\/(?:d\/|e\/)?([a-zA-Z0-9]+)/i);
-    hosterName = 'Vinovo';
-    height = 720;
-    if (vinMatch) finalUrl = `https://vinovo.to/e/${vinMatch[1]}`;
-  }
-  // 6. Vidara
-  else if (locLower.includes('vidara')) {
-    const vidaraMatch = loc.match(/vidara\.(?:to|com)\/(?:v\/|e\/)?([a-zA-Z0-9]+)/i);
-    hosterName = 'Vidara';
-    height = 720;
-    if (vidaraMatch) finalUrl = `https://vidara.to/e/${vidaraMatch[1]}`;
-  }
-  // 7. Mixdrop / Mxdrop
-  else if (locLower.includes('mixdrop') || locLower.includes('mxdrop')) {
-    const mxMatch = loc.match(/(?:mixdrop|mxdrop)\.(?:co|to|ch|bz|sx)\/(?:e\/|f\/)?([a-zA-Z0-9]+)/i);
-    hosterName = 'Mixdrop';
-    height = 720;
-    if (mxMatch) finalUrl = `https://mixdrop.co/e/${mxMatch[1]}`;
-  }
-  // 8. Upstream
-  else if (locLower.includes('upstream')) {
-    const upMatch = loc.match(/upstream\.(?:to)\/(?:embed-)?([a-zA-Z0-9]+)/i);
-    hosterName = 'Upstream';
-    height = 720;
-    if (upMatch) finalUrl = `https://upstream.to/embed-${upMatch[1]}.html`;
-  }
-  // 9. Waaw / Netu
-  else if (locLower.includes('waaw') || locLower.includes('netu')) {
-    const wMatch = loc.match(/(?:waaw|netu)\.(?:to|tv)\/(?:watch_video\.php\?v=|e\/|f\/)([a-zA-Z0-9]+)/i);
-    hosterName = 'Netu / Waaw';
-    height = 720;
-    if (wMatch) finalUrl = `https://waaw.to/e/${wMatch[1]}`;
-  }
-  // 10. DoodStream
-  else if (locLower.includes('dood') || locLower.includes('byselapuix')) {
-    const dMatch = loc.match(/(?:doodstream|dood|ds2play)\.(?:com|to|so|cx|watch)\/(?:e\/|d\/)?([a-zA-Z0-9]+)/i);
-    hosterName = 'DoodStream';
-    height = 720;
-    if (dMatch) finalUrl = `https://doodstream.com/e/${dMatch[1]}`;
-  }
-  // 11. Direct MP4 (frdl.io or direct cdn .mp4)
-  else if (locLower.includes('frdl.io') || locLower.endsWith('.mp4') || locLower.includes('.mp4?')) {
-    hosterName = 'Direct MP4';
-    height = 1080;
-  }
-  // 12. Generic Hoster
-  else {
-    try {
-      const uObj = new URL(loc);
-      hosterName = uObj.hostname.replace(/^www\./, '');
-    } catch (e) {
-      hosterName = 'Hoster';
-    }
-  }
-
-  const qualityBadge = height >= 1080 ? '1080p FHD' : '720p HD';
-  return {
-    name: `[HU] NetMozi (${hosterName}) ${qualityBadge}`,
-    title: `${cleanTitle} [${qualityBadge}]\n🇭🇺 NetMozi / ${hosterName} • Szinkron • Közvetlen Lejátszó`,
-    url: finalUrl,
-    playerUrl: finalUrl,
-    quality: height >= 1080 ? '1080p' : '720p',
-    height: height,
-    source: 'netmozi',
-    behaviorHints: { bingeGroup: `hu-netmozi-${hosterName.toLowerCase()}` }
-  };
-}
 
 /**
  * Searches and scrapes NetMozi for a specific title candidate.
@@ -518,7 +389,7 @@ async function searchAndScrapeNetMozi(cleanTitle, targetYear, isSeries, season, 
   const reqOpts = { clientIp };
 
   try {
-    const normTarget = normalize(cleanTitle);
+    const normTarget = normalizeSearchText(cleanTitle);
 
     // Step 1: Initial Search Request
     const searchUrl = `https://netmozi.com/?search=${encodeURIComponent(cleanTitle)}`;
@@ -588,7 +459,7 @@ async function searchAndScrapeNetMozi(cleanTitle, targetYear, isSeries, season, 
 
     return await scrapeNetMoziDetailPage(targetPageUrl, cleanTitle, scrapeOpts, cookieJar, season, episode);
   } catch (err) {
-    console.warn('[NetMozi] Scraping error:', err.message);
+    log.warn('[NetMozi] Scraping error:', err.message);
   }
 
   return streams;
@@ -669,7 +540,7 @@ async function scrapeNetMozi(metaOrTitle, year = null, season = null, episode = 
     }
 
     if (!slug && cleanTitle && cleanTitle !== 'NetMozi Média') {
-      slug = normalize(cleanTitle).replace(/\s+/g, '-');
+      slug = normalizeSearchText(cleanTitle).replace(/\s+/g, '-');
     }
 
     if (mid) {
@@ -692,7 +563,7 @@ async function scrapeNetMozi(metaOrTitle, year = null, season = null, episode = 
         } catch (err) {}
       }
 
-      const finalSlug = slug || (cleanTitle && cleanTitle !== 'NetMozi Média' ? normalize(cleanTitle).replace(/\s+/g, '-') : 'film');
+      const finalSlug = slug || (cleanTitle && cleanTitle !== 'NetMozi Média' ? normalizeSearchText(cleanTitle).replace(/\s+/g, '-') : 'film');
       const pageUrl = isSer
         ? `https://netmozi.com/sorozatok/${mid}/${finalSlug}/s${s}/e${e}`
         : `https://netmozi.com/filmek/${mid}/${finalSlug}`;
@@ -1033,7 +904,7 @@ async function scrapeMindjartDirect(movieId, isSeries = false, season = null, ep
     const html = await pageRes.text();
     return await resolveMindjartHtml(html, mindjartUrl, cleanTitle, { ...opts, mid: opts.mid || movieId }, new Map(), false);
   } catch (err) {
-    console.warn('[NetMozi] scrapeMindjartDirect error:', err.message);
+    log.warn('[NetMozi] scrapeMindjartDirect error:', err.message);
     return [];
   }
 }
@@ -1139,7 +1010,7 @@ async function scrapeNetMoziDetailPage(targetPageUrl, cleanTitle, optsOrClientIp
       true
     );
   } catch (err) {
-    console.warn('[NetMozi] scrapeNetMoziDetailPage error:', err.message);
+    log.warn('[NetMozi] scrapeNetMoziDetailPage error:', err.message);
   }
   return streams;
 }
@@ -1157,7 +1028,7 @@ async function searchNetMozi(query, type = null) {
     const searchRes = await netmoziTlsRequest(searchUrl, {}, cookieJar);
     if (!searchRes.body) return [];
 
-    const normTarget = normalize(clean);
+    const normTarget = normalizeSearchText(clean);
     const isSeries = type === 'series' ? true : (type === 'movie' ? false : null);
     let candidates = parseCandidatesFromHtml(searchRes.body, isSeries, normTarget, null);
 
@@ -1232,7 +1103,7 @@ async function getNetMoziSeriesEpisodes(netmoziId) {
 
   try {
     const titleHint = getNetMoziTitle(mid);
-    const slug = getNetMoziSlug(mid) || (titleHint ? normalize(titleHint).replace(/\s+/g, '-') : '') || '_';
+    const slug = getNetMoziSlug(mid) || (titleHint ? normalizeSearchText(titleHint).replace(/\s+/g, '-') : '') || '_';
     
     // Prefer /adatlap/ which contains the complete series index without redirecting to a single episode
     let res = await netmoziFetchWithRedirects(`https://netmozi.com/adatlap/${mid}/${slug}`, { referer: 'https://netmozi.com/' }, cookieJar);

@@ -1,6 +1,6 @@
 const { getMediaMeta } = require('./utils/meta');
-const { searchCatalog, getMeta, HUNGARIAN_CLASSIC_SERIES_IDS } = require('./catalog');
-const { CATALOG_DEFINITIONS, getEnabledManifestCatalogs } = require('./catalogs');
+const { searchCatalog, getMeta, HUNGARIAN_CLASSIC_SERIES_IDS } = require('./meta-search');
+const { CATALOG_DEFINITIONS, getEnabledManifestCatalogs } = require('./catalog-shelves');
 const { scrapeVidea } = require('./scrapers/videa');
 const { scrapeIndavideo } = require('./scrapers/indavideo');
 const { scrapeJobbMintATV } = require('./scrapers/jobbmintatv');
@@ -12,8 +12,13 @@ const { scrapeOnlineFilmek } = require('./scrapers/onlinefilmek');
 const { scrapeHDMozi } = require('./scrapers/hdmozi');
 const { scrapeMediaKlikk, getLiveChannelStreams, LIVE_CHANNELS } = require('./scrapers/mediaklikk');
 const { getOnlineStreamStreams, getOnlineStreamMeta } = require('./scrapers/onlinestream');
+const { buildLiveStreamBehaviorHints } = require('./scrapers/mediaklikk');
+const livecheck = require('./livecheck');
+const { M3U_ID_PREFIX, buildLiveChannelSet, buildM3uStreams, normalizeStreamUrl, getLiveChannelEpg, getHomeListCatalogs } = require('./livetv');
 const { getSubtitles } = require('./subtitles');
-const { getChannelEpg, formatEpgStreamBanner } = require('./epg');
+const { parseConfig: parseAddonConfig } = require('./addon-config');
+const { version: PACKAGE_VERSION } = require('../package.json');
+const { formatEpgStreamBanner } = require('./epg');
 const { scrapeNetMozi } = require('./scrapers/netmozi');
 const { scrapeVideakid } = require('./scrapers/videakid');
 const { scrapeSorozatokNet } = require('./scrapers/sorozatok_net');
@@ -58,10 +63,13 @@ const DEFAULT_CONFIG = {
   catalogs: CATALOG_DEFINITIONS.filter(c => c.defaultEnabled).map(c => c.id),
   qualities: ['1080p', '720p', '480p', '360p'],
   subtitles: true,
+  vodCatalogs: true,
+  liveCatalogs: true,
+  builtinLive: true,
+  m3u: [],
   maxResults: 25
 };
 
-const DEFAULT_RENDER_MIGRATION_URL = '';
 const DEFAULT_CDN_PUBLIC_BASE = 'https://cdn.jsdelivr.net/gh/Player798xy/nuvio-magyar-http@main/public';
 const VOD_STREAM_CACHE = new Map();
 const INFLIGHT_VOD_SCRAPES = new Map();
@@ -218,109 +226,17 @@ function setVodCacheEntry(key, value) {
   });
 }
 
-function parseBoolFlag(val, fallback = true) {
-  if (typeof val === 'boolean') return val;
-  if (val === 0 || val === '0') return false;
-  if (val === 1 || val === '1') return true;
-  const s = String(val || '').trim().toLowerCase();
-  if (['false', 'off', 'no', 'ki', 'disabled'].includes(s)) return false;
-  if (['true', 'on', 'yes', 'be', 'enabled'].includes(s)) return true;
-  return fallback;
-}
-
+/**
+ * Parses the addon configuration (query string, base64url JSON slug or pipe-delimited slug).
+ * The fields and their formats are declared in src/addon-config.js.
+ */
 function parseConfig(configStr, query = {}) {
-  const config = {
-    sources: [...DEFAULT_CONFIG.sources],
-    catalogs: [...DEFAULT_CONFIG.catalogs],
-    qualities: [...DEFAULT_CONFIG.qualities],
-    subtitles: DEFAULT_CONFIG.subtitles,
-    timeoutMs: 6500,
-    maxResults: 25
-  };
-
-  if (query.sources) {
-    config.sources = String(query.sources).split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-  }
-  if (query.resolutions || query.qualities) {
-    config.qualities = String(query.resolutions || query.qualities).split(',').map(r => r.trim().toLowerCase()).filter(Boolean);
-  }
-  if (query.catalogs) {
-    config.catalogs = String(query.catalogs).split(',').map(c => c.trim()).filter(Boolean);
-  }
-  if (query.subtitles !== undefined) {
-    config.subtitles = parseBoolFlag(query.subtitles, true);
-  } else if (query.subs !== undefined) {
-    config.subtitles = parseBoolFlag(query.subs, true);
-  } else if (query.noSubs !== undefined) {
-    config.subtitles = !parseBoolFlag(query.noSubs, false);
-  }
-  if (query.stage) {
-    config.stage = String(query.stage).trim().toLowerCase();
-  }
-  if (query.previewMigration !== undefined) {
-    config.previewMigration = parseBoolFlag(query.previewMigration, false);
-  }
-  if (query.timeout) {
-    const t = parseInt(query.timeout, 10);
-    if (!isNaN(t)) config.timeoutMs = t <= 60 ? t * 1000 : t;
-  }
-
-  if (!configStr) return config;
-  config.configSlug = String(configStr);
-
-  // 1. Base64 / Base64url JSON
-  try {
-    const decoded = Buffer.from(configStr, 'base64url').toString('utf-8');
-    if (decoded.startsWith('{') && decoded.endsWith('}')) {
-      const parsed = JSON.parse(decoded);
-      const qualities = parsed.qualities || parsed.resolutions;
-      if (Array.isArray(parsed.sources) && parsed.sources.length) config.sources = parsed.sources;
-      if (Array.isArray(parsed.catalogs) && parsed.catalogs.length) config.catalogs = parsed.catalogs;
-      if (Array.isArray(qualities) && qualities.length) config.qualities = qualities;
-      if (parsed.subtitles !== undefined) {
-        config.subtitles = parseBoolFlag(parsed.subtitles, config.subtitles);
-      } else if (parsed.subs !== undefined) {
-        config.subtitles = parseBoolFlag(parsed.subs, config.subtitles);
-      } else if (parsed.noSubs !== undefined) {
-        config.subtitles = !parseBoolFlag(parsed.noSubs, false);
-      }
-      if (parsed.timeout) {
-        const t = parseInt(parsed.timeout, 10);
-        if (!isNaN(t)) config.timeoutMs = t <= 60 ? t * 1000 : t;
-      }
-      return config;
-    }
-  } catch (e) {}
-
-  // 2. Pipe/ampersand delimited key=value (e.g. sources=videa,mediaklikk|res=1080p,720p|timeout=20|cat=...)
-  const parts = decodeURIComponent(configStr).split(/[|&;]/);
-  for (const part of parts) {
-    const [rawKey, rawVal] = part.split(/[=:]/);
-    if (!rawKey || !rawVal) continue;
-    const key = rawKey.trim().toLowerCase();
-    const val = rawVal.trim();
-    if (key === 'sources') {
-      config.sources = val.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-    } else if (key === 'catalogs' || key === 'cat') {
-      config.catalogs = val.split(',').map(c => c.trim()).filter(Boolean);
-    } else if (key === 'resolutions' || key === 'res' || key === 'qualities') {
-      config.qualities = val.split(',').map(r => r.trim().toLowerCase()).filter(Boolean);
-    } else if (key === 'subtitles' || key === 'subs') {
-      config.subtitles = parseBoolFlag(val, true);
-    } else if (key === 'nosubs') {
-      config.subtitles = !parseBoolFlag(val, false);
-    } else if (key === 'timeout') {
-      const t = parseInt(val, 10);
-      if (!isNaN(t)) config.timeoutMs = t <= 60 ? t * 1000 : t;
-    }
-  }
-
-  return config;
+  return parseAddonConfig(DEFAULT_CONFIG, configStr, query);
 }
 
 function getManifest(config = {}) {
   let name = 'Magyar Streaming Pro (HU)';
-  let desc = 'Magyar szinkronos filmek, sorozatok, mesék és élő TV csatornák 1080p & 720p minőségben (MédiaKlikk 490+ műsor + Élő TV, Videa, Indavideo, HDMozi, Filmvilág2, JobbMintATV, NetMozi, Filmezek, OnlineFilmek, DMDAMedia, MeseFilm, Videakid, Sorozatok.net).';
+  const desc = 'Magyar szinkronos filmek, sorozatok, mesék és élő TV csatornák 1080p & 720p minőségben (MédiaKlikk 490+ műsor + Élő TV, Videa, Indavideo, HDMozi, Filmvilág2, JobbMintATV, NetMozi, Filmezek, OnlineFilmek, DMDAMedia, MeseFilm, Videakid, Sorozatok.net).';
 
   const badges = [];
   if (config.sources && Array.isArray(config.sources) && config.sources.length > 0 && config.sources.length < ALL_SCRAPERS.length) {
@@ -348,6 +264,7 @@ function getManifest(config = {}) {
     'anidb:',
     'tvmaze:',
     'onlinestream-live-',
+    M3U_ID_PREFIX,
     'mediaklikk-live-',
     'mediaklikk:',
     'netmozi:',
@@ -363,7 +280,7 @@ function getManifest(config = {}) {
     {
       name: 'meta',
       types: ['movie', 'series', 'tv', 'channel'],
-      idPrefixes: ['onlinestream-live-', 'mediaklikk-live-', 'mediaklikk:', 'netmozi:', 'tmdb:', ...HUNGARIAN_CLASSIC_SERIES_IDS]
+      idPrefixes: ['onlinestream-live-', M3U_ID_PREFIX, 'mediaklikk-live-', 'mediaklikk:', 'netmozi:', 'tmdb:', ...HUNGARIAN_CLASSIC_SERIES_IDS]
     }
   ];
 
@@ -375,17 +292,25 @@ function getManifest(config = {}) {
     });
   }
 
-  resources.push({
-    name: 'catalog',
-    types: ['movie', 'series', 'tv']
+  const catalogs = getEnabledManifestCatalogs(config.catalogs, {
+    vod: config.vodCatalogs,
+    live: config.liveCatalogs,
+    liveExtraGenres: config.liveCustomGenres,
+    liveHomeLists: getHomeListCatalogs(config)
   });
+  if (catalogs.length > 0) {
+    resources.push({
+      name: 'catalog',
+      types: ['movie', 'series', 'tv']
+    });
+  }
 
   const cdnBase = getCdnPublicBaseUrl();
   const logoUrl = rewriteStaticAssetUrl(`${hostUrl}/logo.png?v=2.7.0`, cdnBase);
 
   return {
     id: 'org.nuvio.magyar.http',
-    version: '2.7.0',
+    version: PACKAGE_VERSION,
     name,
     description: desc,
     logo: logoUrl,
@@ -394,7 +319,7 @@ function getManifest(config = {}) {
     resources,
     types: ['movie', 'series', 'tv', 'channel'],
     idPrefixes: supportedIdPrefixes,
-    catalogs: getEnabledManifestCatalogs(config.catalogs),
+    catalogs,
     behaviorHints: {
       configurable: true,
       configurationRequired: false
@@ -410,19 +335,51 @@ async function getStreams(type, rawId, config = {}) {
   id = id.replace(/\.json$/, '');
 
   // 1. Handle Live TV channels (OnlineStream + MTVA MédiaKlikk) with live EPG banner in parallel
-  if (type === 'tv' || type === 'channel' || (id && (id.startsWith('onlinestream-live-') || id.startsWith('mediaklikk-live-')))) {
-    const osMeta = getOnlineStreamMeta(id, config.hostUrl);
-    const liveCh = LIVE_CHANNELS.find(c => c.id === id || c.channelKey === id);
-    const channelName = osMeta?.meta?.name || liveCh?.name || '';
+  if (type === 'tv' || type === 'channel' || (id && (id.startsWith('onlinestream-live-') || id.startsWith('mediaklikk-live-') || id.startsWith(M3U_ID_PREFIX)))) {
+    // Merged channel set: built-in channels (unless switched off) + the user's M3U playlists
+    const liveSet = await buildLiveChannelSet(config).catch(() => null);
+    const setCh = liveSet ? liveSet.byId.get(id) : null;
+    const isM3uOnly = id.startsWith(M3U_ID_PREFIX);
+    const builtinOff = config.builtinLive === false;
 
-    const [liveStreams, epg] = await Promise.all([
-      getOnlineStreamStreams(id, config.clientIp, config.hostUrl, config),
-      channelName ? getChannelEpg(channelName, id).catch(() => null) : Promise.resolve(null)
+    const osMeta = isM3uOnly ? null : getOnlineStreamMeta(id, config.hostUrl);
+    const liveCh = LIVE_CHANNELS.find(c => c.id === id || c.channelKey === id);
+    const channelName = setCh?.name || osMeta?.meta?.name || liveCh?.name || '';
+
+    const loadBuiltinStreams = async () => {
+      if (isM3uOnly) return [];
+      if (setCh ? !setCh.useBuiltinStreams : builtinOff) return [];
+      const ids = [id, ...((setCh && setCh.builtinAliases) || [])];
+      const lists = await Promise.all(ids.map(cid => getOnlineStreamStreams(cid, config.clientIp, config.hostUrl, config).catch(() => [])));
+      const seen = new Set();
+      const merged = [];
+      for (const s of lists.flat()) {
+        const key = normalizeStreamUrl(s && s.url);
+        if (!s || !s.url || seen.has(key)) continue;
+        seen.add(key);
+        merged.push(s);
+      }
+      if (merged.length > 0) return merged;
+      return (await getLiveChannelStreams(id, config.clientIp, config.hostUrl)) || [];
+    };
+
+    const [builtinStreams, epg] = await Promise.all([
+      loadBuiltinStreams(),
+      channelName ? getLiveChannelEpg(setCh, channelName, id).catch(() => null) : Promise.resolve(null)
     ]);
 
-    const streams = (liveStreams && liveStreams.length > 0)
-      ? liveStreams
-      : await getLiveChannelStreams(id, config.clientIp, config.hostUrl);
+    const allStreams = setCh
+      ? [...builtinStreams, ...buildM3uStreams(setCh, builtinStreams, buildLiveStreamBehaviorHints)]
+      : builtinStreams;
+    // Link health: dead links dropped, working ones ordered by response time (official MTVA first).
+    // Links without a result yet are checked in the background for the next request.
+    livecheck.checkLinks(allStreams.map(s => ({ url: s.url, headers: s.behaviorHints?.proxyHeaders?.request || {} }))).catch(() => {});
+    const streams = livecheck.sortAndFilterStreams(
+      allStreams,
+      s => /MTVA/.test(String(s.title || '')),
+      // Known throttled backup host (also when it comes from an own playlist)
+      s => /Tartalék/.test(String(s.name || '')) || String(s.url || '').includes('141.94.193.53')
+    );
 
     const epgBanner = formatEpgStreamBanner(epg);
     const enrichedLiveStreams = (epgBanner && Array.isArray(streams) && streams.length > 0)
