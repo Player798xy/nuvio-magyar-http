@@ -14,8 +14,10 @@ const { scrapeMediaKlikk, getLiveChannelStreams, LIVE_CHANNELS } = require('./sc
 const { getOnlineStreamStreams, getOnlineStreamMeta } = require('./scrapers/onlinestream');
 const { buildLiveStreamBehaviorHints } = require('./scrapers/mediaklikk');
 const livecheck = require('./livecheck');
-const { M3U_ID_PREFIX, normalizeM3uConfig, buildLiveChannelSet, buildM3uStreams, normalizeStreamUrl, getLiveChannelEpg, getHomeListCatalogs } = require('./livetv');
+const { M3U_ID_PREFIX, buildLiveChannelSet, buildM3uStreams, normalizeStreamUrl, getLiveChannelEpg, getHomeListCatalogs } = require('./livetv');
 const { getSubtitles } = require('./subtitles');
+const { parseConfig: parseAddonConfig } = require('./addon-config');
+const { version: PACKAGE_VERSION } = require('../package.json');
 const { formatEpgStreamBanner } = require('./epg');
 const { scrapeNetMozi } = require('./scrapers/netmozi');
 const { scrapeVideakid } = require('./scrapers/videakid');
@@ -224,121 +226,12 @@ function setVodCacheEntry(key, value) {
   });
 }
 
-function parseBoolFlag(val, fallback = true) {
-  if (typeof val === 'boolean') return val;
-  if (val === 0 || val === '0') return false;
-  if (val === 1 || val === '1') return true;
-  const s = String(val || '').trim().toLowerCase();
-  if (['false', 'off', 'no', 'ki', 'disabled'].includes(s)) return false;
-  if (['true', 'on', 'yes', 'be', 'enabled'].includes(s)) return true;
-  return fallback;
-}
-
+/**
+ * Parses the addon configuration (query string, base64url JSON slug or pipe-delimited slug).
+ * The fields and their formats are declared in src/addon-config.js.
+ */
 function parseConfig(configStr, query = {}) {
-  const config = {
-    sources: [...DEFAULT_CONFIG.sources],
-    catalogs: [...DEFAULT_CONFIG.catalogs],
-    qualities: [...DEFAULT_CONFIG.qualities],
-    subtitles: DEFAULT_CONFIG.subtitles,
-    vodCatalogs: DEFAULT_CONFIG.vodCatalogs,
-    liveCatalogs: DEFAULT_CONFIG.liveCatalogs,
-    builtinLive: DEFAULT_CONFIG.builtinLive,
-    m3u: [],
-    timeoutMs: 6500,
-    maxResults: 25
-  };
-
-  if (query.sources) {
-    config.sources = String(query.sources).split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-  }
-  if (query.resolutions || query.qualities) {
-    config.qualities = String(query.resolutions || query.qualities).split(',').map(r => r.trim().toLowerCase()).filter(Boolean);
-  }
-  if (query.catalogs) {
-    config.catalogs = String(query.catalogs).split(',').map(c => c.trim()).filter(Boolean);
-  }
-  if (query.subtitles !== undefined) {
-    config.subtitles = parseBoolFlag(query.subtitles, true);
-  } else if (query.subs !== undefined) {
-    config.subtitles = parseBoolFlag(query.subs, true);
-  } else if (query.noSubs !== undefined) {
-    config.subtitles = !parseBoolFlag(query.noSubs, false);
-  }
-  if (query.vodCatalogs !== undefined) config.vodCatalogs = parseBoolFlag(query.vodCatalogs, true);
-  if (query.liveCatalogs !== undefined) config.liveCatalogs = parseBoolFlag(query.liveCatalogs, true);
-  if (query.builtinLive !== undefined) config.builtinLive = parseBoolFlag(query.builtinLive, true);
-  if (query.m3u) config.m3u = normalizeM3uConfig([].concat(query.m3u));
-  if (query.stage) {
-    config.stage = String(query.stage).trim().toLowerCase();
-  }
-  if (query.previewMigration !== undefined) {
-    config.previewMigration = parseBoolFlag(query.previewMigration, false);
-  }
-  if (query.timeout) {
-    const t = parseInt(query.timeout, 10);
-    if (!isNaN(t)) config.timeoutMs = t <= 60 ? t * 1000 : t;
-  }
-
-  if (!configStr) return config;
-  config.configSlug = String(configStr);
-
-  // 1. Base64 / Base64url JSON
-  try {
-    const decoded = Buffer.from(configStr, 'base64url').toString('utf-8');
-    if (decoded.startsWith('{') && decoded.endsWith('}')) {
-      const parsed = JSON.parse(decoded);
-      const qualities = parsed.qualities || parsed.resolutions;
-      if (Array.isArray(parsed.sources) && parsed.sources.length) config.sources = parsed.sources;
-      // An explicit empty array means "no catalogs", not "use the defaults"
-      if (Array.isArray(parsed.catalogs)) config.catalogs = parsed.catalogs.map(c => String(c).trim()).filter(Boolean);
-      if (Array.isArray(qualities) && qualities.length) config.qualities = qualities;
-      if (parsed.subtitles !== undefined) {
-        config.subtitles = parseBoolFlag(parsed.subtitles, config.subtitles);
-      } else if (parsed.subs !== undefined) {
-        config.subtitles = parseBoolFlag(parsed.subs, config.subtitles);
-      } else if (parsed.noSubs !== undefined) {
-        config.subtitles = !parseBoolFlag(parsed.noSubs, false);
-      }
-      if (parsed.vodCatalogs !== undefined) config.vodCatalogs = parseBoolFlag(parsed.vodCatalogs, true);
-      if (parsed.liveCatalogs !== undefined) config.liveCatalogs = parseBoolFlag(parsed.liveCatalogs, true);
-      if (parsed.builtinLive !== undefined) config.builtinLive = parseBoolFlag(parsed.builtinLive, true);
-      if (Array.isArray(parsed.m3u)) config.m3u = normalizeM3uConfig(parsed.m3u);
-      if (parsed.timeout) {
-        const t = parseInt(parsed.timeout, 10);
-        if (!isNaN(t)) config.timeoutMs = t <= 60 ? t * 1000 : t;
-      }
-      return config;
-    }
-  } catch (e) {}
-
-  // 2. Pipe/ampersand delimited key=value (e.g. sources=videa,mediaklikk|res=1080p,720p|timeout=20|cat=...)
-  const parts = decodeURIComponent(configStr).split(/[|&;]/);
-  for (const part of parts) {
-    const [rawKey, rawVal] = part.split(/[=:]/);
-    if (!rawKey || !rawVal) continue;
-    const key = rawKey.trim().toLowerCase();
-    const val = rawVal.trim();
-    if (key === 'sources') {
-      config.sources = val.split(',').map(s => s.trim().toLowerCase()).filter(Boolean);
-    } else if (key === 'catalogs' || key === 'cat') {
-      config.catalogs = val.split(',').map(c => c.trim()).filter(Boolean);
-    } else if (key === 'resolutions' || key === 'res' || key === 'qualities') {
-      config.qualities = val.split(',').map(r => r.trim().toLowerCase()).filter(Boolean);
-    } else if (key === 'subtitles' || key === 'subs') {
-      config.subtitles = parseBoolFlag(val, true);
-    } else if (key === 'vodcatalogs' || key === 'vod') {
-      config.vodCatalogs = parseBoolFlag(val, true);
-    } else if (key === 'livecatalogs' || key === 'live') {
-      config.liveCatalogs = parseBoolFlag(val, true);
-    } else if (key === 'nosubs') {
-      config.subtitles = !parseBoolFlag(val, false);
-    } else if (key === 'timeout') {
-      const t = parseInt(val, 10);
-      if (!isNaN(t)) config.timeoutMs = t <= 60 ? t * 1000 : t;
-    }
-  }
-
-  return config;
+  return parseAddonConfig(DEFAULT_CONFIG, configStr, query);
 }
 
 function getManifest(config = {}) {
@@ -417,7 +310,7 @@ function getManifest(config = {}) {
 
   return {
     id: 'org.nuvio.magyar.http',
-    version: '2.8.0',
+    version: PACKAGE_VERSION,
     name,
     description: desc,
     logo: logoUrl,
