@@ -3,7 +3,7 @@
  * Returns direct UTF-8 transcoded .srt subtitle URLs with zero proxying.
  */
 
-const TMDB_API_KEY = process.env.TMDB_API_KEY || 'ffe7ef8916c61835264d2df68276ddc2';
+const { TMDB_API_KEY } = require('./config');
 const SUBTITLES_CACHE = new Map();
 const IMDB_FROM_TMDB_CACHE = new Map();
 const CACHE_TTL_MS = 2 * 60 * 60 * 1000;

@@ -35,7 +35,8 @@ const {
 } = require('./src/livetv');
 const { formatEpgMetaText } = require('./src/epg');
 const { startSweep: startLiveLinkSweep, getHealthVersion } = require('./src/livecheck');
-const { getMediaMeta, getSeriesEpisodes } = require('./src/utils/meta');
+const { hasTmdbKey, warnIfTmdbKeyMissing } = require('./src/config');
+const { getSeriesEpisodes } = require('./src/utils/meta');
 const { getLiveHlsStream, getRewrittenMasterPlaylist } = require('./src/scrapers/mediaklikk');
 const {
   recordRequestMetric,
@@ -697,7 +698,7 @@ async function handleStream(req, res) {
     res.setHeader('Access-Control-Allow-Headers', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
     const { config: configParam, type, prefix } = req.params;
-    let rawId = prefix ? `${prefix}/${req.params.id || ''}` : (req.params.id || '');
+    const rawId = prefix ? `${prefix}/${req.params.id || ''}` : (req.params.id || '');
     let cleanId = rawId.replace(/\.json$/, '');
     try {
       cleanId = decodeURIComponent(cleanId);
@@ -1423,7 +1424,9 @@ app.get('/api/health', (req, res) => {
     status: 'ok',
     version: pkg.version || '2.8.0',
     uptime: process.uptime(),
-    timestamp: new Date().toISOString()
+    timestamp: new Date().toISOString(),
+    // false: TMDB_API_KEY is not set, TMDB-based catalogs/search/metadata are off
+    tmdb: hasTmdbKey()
   });
 });
 
@@ -1465,6 +1468,7 @@ if (require.main === module) {
     console.log(`======================================================\n`);
     // Periodic live link health sweep (built-in channels + playlists in use)
     startLiveLinkSweep(getLiveCheckItems);
+    warnIfTmdbKeyMissing();
   });
 
   const shutdown = (signal) => {

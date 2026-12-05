@@ -4,11 +4,11 @@
  * Guarantees 100% valid posters, playable Hungarian sources, and automatic weekly rotation on Vercel & Self-Host.
  */
 
-const { LIVE_CHANNELS, VERIFIED_MEDIAKLIKK_CLASSICS } = require('./scrapers/mediaklikk');
+const { VERIFIED_MEDIAKLIKK_CLASSICS } = require('./scrapers/mediaklikk');
 const { ONLINESTREAM_CATEGORIES, getOnlineStreamChannels } = require('./scrapers/onlinestream');
 const { createBoundedCache } = require('./cache');
 
-const TMDB_API_KEY = process.env.TMDB_API_KEY || 'ffe7ef8916c61835264d2df68276ddc2';
+const { TMDB_API_KEY } = require('./config');
 const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
 
 // Bounded in-memory catalog (24h, invalidated immediately on weekly seed rotation) and IMDb mapping (7d) caches
@@ -252,51 +252,7 @@ function normalize(str) {
     .trim();
 }
 
-// Mafab.hu catalog URL mapping
-const MAFAB_URLS = {
-  'hu-trending-movies': 'https://www.mafab.hu/vod/top-streaming',
-  'hu-cinema-movies': 'https://www.mafab.hu/cinema/premier/jelenleg-a-mozikban',
-  'hu-hungarian-movies': 'https://www.mafab.hu/filmek/listak/legjobb-magyar-filmek',
-  'hu-stream-netflix': 'https://www.mafab.hu/vod/top-streaming/netflix',
-  'hu-stream-max': 'https://www.mafab.hu/vod/top-streaming/hbo',
-  'hu-stream-disney': 'https://www.mafab.hu/vod/top-streaming/disney',
-  'hu-stream-skyshowtime': 'https://www.mafab.hu/vod/top-streaming/skyshowtime',
-  'hu-stream-appletv': 'https://www.mafab.hu/vod/top-streaming/appletv',
-  'hu-stream-prime': 'https://www.mafab.hu/vod/top-streaming/amazon'
-};
 
-/**
- * Attempts to fetch live ranked titles directly from Mafab.hu
- * If Mafab has active Cloudflare Turnstile protection, gracefully returns null to trigger TMDB fallback.
- */
-async function tryFetchMafabList(catalogId) {
-  const url = MAFAB_URLS[catalogId];
-  if (!url) return null;
-
-  try {
-    const res = await fetch(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        'Accept-Language': 'hu-HU,hu;q=0.9,en;q=0.8'
-      },
-      signal: AbortSignal.timeout(2000)
-    });
-
-    if (res.ok) {
-      const html = await res.text();
-      if (!html.includes('cf-mitigated') && !html.includes('Just a moment')) {
-        const matches = [...html.matchAll(/class=["'][^"']*text-bold[^"']*["'][^>]*>([^<]+)<\/a>/gi)];
-        const titles = matches.map(m => m[1].trim()).filter(Boolean);
-        if (titles.length >= 5) {
-          return titles.slice(0, 20);
-        }
-      }
-    }
-  } catch (e) {}
-
-  return null;
-}
 
 /**
  * Resolves TMDB item ID to IMDb ID (tt...) for 100% Cinemeta and scraper compatibility.

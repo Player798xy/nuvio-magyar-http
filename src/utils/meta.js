@@ -4,7 +4,7 @@
 
 const { createBoundedCache } = require('../cache');
 
-const TMDB_API_KEY = process.env.TMDB_API_KEY || 'ffe7ef8916c61835264d2df68276ddc2';
+const { TMDB_API_KEY } = require('../config');
 const META_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 const MAX_META_CACHE = 120;
 const metaCache = createBoundedCache({ maxEntries: MAX_META_CACHE, ttlMs: META_CACHE_TTL_MS });
