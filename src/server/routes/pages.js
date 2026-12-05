@@ -16,25 +16,26 @@ const { getHostUrl } = require('../request');
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const CACHE = require('../cache-control');
 const router = express.Router();
 const ROOT_DIR = path.join(__dirname, '..', '..', '..');
 
 // Static Migration & Ko-fi TV QR Pages
 router.get(['/uj-link', '/uj-link.html'], (req, res) => {
   res.setHeader('X-Robots-Tag', 'noindex, follow');
-  res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800');
+  res.setHeader('Cache-Control', CACHE.PAGE);
   res.sendFile(path.join(ROOT_DIR, 'public', 'uj-link.html'));
 });
 
 router.get(['/tamogatas', '/tamogatas.html'], (req, res) => {
-  res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800');
+  res.setHeader('Cache-Control', CACHE.PAGE);
   res.sendFile(path.join(ROOT_DIR, 'public', 'tamogatas.html'));
 });
 
 // SEO: robots.txt & sitemap.xml for private / custom self-hosted deployments
 router.get('/robots.txt', (req, res) => {
   res.setHeader('Content-Type', 'text/plain; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400');
+  res.setHeader('Cache-Control', CACHE.HOURLY);
   if (isVercelRequest(req)) {
     return res.send('User-agent: *\nDisallow: /\n');
   }
@@ -44,7 +45,7 @@ router.get('/robots.txt', (req, res) => {
 
 router.get('/sitemap.xml', (req, res) => {
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400');
+  res.setHeader('Cache-Control', CACHE.HOURLY);
   if (isVercelRequest(req)) {
     res.setHeader('X-Robots-Tag', 'noindex, follow');
   }
@@ -67,7 +68,7 @@ router.get('/sitemap.xml', (req, res) => {
 
 // Private Usage Statistics Dashboard & JSON API (/api/stats)
 router.get('/api/stats', async (req, res) => {
-  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+  res.setHeader('Cache-Control', CACHE.NO_STORE_STRICT);
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
 
   if (!isAuthorizedStatsRequest(req)) {
@@ -89,7 +90,7 @@ router.get('/api/stats', async (req, res) => {
 
 // Download full anonymous stats backup JSON
 router.get('/api/stats/backup', (req, res) => {
-  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+  res.setHeader('Cache-Control', CACHE.NO_STORE_STRICT);
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
 
   if (!isAuthorizedStatsRequest(req)) {
@@ -104,7 +105,7 @@ router.get('/api/stats/backup', (req, res) => {
 
 // Restore previously saved stats backup JSON (strictly requires configured STATS_KEY)
 router.post('/api/stats/import', express.json({ limit: '512kb' }), (req, res) => {
-  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+  res.setHeader('Cache-Control', CACHE.NO_STORE_STRICT);
   res.setHeader('X-Robots-Tag', 'noindex, nofollow');
 
   const configuredKey = String(process.env.STATS_KEY || '').trim();
@@ -142,7 +143,7 @@ function sendConfiguratorHtml(req, res) {
   }
   const prefix = req._privatePrefix || '';
   if (!prefix) {
-    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=86400, stale-while-revalidate=604800');
+    res.setHeader('Cache-Control', CACHE.PAGE);
     return res.type('html').send(cachedIndexHtml);
   }
   res.setHeader('Cache-Control', 'private, no-store');

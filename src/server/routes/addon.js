@@ -31,13 +31,11 @@ const log = require('../../utils/logger');
 const { getClientIp, getHostUrl, parseConfig } = require('../request');
 const crypto = require('node:crypto');
 const router = require('express').Router();
+const CACHE = require('../cache-control');
 
 // 1. Default Manifest Route
 router.get('/manifest.json', (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Headers', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Cache-Control', 'public, max-age=21600, s-maxage=43200, stale-while-revalidate=86400');
+  res.setHeader('Cache-Control', CACHE.MANIFEST);
   const config = parseConfig(null, req.query);
   config.hostUrl = getHostUrl(req);
   res.json(getManifest(config));
@@ -54,22 +52,19 @@ async function addCustomLiveGenres(config) {
 
 // 2. Configured Manifest Route (/:config/manifest.json)
 router.get('/:config/manifest.json', async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Headers', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   const config = parseConfig(req.params.config, req.query);
   config.hostUrl = getHostUrl(req);
   const customLive = hasCustomLiveConfig(config);
   res.setHeader('Cache-Control', customLive
     ? 'public, max-age=1800, s-maxage=3600, stale-while-revalidate=86400'
-    : 'public, max-age=21600, s-maxage=43200, stale-while-revalidate=86400');
+    : CACHE.MANIFEST);
   await addCustomLiveGenres(config);
   res.json(getManifest(config));
 });
 
 // M3U playlist check for the configurator (count, matched to built-in channels, new channels)
 router.get('/api/m3u/preview', async (req, res) => {
-  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Cache-Control', CACHE.NO_STORE);
   const url = String(req.query.url || '').trim();
   if (!url) return res.status(400).json({ ok: false, error: 'Hiányzó link' });
   try {
@@ -83,7 +78,7 @@ router.get('/api/m3u/preview', async (req, res) => {
 // Manual playlist refresh from the configurator: re-downloads the list now
 // (a download younger than 20 s is reused) and invalidates the live caches if it changed
 router.post('/api/m3u/refresh', async (req, res) => {
-  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Cache-Control', CACHE.NO_STORE);
   const url = String(req.query.url || '').trim();
   if (!url) return res.status(400).json({ ok: false, error: 'Hiányzó link' });
   try {
@@ -155,9 +150,6 @@ const CATALOG_RESPONSE_CACHE = createBoundedCache({ maxEntries: 80, ttlMs: CATAL
 
 // 3. Catalog Routes (Enables searching and browsing Hungarian movies/series in Nuvio & Stremio)
 async function handleCatalog(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Headers', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   const { type, id } = req.params;
   const cleanId = (id || '').replace(/\.json$/, '');
   // Read the extra segment from the raw URL: req.params is already decoded, so a "%26" inside a
@@ -233,7 +225,7 @@ async function handleCatalog(req, res) {
             : isLiveCatalog
               ? 'public, max-age=1800, s-maxage=1800, stale-while-revalidate=3600'
             : (normSearch
-              ? 'public, max-age=1800, s-maxage=7200, stale-while-revalidate=86400'
+              ? CACHE.SEARCH
               : 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800');
         return { json, etag, cacheControl, count: metas.length };
       },
@@ -266,9 +258,6 @@ router.get(['/:config/catalog/:type/:id/:extra.json', '/:config/catalog/:type/:i
 
 // 4. Meta Route (Provides episode lists and details for Hungarian series/movies)
 async function handleMeta(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Headers', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   const { type, prefix } = req.params;
   const combinedId = prefix ? `${prefix}/${req.params.id || ''}` : (req.params.id || '');
   let rawId = combinedId.replace(/\.json$/, '');
@@ -280,7 +269,7 @@ async function handleMeta(req, res) {
   const imdbBaseMatch = rawId.match(/^(tt\d+)(?::\d+:\d+)?$/i);
   if (imdbBaseMatch && !HUNGARIAN_CLASSIC_SERIES_IDS.has(imdbBaseMatch[1])) {
     const cinemetaType = type === 'series' ? 'series' : 'movie';
-    res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800');
+    res.setHeader('Cache-Control', CACHE.STATIC_ASSET);
     return res.redirect(302, `https://v3-cinemeta.strem.io/meta/${cinemetaType}/${imdbBaseMatch[1]}.json`);
   }
 
@@ -289,7 +278,7 @@ async function handleMeta(req, res) {
     if (rawId.startsWith(M3U_ID_PREFIX)) {
       const set = await buildLiveChannelSet(parseConfig(req.params.config, req.query));
       const ch = set.byId.get(rawId);
-      res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=180, stale-while-revalidate=300');
+      res.setHeader('Cache-Control', CACHE.LIVE_META);
       if (!ch) return res.json({ meta: null });
       const m = toLiveMetaPreview(ch, type === 'movie' ? 'movie' : 'tv', getHostUrl(req));
       const epg = await getLiveChannelEpg(ch, ch.name, ch.id).catch(() => null);
@@ -331,7 +320,7 @@ async function handleMeta(req, res) {
       res.setHeader(
         'Cache-Control',
         isLiveChannelMeta
-          ? 'public, max-age=60, s-maxage=180, stale-while-revalidate=300'
+          ? CACHE.LIVE_META
           : 'public, max-age=7200, s-maxage=86400, stale-while-revalidate=604800'
       );
       return res.json({ meta: rewriteMetaMediaUrls(m, getCdnPublicBaseUrl()) });
@@ -351,14 +340,11 @@ router.get(['/:config/meta/:type/:prefix/:id.json', '/:config/meta/:type/:prefix
 
 // 4b. Subtitles Routes (Hungarian OpenSubtitles v3 + TMDB->IMDb Bridge)
 async function handleSubtitles(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Headers', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
 
   const configParam = req.params.config || req.query.config || null;
   const config = parseConfig(configParam, req.query);
   if (config.subtitles === false) {
-    res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=86400');
+    res.setHeader('Cache-Control', CACHE.HOURLY);
     return res.json({ subtitles: [] });
   }
 
@@ -401,9 +387,6 @@ router.get(configuredSubtitleRoutes, handleSubtitles);
 // 5. Default and Configured Stream Routes (/stream/:type/:id.json)
 async function handleStream(req, res) {
   try {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Headers', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
     const { config: configParam, type, prefix } = req.params;
     const rawId = prefix ? `${prefix}/${req.params.id || ''}` : (req.params.id || '');
     let cleanId = rawId.replace(/\.json$/, '');
@@ -438,7 +421,7 @@ async function handleStream(req, res) {
     }
 
     if (config.previewMigration) {
-      res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('Cache-Control', CACHE.NO_STORE);
     } else if (cleanStreams.length === 0) {
       res.setHeader('Cache-Control', 'public, max-age=30, s-maxage=120, stale-while-revalidate=300');
     } else if (cleanId.startsWith('mediaklikk-live-')) {

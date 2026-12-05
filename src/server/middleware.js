@@ -10,6 +10,7 @@ const cors = require('cors');
 const express = require('express');
 const fs = require('fs');
 const path = require('path');
+const CACHE = require('./cache-control');
 const router = express.Router();
 const ROOT_DIR = path.join(__dirname, '..', '..');
 
@@ -20,6 +21,14 @@ router.use(cors({
   allowedHeaders: '*'
 }));
 router.options('*', cors());
+
+// The same CORS headers on every response (instead of each route setting them)
+router.use((req, res, next) => {
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Access-Control-Allow-Headers', '*');
+  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+  next();
+});
 
 const LEGACY_PUBLIC_HOSTS = new Set([
   'nuvio-magyar-http.onrender.com',
@@ -99,9 +108,7 @@ function isVercelRequest(req) {
 router.use((req, res, next) => {
   if (isLegacyAuthorPublicHost(req)) {
     res.setHeader('X-Robots-Tag', 'noindex, nofollow');
-    res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Headers', '*');
+    res.setHeader('Cache-Control', CACHE.NO_STORE_STRICT);
 
     if (req.path === '/api/health') {
       return res.json({
@@ -211,9 +218,9 @@ router.use(express.static(path.join(ROOT_DIR, 'public'), {
   maxAge: '1h',
   setHeaders: (res, filePath) => {
     if (filePath.endsWith('.html')) {
-      res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400');
+      res.setHeader('Cache-Control', CACHE.STATIC_HTML);
     } else {
-      res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800');
+      res.setHeader('Cache-Control', CACHE.STATIC_ASSET);
     }
   }
 }));
@@ -221,32 +228,32 @@ router.use(express.static(path.join(ROOT_DIR, 'public'), {
 // Explicit static routes for Vercel Serverless compatibility
 router.get('/logo.png', (req, res) => {
   res.setHeader('Content-Type', 'image/png');
-  res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800');
+  res.setHeader('Cache-Control', CACHE.STATIC_ASSET);
   res.sendFile(path.join(ROOT_DIR, 'public', 'logo.png'));
 });
 
 router.get('/icon.png', (req, res) => {
   res.setHeader('Content-Type', 'image/png');
-  res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800');
+  res.setHeader('Cache-Control', CACHE.STATIC_ASSET);
   res.sendFile(path.join(ROOT_DIR, 'public', 'icon.png'));
 });
 
 router.get('/logo.svg', (req, res) => {
   res.setHeader('Content-Type', 'image/svg+xml');
-  res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800');
+  res.setHeader('Cache-Control', CACHE.STATIC_ASSET);
   res.sendFile(path.join(ROOT_DIR, 'public', 'logo.svg'));
 });
 
 router.get('/favicon.ico', (req, res) => {
   res.setHeader('Content-Type', 'image/x-icon');
-  res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800');
+  res.setHeader('Cache-Control', CACHE.STATIC_ASSET);
   res.sendFile(path.join(ROOT_DIR, 'public', 'favicon.ico'));
 });
 
 router.get('/channels/:file', (req, res) => {
   const safeFile = path.basename(req.params.file || '');
   res.setHeader('Content-Type', 'image/png');
-  res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800');
+  res.setHeader('Cache-Control', CACHE.STATIC_ASSET);
   res.sendFile(path.join(ROOT_DIR, 'public', 'channels', safeFile));
 });
 

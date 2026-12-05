@@ -11,15 +11,14 @@ const { getClientIp, getHostUrl } = require('../request');
 const fs = require('fs');
 const path = require('path');
 const router = require('express').Router();
+const CACHE = require('../cache-control');
 const ROOT_DIR = path.join(__dirname, '..', '..', '..');
 
 // 7. Live TV HLS Master Playlist Rewriter (Orders 1080p Full HD first so Nuvio starts in 1080p)
 
 // 7b. Zero-Proxy Redirect Endpoint (legacy /proxy/hls URLs redirect directly with 0 server transfer)
 router.all(['/proxy/hls.m3u8', '/proxy/hls'], (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, HEAD, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', '*');
   if (req.method === 'OPTIONS') return res.status(200).end();
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     return res.status(405).send('Method Not Allowed');
@@ -37,7 +36,6 @@ router.all(['/proxy/hls.m3u8', '/proxy/hls'], (req, res) => {
 router.get(['/playlist.xspf', '/tv.xspf'], async (req, res) => {
   res.setHeader('Content-Type', 'application/xspf+xml; charset=utf-8');
   res.setHeader('Content-Disposition', 'inline; filename="nuvio-magyar-tv.xspf"');
-  res.setHeader('Access-Control-Allow-Origin', '*');
 
   const hostUrl = getHostUrl(req);
   const { ALL_CHANNELS, ONLINESTREAM_CATEGORIES } = require('./src/scrapers/onlinestream');
@@ -98,7 +96,6 @@ ${tracks.join('\n')}
 router.get(['/playlist.m3u', '/playlist.m3u8', '/tv.m3u', '/tv.m3u8'], async (req, res) => {
   res.setHeader('Content-Type', 'application/vnd.apple.mpegurl; charset=utf-8');
   res.setHeader('Content-Disposition', 'inline; filename="nuvio-magyar-tv.m3u"');
-  res.setHeader('Access-Control-Allow-Origin', '*');
 
   const hostUrl = getHostUrl(req);
   const { ALL_CHANNELS, ONLINESTREAM_CATEGORIES } = require('./src/scrapers/onlinestream');
@@ -128,8 +125,7 @@ router.get(['/playlist.m3u', '/playlist.m3u8', '/tv.m3u', '/tv.m3u8'], async (re
 
 // 7c. High-Resolution Dynamic TV Artwork (600x900 PNG Poster, 1280x720 PNG Backdrop, 500x500 PNG Logo)
 router.get(['/tv-poster/:id', '/tv-poster/:id.png', '/tv-poster/:id.svg'], (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800');
+  res.setHeader('Cache-Control', CACHE.STATIC_ASSET);
   const rawId = (req.params.id || '').replace(/\.(svg|png)$/i, '');
   const pngPath = path.join(ROOT_DIR, 'public', 'tv-posters', `${rawId}.png`);
   if (fs.existsSync(pngPath)) {
@@ -145,8 +141,7 @@ router.get(['/tv-poster/:id', '/tv-poster/:id.png', '/tv-poster/:id.svg'], (req,
 });
 
 router.get(['/tv-background/:id', '/tv-background/:id.png', '/tv-background/:id.svg'], (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800');
+  res.setHeader('Cache-Control', CACHE.STATIC_ASSET);
   const rawId = (req.params.id || '').replace(/\.(svg|png)$/i, '');
   const pngPath = path.join(ROOT_DIR, 'public', 'tv-backgrounds', `${rawId}.png`);
   if (fs.existsSync(pngPath)) {
@@ -162,8 +157,7 @@ router.get(['/tv-background/:id', '/tv-background/:id.png', '/tv-background/:id.
 });
 
 router.get(['/tv-logo/:id', '/tv-logo/:id.png', '/tv-logo/:id.svg'], (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Cache-Control', 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=604800');
+  res.setHeader('Cache-Control', CACHE.STATIC_ASSET);
   const rawId = (req.params.id || '').replace(/\.(svg|png)$/i, '');
   const pngPath = path.join(ROOT_DIR, 'public', 'tv-logos', `${rawId}.png`);
   if (fs.existsSync(pngPath)) {
@@ -179,8 +173,7 @@ router.get(['/tv-logo/:id', '/tv-logo/:id.png', '/tv-logo/:id.svg'], (req, res) 
 });
 
 router.get(['/api/live/:streamId', '/hls/live/:streamId'], async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+  res.setHeader('Cache-Control', CACHE.NO_STORE_STRICT);
   const rawStreamId = (req.params.streamId || 'mtv4live').replace(/\.m3u8$/i, '');
   const quality = req.query.q || '1080p';
   const clientIp = getClientIp(req);

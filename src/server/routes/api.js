@@ -12,10 +12,10 @@ const { searchCatalog } = require('../../meta-search');
 const { getSeriesEpisodes } = require('../../utils/meta');
 const { getClientIp, getHostUrl, parseConfig } = require('../request');
 const router = require('express').Router();
+const CACHE = require('../cache-control');
 
 // 8. Episodes API for Season/Episode selector
 router.get('/api/episodes', async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
   const id = (req.query.id || '').trim();
   if (!id) return res.status(400).json({ error: 'Missing id param' });
   try {
@@ -85,8 +85,7 @@ function scoreSearchRelevance(itemTitle, query, itemId = '') {
 
 // 9. Search API for web landing page
 router.get('/api/search', async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Cache-Control', 'public, max-age=1800, s-maxage=7200, stale-while-revalidate=86400');
+  res.setHeader('Cache-Control', CACHE.SEARCH);
   const query = req.query.q || '';
   const filterType = req.query.type;
   const sendCdnResults = (items) => {
@@ -165,7 +164,6 @@ router.get('/api/search', async (req, res) => {
 
 // 10. Diagnostic & Live Test API for the web landing page
 router.get('/api/test', async (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
   let id = (req.query.id || 'tt0179955').trim();
   const typeParam = req.query.type;
   const reqSeason = req.query.season ? parseInt(req.query.season, 10) : null;
@@ -361,13 +359,12 @@ router.get('/api/provider-test', async (req, res) => {
 
 // Runtime & Migration Metadata API (used by configurator & /uj-link migration page)
 router.get('/api/runtime-info', (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
   const cfg = parseConfig(null, req.query);
   cfg.hostUrl = getHostUrl(req);
   if (cfg.previewMigration) {
-    res.setHeader('Cache-Control', 'no-store');
+    res.setHeader('Cache-Control', CACHE.NO_STORE);
   } else {
-    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=3600, stale-while-revalidate=86400');
+    res.setHeader('Cache-Control', CACHE.STATIC_HTML);
   }
   res.json(getRuntimeNoticeMeta(cfg));
 });
