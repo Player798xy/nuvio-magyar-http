@@ -2970,7 +2970,8 @@
         cfgObj.qualities = selectedRes;
       }
       const isDefaultCats = selectedCats.length === DEFAULT_CATALOG_IDS.length && DEFAULT_CATALOG_IDS.every(c => selectedCats.includes(c));
-      if (!isDefaultCats && selectedCats.length > 0) {
+      if (!isDefaultCats) {
+        // An empty array is explicit: "no catalogs" (must not fall back to the defaults)
         cfgObj.catalogs = selectedCats;
       }
       if (!subtitlesEnabled) {
@@ -3427,7 +3428,7 @@
             cb.checked = set.has(cb.value);
           });
         }
-        if (Array.isArray(cfg.catalogs) && cfg.catalogs.length > 0) {
+        if (Array.isArray(cfg.catalogs)) {
           const set = new Set(cfg.catalogs);
           document.querySelectorAll('#vodCatalogsGrid input[type="checkbox"], #liveCatalogsGrid input[type="checkbox"]').forEach(cb => {
             cb.checked = set.has(cb.value);
