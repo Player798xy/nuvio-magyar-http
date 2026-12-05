@@ -238,7 +238,8 @@ A projekt szabadon klónozható és telepíthető bármilyen saját Vercel, Rend
 - [`src/subtitles.js`](src/subtitles.js) — Magyar OpenSubtitles v3 feliratkereső és TMDB → IMDb ID feloldó.
 - [`src/epg.js`](src/epg.js) — Valós idejű `port.hu` műsorújság (EPG) feloldó és memória-cache.
 - [`src/catalogs.js`](src/catalogs.js) & [`src/catalog.js`](src/catalog.js) — Heti rotációs VOD katalógusok, MédiaKlikk Klasszikusok és EPG-dúsított Live TV metaadatok.
-- [`src/scrapers/onlinestream.js`](src/scrapers/onlinestream.js) — 162 ellenőrzött élő magyar TV csatorna kezelője közvetlen EU CDN és tartalék-szűréssel.
+- [`data/live-tv.json`](data/live-tv.json) — A beépített élő TV adatai: 6 kategória, 162 csatorna a linkjeivel, ellenőrzött felbontások. Csatornát javítani / hozzáadni itt kell; a formátumot induláskor az [`src/channel-data.js`](src/channel-data.js), az adathibákat (pl. két csatorna ugyanazzal a linkkel) a `tests/channel-data.test.js` ellenőrzi.
+- [`src/scrapers/onlinestream.js`](src/scrapers/onlinestream.js) — A beépített élő TV csatornák kezelője: stream-feloldás közvetlen EU CDN és tartalék-szűréssel.
 - [`src/livetv.js`](src/livetv.js) — Saját M3U listák letöltése, feldolgozása és párosítása a beépített csatornákkal; az összevont csatornalista (katalógus, adatlap, források).
 - [`src/livecheck.js`](src/livecheck.js) — Élő linkek ellenőrzése, halott linkek kiszűrése, gyorsaság szerinti rendezés.
 - [`src/xmltv.js`](src/xmltv.js) — Saját listák XMLTV műsorújsága (`url-tvg`), darabonkénti (stream) feldolgozással.
