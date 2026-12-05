@@ -808,6 +808,9 @@
       align-items: center;
       gap: 8px;
     }
+    .m3u-row-line .m3u-name {
+      flex: 0 0 150px;
+    }
     .m3u-row-line .switch-pill {
       flex: none;
     }
@@ -2622,7 +2625,7 @@
       <!-- TV channel sources: built-in list + own M3U playlists -->
       <div class="live-sources-box" id="liveSourcesBox">
         <h3>📡 TV csatornaforrások</h3>
-        <p class="catalog-hint">Saját M3U listát is hozzáadhatsz. Ami a beépített csatornákkal azonos (ugyanaz a link, tvg-id vagy név), az egy csatornaként jelenik meg, és a lista linkje plusz forrásként kerül mellé – ugyanaz a link nem szerepel kétszer. Az új csatornák a <strong>Saját lista</strong> műfaj alá (vagy a lista saját csoportjaiba) kerülnek.</p>
+        <p class="catalog-hint">Saját M3U listát is hozzáadhatsz. Ami a beépített csatornákkal azonos (ugyanaz a link, tvg-id vagy név), az egy csatornaként jelenik meg, és a lista linkje plusz forrásként kerül mellé – ugyanaz a link nem szerepel kétszer. Az új csatornák a lista nevével megegyező műfaj alá (vagy a lista saját csoportjaiba) kerülnek. Ha nem adsz nevet, GitHubos linknél a repó neve lesz az alapértelmezett (pl. <code>…/SilverHalo56942/huntv/…</code> → <strong>huntv</strong>).</p>
         <label class="subtitle-toggle-card catalog-toggle-card" id="builtinLiveToggleCard" for="builtinLiveToggle">
           <div class="subtitle-toggle-info">
             <div class="subtitle-toggle-title-row">
@@ -2926,13 +2929,34 @@
 
     const M3U_MAX_LISTS = 5;
 
-    function addM3uRow(url = '', enabled = true, focus = false) {
+    // Same rule as the server: GitHub/GitLab link -> repository name, else file name, else host
+    function deriveM3uListName(url) {
+      try {
+        const u = new URL(String(url || '').trim());
+        const parts = u.pathname.split('/').filter(Boolean).map(p => decodeURIComponent(p));
+        const host = u.hostname.toLowerCase();
+        if (['raw.githubusercontent.com', 'github.com', 'www.github.com', 'gitlab.com'].includes(host) && parts.length >= 2) return parts[1];
+        const file = parts.length ? parts[parts.length - 1].replace(/\.(m3u8?|txt)$/i, '') : '';
+        if (file && !/^(index|playlist|lista|list|get|get\.php)$/i.test(file)) return file;
+        return host.replace(/^www\./, '');
+      } catch (e) {
+        return 'Saját lista';
+      }
+    }
+
+    function updateM3uNamePlaceholder(row) {
+      const url = row.querySelector('.m3u-url').value.trim();
+      row.querySelector('.m3u-name').placeholder = url ? deriveM3uListName(url) : 'Lista neve';
+    }
+
+    function addM3uRow(url = '', enabled = true, focus = false, name = '') {
       const wrap = document.getElementById('m3uLists');
       if (!wrap || wrap.children.length >= M3U_MAX_LISTS) return;
       const row = document.createElement('div');
       row.className = 'm3u-row';
       row.innerHTML = `
         <div class="m3u-row-line">
+          <input type="text" class="text-input m3u-name" placeholder="Lista neve" maxlength="40" spellcheck="false" aria-label="Lista neve" />
           <input type="url" class="text-input m3u-url" placeholder="https://.../lista.m3u" spellcheck="false" />
           <span class="switch-pill" title="Lista be/ki">
             <input type="checkbox" class="m3u-enabled" aria-label="M3U lista engedélyezése" />
@@ -2944,9 +2968,13 @@
         <p class="m3u-status"></p>`;
       const urlInput = row.querySelector('.m3u-url');
       const enabledCb = row.querySelector('.m3u-enabled');
+      const nameInput = row.querySelector('.m3u-name');
       urlInput.value = url;
+      nameInput.value = name;
       enabledCb.checked = enabled;
-      urlInput.addEventListener('input', () => { setM3uStatus(row, '', ''); onConfigChange(); });
+      updateM3uNamePlaceholder(row);
+      urlInput.addEventListener('input', () => { setM3uStatus(row, '', ''); updateM3uNamePlaceholder(row); onConfigChange(); });
+      nameInput.addEventListener('input', onConfigChange);
       urlInput.addEventListener('change', () => { if (urlInput.value.trim()) checkM3uRow(row); });
       enabledCb.addEventListener('change', onConfigChange);
       row.querySelector('.m3u-check').addEventListener('click', () => checkM3uRow(row));
@@ -2998,10 +3026,16 @@
 
     function getM3uConfig() {
       return [...document.querySelectorAll('#m3uLists .m3u-row')]
-        .map(row => ({
-          url: row.querySelector('.m3u-url').value.trim(),
-          enabled: row.querySelector('.m3u-enabled').checked
-        }))
+        .map(row => {
+          const item = {
+            url: row.querySelector('.m3u-url').value.trim(),
+            enabled: row.querySelector('.m3u-enabled').checked
+          };
+          // The name is only stored when it differs from the automatic one
+          const name = row.querySelector('.m3u-name').value.trim();
+          if (name && name !== deriveM3uListName(item.url)) item.name = name;
+          return item;
+        })
         .filter(item => /^https?:\/\/\S+$/i.test(item.url));
     }
 
@@ -3680,7 +3714,8 @@
           cfg.m3u.forEach(item => {
             const url = typeof item === 'string' ? item : (item && item.url) || '';
             const enabled = !(item && typeof item === 'object' && item.enabled === false);
-            if (url) addM3uRow(url, enabled);
+            const name = (item && typeof item === 'object' && item.name) || '';
+            if (url) addM3uRow(url, enabled, false, name);
           });
         }
         ['vod', 'live'].forEach(group => {

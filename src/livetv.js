@@ -53,20 +53,20 @@ function normalizeChannelName(name) {
   return String(name || '')
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .replace(/\b(hd|fhd|uhd|sd|4k|hungary|magyar|hu|tv|televizio|channel|csatorna)\b/g, '')
     .replace(/[^a-z0-9+]/g, '');
 }
 
 function normalizeTvgId(id) {
-  return String(id || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  return String(id || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
 function slugify(str) {
   return String(str || '')
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
+    .replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
     .slice(0, 48) || 'csatorna';
@@ -315,7 +315,32 @@ async function loadM3uList(url) {
 // ---------------------------------------------------------------------------
 
 /**
- * Normalises config.m3u into [{ url, enabled }] (max 5, http/https only).
+ * Default display name of a playlist: the repository name for GitHub links
+ * (raw.githubusercontent.com/<user>/<repo>/..., github.com/<user>/<repo>/...),
+ * otherwise the file name without extension, otherwise the host name.
+ */
+function deriveM3uListName(url) {
+  try {
+    const u = new URL(String(url || '').trim());
+    const parts = u.pathname.split('/').filter(Boolean).map(p => decodeURIComponent(p));
+    const host = u.hostname.toLowerCase();
+    if ((host === 'raw.githubusercontent.com' || host === 'github.com' || host === 'www.github.com' || host === 'gitlab.com') && parts.length >= 2) {
+      return parts[1];
+    }
+    const file = parts.length ? parts[parts.length - 1].replace(/\.(m3u8?|txt)$/i, '') : '';
+    if (file && !/^(index|playlist|lista|list|get|get\.php)$/i.test(file)) return file;
+    return host.replace(/^www\./, '');
+  } catch (e) {
+    return CUSTOM_GENRE_FALLBACK;
+  }
+}
+
+function cleanListName(name) {
+  return String(name || '').replace(/[\u0000-\u001f<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 40);
+}
+
+/**
+ * Normalises config.m3u into [{ url, enabled, name }] (max 5, http/https only).
  */
 function normalizeM3uConfig(value) {
   if (!Array.isArray(value)) return [];
@@ -328,14 +353,21 @@ function normalizeM3uConfig(value) {
     const enabled = typeof item === 'object' && item !== null
       ? !(item.enabled === false || item.on === false || item.off === true)
       : true;
-    out.push({ url, enabled });
+    const name = cleanListName(typeof item === 'object' && item !== null ? (item.name || item.n) : '');
+    out.push(name ? { url, enabled, name } : { url, enabled });
     if (out.length >= M3U_MAX_LISTS) break;
   }
   return out;
 }
 
+function getActiveM3uLists(config = {}) {
+  return normalizeM3uConfig(config.m3u)
+    .filter(l => l.enabled)
+    .map(l => ({ url: l.url, name: l.name || cleanListName(deriveM3uListName(l.url)) || CUSTOM_GENRE_FALLBACK }));
+}
+
 function getActiveM3uUrls(config = {}) {
-  return normalizeM3uConfig(config.m3u).filter(l => l.enabled).map(l => l.url);
+  return getActiveM3uLists(config).map(l => l.url);
 }
 
 function hasCustomLiveConfig(config = {}) {
@@ -344,7 +376,8 @@ function hasCustomLiveConfig(config = {}) {
 
 /** Short cache key describing the live channel set of a config. */
 function getLiveConfigKey(config = {}) {
-  const urls = getActiveM3uUrls(config);
+  const lists = getActiveM3uLists(config);
+  const urls = lists.map(l => `${l.url}|${l.name}`);
   if (config.builtinLive !== false && urls.length === 0) return 'builtin';
   return `${config.builtinLive === false ? 'nobuiltin' : 'builtin'}:${shortHash(urls.join('\n'))}`;
 }
@@ -367,7 +400,7 @@ async function buildLiveChannelSet(config = {}) {
 async function buildLiveChannelSetUncached(config) {
   const idx = getBuiltinIndex();
   const builtinOn = config.builtinLive !== false;
-  const urls = getActiveM3uUrls(config);
+  const activeLists = getActiveM3uLists(config);
 
   const channels = [];
   const byId = new Map();
@@ -398,11 +431,17 @@ async function buildLiveChannelSetUncached(config) {
     }
   }
 
-  const lists = await Promise.all(urls.map(async (url, listIdx) => {
+  // Two lists with the same name get a number so their sources stay distinguishable
+  const nameCount = {};
+  activeLists.forEach(l => { nameCount[l.name] = (nameCount[l.name] || 0) + 1; });
+  const nameSeen = {};
+  const lists = await Promise.all(activeLists.map(async ({ url, name }) => {
+    nameSeen[name] = (nameSeen[name] || 0) + 1;
+    const label = nameCount[name] > 1 ? `${name} ${nameSeen[name]}` : name;
     try {
-      return { url, listIdx, entries: await loadM3uList(url) };
+      return { url, label, entries: await loadM3uList(url) };
     } catch (err) {
-      return { url, listIdx, entries: [], error: err.message };
+      return { url, label, entries: [], error: err.message };
     }
   }));
 
@@ -411,7 +450,7 @@ async function buildLiveChannelSetUncached(config) {
   const customGenres = [];
 
   for (const list of lists) {
-    const listLabel = urls.length > 1 ? `Saját lista ${list.listIdx + 1}` : 'Saját lista';
+    const listLabel = list.label;
     for (const entry of list.entries) {
       const source = { url: entry.url, headers: entry.headers, listLabel, entryName: entry.name };
       const match = matchBuiltin(entry);
@@ -422,7 +461,8 @@ async function buildLiveChannelSetUncached(config) {
         const nameKey = normalizeChannelName(entry.name) || entry.url;
         ch = customByName.get(nameKey);
         if (!ch) {
-          const genre = entry.group || CUSTOM_GENRE_FALLBACK;
+          // New channels: the playlist's own group, else the playlist name
+          const genre = entry.group || listLabel;
           if (!customGenres.includes(genre)) customGenres.push(genre);
           ch = addChannel({
             id: `${M3U_ID_PREFIX}${slugify(entry.name)}-${shortHash(nameKey)}`,
@@ -575,6 +615,7 @@ module.exports = {
   normalizeM3uConfig,
   getActiveM3uUrls,
   hasCustomLiveConfig,
+  deriveM3uListName,
   getLiveConfigKey,
   buildLiveChannelSet,
   selectLiveChannels,
