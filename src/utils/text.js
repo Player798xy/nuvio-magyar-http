@@ -1,3 +1,4 @@
+// @ts-check
 /**
  * Shared text helpers.
  */

@@ -1,3 +1,4 @@
+// @ts-check
 /**
  * Request helpers shared by the routes: addon config, public host URL and client IP.
  */

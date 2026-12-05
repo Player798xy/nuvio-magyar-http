@@ -1,3 +1,4 @@
+// @ts-check
 /**
  * Live TV channel set: the built-in channel list merged with the user's own M3U playlists.
  *
@@ -225,6 +226,7 @@ function parseM3u(text) {
       const commaIdx = line.lastIndexOf(',');
       const attrs = parseAttrs(commaIdx >= 0 ? line.slice(0, commaIdx) : line);
       cur = {
+        url: '',
         name: (commaIdx >= 0 ? line.slice(commaIdx + 1) : '').trim() || attrs['tvg-name'] || '',
         tvgId: attrs['tvg-id'] || '',
         logo: attrs['tvg-logo'] || '',
@@ -645,6 +647,12 @@ function getLiveCheckItems() {
 /**
  * Catalog/meta preview object for a channel of the set.
  */
+/**
+ * @param {any} ch - channel of the merged set
+ * @param {string} type
+ * @param {string} hostUrl
+ * @returns {import('./types').MetaPreview}
+ */
 function toLiveMetaPreview(ch, type, hostUrl) {
   if (ch.category !== 'custom') {
     const b = ALL_CHANNELS.find(x => x.id === ch.builtinId);
@@ -680,6 +688,10 @@ function toLiveMetaPreview(ch, type, hostUrl) {
 
 /**
  * Stream objects for a channel's M3U sources, skipping URLs already in `existingStreams`.
+ * @param {{name: string, extraSources?: Array<{url: string, headers?: Object<string, string>, listLabel: string, entryName?: string}>}} ch
+ * @param {Array<{url?: string}>} [existingStreams]
+ * @param {(url: string) => import('./types').StreamBehaviorHints} [buildHints]
+ * @returns {import('./types').Stream[]}
  */
 function buildM3uStreams(ch, existingStreams = [], buildHints = () => ({})) {
   const seen = new Set(existingStreams.map(s => normalizeStreamUrl(s.url)));
@@ -690,6 +702,7 @@ function buildM3uStreams(ch, existingStreams = [], buildHints = () => ({})) {
     seen.add(norm);
     let host = '';
     try { host = new URL(src.url).hostname; } catch (e) {}
+    /** @type {import('./types').StreamBehaviorHints} */
     const hints = { ...buildHints(src.url) };
     // Only forward headers the stream really needs (Referer/Origin); a plain browser UA is not passed on
     if (src.headers && (src.headers.Referer || src.headers.Origin)) {

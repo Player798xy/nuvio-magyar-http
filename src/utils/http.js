@@ -1,3 +1,4 @@
+// @ts-check
 /**
  * Outbound HTTP policy in one place: a drop-in replacement for the global fetch().
  *
@@ -41,6 +42,9 @@ const sleep = (ms, signal) => new Promise((resolve, reject) => {
 
 /**
  * fetch() with the policy above. Same arguments and result as the global fetch.
+ * @param {string | URL | Request} input
+ * @param {RequestInit} [init]
+ * @returns {Promise<Response>}
  */
 async function fetch(input, init = {}) {
   const options = { ...init };

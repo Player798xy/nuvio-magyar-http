@@ -1,3 +1,4 @@
+// @ts-check
 /**
  * Addon configuration: one field table instead of hand-written parsing per format.
  *

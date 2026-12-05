@@ -1,3 +1,4 @@
+// @ts-check
 /**
  * Guards for server-side requests to user-supplied URLs (own M3U playlists, their stream
  * links, XMLTV guides): http/https only, no credentials, public hosts only, bounded reads.
@@ -49,6 +50,9 @@ async function assertPublicUrl(rawUrl) {
 
 /**
  * fetch() that re-checks every redirect target with assertPublicUrl.
+ * @param {string} url
+ * @param {{headers?: Object<string, string>, signal?: AbortSignal, maxRedirects?: number}} [options]
+ * @returns {Promise<Response>}
  */
 async function guardedFetch(url, { headers = {}, signal, maxRedirects = 3 } = {}) {
   let current = url;

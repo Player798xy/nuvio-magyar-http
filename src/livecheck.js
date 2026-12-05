@@ -1,3 +1,4 @@
+// @ts-check
 /**
  * Live stream health checker.
  *
@@ -161,7 +162,8 @@ function checkLinks(items) {
 }
 
 /**
- * @returns {{status: 'alive'|'dead'|'unknown', ms: number|null}}
+ * @param {string} url
+ * @returns {{status: 'alive'|'dead'|'unknown'|'checking', ms: number|null}}
  */
 function getLinkHealth(url) {
   if (!isEnabled() || !isProbeable(url)) return { status: 'unknown', ms: null };

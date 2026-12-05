@@ -1,3 +1,4 @@
+// @ts-check
 /**
  * Minimal levelled logger (no dependencies).
  *

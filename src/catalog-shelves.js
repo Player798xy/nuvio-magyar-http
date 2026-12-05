@@ -1,3 +1,4 @@
+// @ts-check
 /**
  * Dynamic Hungarian & Streaming Catalogs for Nuvio & Stremio
  * Powered by TMDB, Mafab metadata, and MTVA MédiaKlikk.
@@ -30,7 +31,7 @@ function getWeeklyRotationSeed() {
   const dayNum = d.getUTCDay() || 7;
   d.setUTCDate(d.getUTCDate() + 4 - dayNum);
   const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-  const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+  const weekNo = Math.ceil((((d.getTime() - yearStart.getTime()) / 86400000) + 1) / 7);
   return d.getUTCFullYear() * 53 + weekNo;
 }
 
@@ -306,8 +307,13 @@ function filterPlayableTmdbItems(rawResults, isSeries = false) {
 /**
  * Enriches TMDB search or discover items with IMDb IDs and verified posters in concurrent batches
  */
+/**
+ * Note: allowRecentDays is passed down by the shelves but not applied by filterPlayableTmdbItems
+ * (it only drops unreleased titles); kept so the shelf definitions stay unchanged.
+ */
+// eslint-disable-next-line no-unused-vars
 async function enrichTmdbItems(rawResults, isSeries = false, allowRecentDays = 25) {
-  const validRaw = filterPlayableTmdbItems(rawResults, isSeries, allowRecentDays);
+  const validRaw = filterPlayableTmdbItems(rawResults, isSeries);
   if (validRaw.length === 0) return [];
 
   const promises = validRaw.map(async item => {
@@ -643,6 +649,11 @@ function getHomeCatalogIdSet(configuredCatalogIds = null) {
  *    (off = none of them in the manifest).
  *  - When a group is on, every catalog of it is browsable in Discover; the ticked ones
  *    (configuredCatalogIds) also get a row on the home screen.
+ */
+/**
+ * @param {string[]|null} [configuredCatalogIds]
+ * @param {{vod?: boolean, live?: boolean, liveExtraGenres?: string[], liveHomeLists?: Array<{id: string, name: string}>}} [options]
+ * @returns {import('./types').ManifestCatalog[]}
  */
 function getEnabledManifestCatalogs(configuredCatalogIds = null, options = {}) {
   const liveExtraGenres = Array.isArray(options.liveExtraGenres) ? options.liveExtraGenres : [];

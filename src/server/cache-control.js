@@ -1,3 +1,4 @@
+// @ts-check
 /**
  * Named Cache-Control policies used by more than one route.
  *

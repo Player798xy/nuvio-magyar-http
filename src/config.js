@@ -1,3 +1,4 @@
+// @ts-check
 /**
  * Central runtime configuration read from environment variables.
  *

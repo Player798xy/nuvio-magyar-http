@@ -1,3 +1,4 @@
+// @ts-check
 /**
  * Loads and validates the built-in live TV data (data/live-tv.json).
  *

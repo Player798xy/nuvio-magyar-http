@@ -1,3 +1,4 @@
+// @ts-check
 /**
  * XMLTV program guides of the user's own M3U playlists (#EXTM3U url-tvg="...").
  *
