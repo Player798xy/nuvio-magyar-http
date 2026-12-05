@@ -15,6 +15,7 @@ services:
       # M3U_ALLOW_PRIVATE_HOSTS: "1"  # Saját M3U lista / műsorújság a helyi hálózatról is (pl. NAS)
       # LIVE_CHECK: "0"            # Élő linkek ellenőrzésének kikapcsolása (nincs elrejtés és rendezés)
       # LIVE_CHECK_MINUTES: "30"   # Élő linkek ellenőrzésének gyakorisága (perc, min. 5)
+      # LOG_LEVEL: "warn"          # Naplózási szint: error | warn | info (alap) | debug
     labels:
       com.centurylinklabs.watchtower.enable: "true"
 

@@ -11,6 +11,7 @@ const { unpack, resolveContent } = require('../utils/linkpayload');
 const { isDownloadOnlyHost, isUrlIpLocked } = require('../utils/netmozi_hosters');
 const { createBoundedMap } = require('../cache');
 const { normalizeSearchText } = require('../utils/text');
+const log = require('../utils/logger');
 
 function escapeRegex(str) {
   return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -457,7 +458,7 @@ async function searchAndScrapeNetMozi(cleanTitle, targetYear, isSeries, season, 
 
     return await scrapeNetMoziDetailPage(targetPageUrl, cleanTitle, scrapeOpts, cookieJar, season, episode);
   } catch (err) {
-    console.warn('[NetMozi] Scraping error:', err.message);
+    log.warn('[NetMozi] Scraping error:', err.message);
   }
 
   return streams;
@@ -902,7 +903,7 @@ async function scrapeMindjartDirect(movieId, isSeries = false, season = null, ep
     const html = await pageRes.text();
     return await resolveMindjartHtml(html, mindjartUrl, cleanTitle, { ...opts, mid: opts.mid || movieId }, new Map(), false);
   } catch (err) {
-    console.warn('[NetMozi] scrapeMindjartDirect error:', err.message);
+    log.warn('[NetMozi] scrapeMindjartDirect error:', err.message);
     return [];
   }
 }
@@ -1008,7 +1009,7 @@ async function scrapeNetMoziDetailPage(targetPageUrl, cleanTitle, optsOrClientIp
       true
     );
   } catch (err) {
-    console.warn('[NetMozi] scrapeNetMoziDetailPage error:', err.message);
+    log.warn('[NetMozi] scrapeNetMoziDetailPage error:', err.message);
   }
   return streams;
 }

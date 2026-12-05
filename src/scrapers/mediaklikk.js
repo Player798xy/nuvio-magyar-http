@@ -8,6 +8,7 @@
 // Official MTVA Live TV Channels with high-definition static branding posters and logos
 const { createBoundedMap } = require('../cache');
 const { normalizeSearchText } = require('../utils/text');
+const log = require('../utils/logger');
 const HOST_URL = process.env.HOST_URL || 'http://127.0.0.1:7000';
 
 const LIVE_CHANNELS = [
@@ -755,7 +756,7 @@ async function getMediaKlikkSeriesEpisodes(idOrSlugOrName) {
       });
     }
   } catch (err) {
-    console.warn(`[MediaKlikk] Dynamic episode fetch error for ${program.name}:`, err.message);
+    log.warn(`[MediaKlikk] Dynamic episode fetch error for ${program.name}:`, err.message);
   }
 
   // For Magyar népmesék: keep all live 1080p MédiaKlikk episodes first, and append the rest of the 100-episode archive
@@ -951,7 +952,7 @@ async function getReorderedMasterPlaylist(streamId, clientIp = null) {
 
     return newPlaylist;
   } catch (err) {
-    console.warn(`[MediaKlikk] Master rewriter fallback for ${streamId}:`, err.message);
+    log.warn(`[MediaKlikk] Master rewriter fallback for ${streamId}:`, err.message);
     return null;
   }
 }

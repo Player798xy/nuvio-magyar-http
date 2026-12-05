@@ -38,6 +38,7 @@ const { startSweep: startLiveLinkSweep, getHealthVersion } = require('./src/live
 const { hasTmdbKey, warnIfTmdbKeyMissing } = require('./src/config');
 const { getSeriesEpisodes } = require('./src/utils/meta');
 const { getLiveHlsStream, getRewrittenMasterPlaylist } = require('./src/scrapers/mediaklikk');
+const log = require('./src/utils/logger');
 const {
   recordRequestMetric,
   isAuthorizedStatsRequest,
@@ -52,10 +53,10 @@ const PORT = process.env.PORT || 7000;
 
 // Prevent unexpected upstream disconnects or pipe errors from crashing the server
 process.on('uncaughtException', (err) => {
-  console.warn('[Server Warning] Uncaught exception:', err.message);
+  log.warn('[Server Warning] Uncaught exception:', err.message);
 });
 process.on('unhandledRejection', (reason) => {
-  console.warn('[Server Warning] Unhandled rejection:', reason);
+  log.warn('[Server Warning] Unhandled rejection:', reason);
 });
 
 // Enable CORS for Stremio & Nuvio Web/Mobile clients (full wildcard header support)
@@ -547,7 +548,7 @@ async function handleCatalog(req, res) {
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     return res.send(entry.json);
   } catch (err) {
-    console.error('[Server] Catalog error:', err);
+    log.error('[Server] Catalog error:', err);
     res.json({ metas: [] });
   }
 }
@@ -632,7 +633,7 @@ async function handleMeta(req, res) {
     res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300');
     res.json({ meta: null });
   } catch (err) {
-    console.error('[Server] Meta error:', err);
+    log.error('[Server] Meta error:', err);
     res.json({ meta: null });
   }
 }
@@ -671,7 +672,7 @@ async function handleSubtitles(req, res) {
     );
     res.json({ subtitles });
   } catch (err) {
-    console.error('[Server] Subtitles error:', err);
+    log.error('[Server] Subtitles error:', err);
     res.json({ subtitles: [] });
   }
 }
@@ -744,7 +745,7 @@ async function handleStream(req, res) {
 
     res.json({ streams: cleanStreams });
   } catch (err) {
-    console.error('[Server] Stream error:', err);
+    log.error('[Server] Stream error:', err);
     res.json({ streams: [] });
   }
 }
@@ -950,7 +951,7 @@ app.get(['/api/live/:streamId', '/hls/live/:streamId'], async (req, res) => {
 
     res.status(404).send('#EXTM3U\n#EXT-X-ERROR: Stream not found\n');
   } catch (err) {
-    console.error(`[Server] Live stream error for ${rawStreamId}:`, err);
+    log.error(`[Server] Live stream error for ${rawStreamId}:`, err);
     res.status(500).send('#EXTM3U\n#EXT-X-ERROR: Failed to load stream\n');
   }
 });
@@ -1460,19 +1461,19 @@ app.get('/', (req, res) => {
 
 if (require.main === module) {
   const server = app.listen(PORT, () => {
-    console.log(`\n======================================================`);
-    console.log(`🚀 Nuvio & Stremio Hungarian Addon is running!`);
-    console.log(`📡 Local Port: http://localhost:${PORT}`);
-    console.log(`📋 Manifest URL: http://localhost:${PORT}/manifest.json`);
-    console.log(`⚙️ Configurator: http://localhost:${PORT}/configure`);
-    console.log(`======================================================\n`);
+    log.info(`\n======================================================`);
+    log.info(`🚀 Nuvio & Stremio Hungarian Addon is running!`);
+    log.info(`📡 Local Port: http://localhost:${PORT}`);
+    log.info(`📋 Manifest URL: http://localhost:${PORT}/manifest.json`);
+    log.info(`⚙️ Configurator: http://localhost:${PORT}/configure`);
+    log.info(`======================================================\n`);
     // Periodic live link health sweep (built-in channels + playlists in use)
     startLiveLinkSweep(getLiveCheckItems);
     warnIfTmdbKeyMissing();
   });
 
   const shutdown = (signal) => {
-    console.log(`\n[Server] ${signal} received, closing HTTP server...`);
+    log.info(`\n[Server] ${signal} received, closing HTTP server...`);
     server.close(() => process.exit(0));
     setTimeout(() => process.exit(0), 3000).unref();
   };

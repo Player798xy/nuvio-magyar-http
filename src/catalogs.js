@@ -10,6 +10,7 @@ const { createBoundedCache } = require('./cache');
 
 const { TMDB_API_KEY } = require('./config');
 const { normalizeSearchText } = require('./utils/text');
+const log = require('./utils/logger');
 const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
 
 // Bounded in-memory catalog (24h, invalidated immediately on weekly seed rotation) and IMDb mapping (7d) caches
@@ -545,7 +546,7 @@ async function fetchCatalogItems(catalogId, type, { search = '', skip = 0, hostU
             items = [];
         }
       } catch (err) {
-        console.warn(`[Catalogs] Error fetching catalog ${catalogId}:`, err.message);
+        log.warn(`[Catalogs] Error fetching catalog ${catalogId}:`, err.message);
       }
 
       // Filter by search query if present, and query TMDB search if needed

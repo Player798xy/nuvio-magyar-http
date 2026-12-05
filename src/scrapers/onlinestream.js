@@ -8,6 +8,7 @@ const fetch = globalThis.fetch;
 const { getLiveChannelStreams, buildLiveStreamBehaviorHints } = require('./mediaklikk');
 const { createBoundedCache } = require('../cache');
 const { normalizeSearchText } = require('../utils/text');
+const log = require('../utils/logger');
 
 const HOST_URL = process.env.HOST_URL || 'http://127.0.0.1:7000';
 
@@ -395,7 +396,7 @@ async function getOnlineStreamStreams(channelIdOrKey, clientIp = null, hostUrl =
         for (const s of mtvaStreams) addStream(s);
       }
     } catch (err) {
-      console.warn(`[OnlineStream] Official MTVA stream failed for ${ch.name}:`, err.message);
+      log.warn(`[OnlineStream] Official MTVA stream failed for ${ch.name}:`, err.message);
     }
   }
 

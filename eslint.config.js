@@ -25,6 +25,12 @@ module.exports = [
     }
   },
   {
+    // Server code logs through src/utils/logger.js (LOG_LEVEL), never console.* directly
+    files: ['server.js', 'src/**/*.js'],
+    ignores: ['src/utils/logger.js'],
+    rules: { 'no-console': 'error' }
+  },
+  {
     files: ['public/**/*.js'],
     languageOptions: {
       sourceType: 'script',

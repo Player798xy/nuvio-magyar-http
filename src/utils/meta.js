@@ -5,6 +5,7 @@
 const { createBoundedCache } = require('../cache');
 
 const { TMDB_API_KEY } = require('../config');
+const log = require('./logger');
 const META_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 const MAX_META_CACHE = 120;
 const metaCache = createBoundedCache({ maxEntries: MAX_META_CACHE, ttlMs: META_CACHE_TTL_MS });
@@ -643,7 +644,7 @@ async function getMediaMeta(type, rawId) {
         }
       }
     } catch (err) {
-      console.warn(`[Meta] Cinemeta fetch failed for ${imdbId}:`, err.message);
+      log.warn(`[Meta] Cinemeta fetch failed for ${imdbId}:`, err.message);
     }
   })() : Promise.resolve();
 
@@ -1019,7 +1020,7 @@ async function getSeriesEpisodes(imdbId) {
         }
       }
     } catch (err) {
-      console.warn(`[Meta] Cinemeta fetch failed for ${cleanId}:`, err.message);
+      log.warn(`[Meta] Cinemeta fetch failed for ${cleanId}:`, err.message);
     }
   }
 

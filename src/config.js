@@ -15,10 +15,10 @@ function hasTmdbKey() {
 let tmdbWarningShown = false;
 
 /** Logs once that TMDB features are disabled because no key is configured. */
-function warnIfTmdbKeyMissing(log = console.warn) {
+function warnIfTmdbKeyMissing(warn = require('./utils/logger').warn) {
   if (hasTmdbKey() || tmdbWarningShown) return;
   tmdbWarningShown = true;
-  log('[Config] TMDB_API_KEY nincs beállítva: a TMDB-alapú film/sorozat katalógusok, keresés és adatlapok nem működnek. ' +
+  warn('[Config] TMDB_API_KEY nincs beállítva: a TMDB-alapú film/sorozat katalógusok, keresés és adatlapok nem működnek. ' +
     'Ingyenes kulcs: https://www.themoviedb.org/settings/api');
 }
 

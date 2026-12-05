@@ -194,6 +194,7 @@ Kézi frissítés bármikor Watchtower nélkül: `docker compose pull && docker 
 | `M3U_ALLOW_PRIVATE_HOSTS` | ki | `1`: saját M3U lista / műsorújság helyi hálózatról is (pl. NAS). |
 | `LIVE_CHECK` | be | `0`: kikapcsolja az élő linkek ellenőrzését (nincs elrejtés és rendezés). |
 | `LIVE_CHECK_MINUTES` | `30` | Az élő linkek ellenőrzésének gyakorisága (perc, min. 5). |
+| `LOG_LEVEL` | `info` | Naplózási szint: `error`, `warn`, `info` vagy `debug` (pl. `warn`: csak a problémák a Docker logban). |
 
 Vagy egyetlen `docker run` paranccsal:
 ```bash
