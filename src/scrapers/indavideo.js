@@ -11,15 +11,6 @@ const {
   matchesEpisode
 } = require('./videa');
 
-function normalize(str) {
-  return (str || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 
 const INDA_EXTRACT_CACHE = new Map();
 const INDA_CACHE_TTL_MS = 15 * 60 * 1000;

@@ -149,7 +149,7 @@ async function scrapeJobbMintATV(meta) {
             const allEmbeds = [...new Set([...iframes, ...dataUrls])];
 
             for (const ifr of allEmbeds) {
-              let iframeSrc = ifr.startsWith('//') ? 'https:' + ifr : ifr;
+              const iframeSrc = ifr.startsWith('//') ? 'https:' + ifr : ifr;
 
               // 1. Videa embed (both v= and f=) -> decode direct MP4s
               if (iframeSrc.includes('videa.hu')) {

@@ -16,7 +16,7 @@ const { buildLiveStreamBehaviorHints } = require('./scrapers/mediaklikk');
 const livecheck = require('./livecheck');
 const { M3U_ID_PREFIX, normalizeM3uConfig, buildLiveChannelSet, buildM3uStreams, normalizeStreamUrl, getLiveChannelEpg, getHomeListCatalogs } = require('./livetv');
 const { getSubtitles } = require('./subtitles');
-const { getChannelEpg, formatEpgStreamBanner } = require('./epg');
+const { formatEpgStreamBanner } = require('./epg');
 const { scrapeNetMozi } = require('./scrapers/netmozi');
 const { scrapeVideakid } = require('./scrapers/videakid');
 const { scrapeSorozatokNet } = require('./scrapers/sorozatok_net');
@@ -68,7 +68,6 @@ const DEFAULT_CONFIG = {
   maxResults: 25
 };
 
-const DEFAULT_RENDER_MIGRATION_URL = '';
 const DEFAULT_CDN_PUBLIC_BASE = 'https://cdn.jsdelivr.net/gh/Player798xy/nuvio-magyar-http@main/public';
 const VOD_STREAM_CACHE = new Map();
 const INFLIGHT_VOD_SCRAPES = new Map();
@@ -344,7 +343,7 @@ function parseConfig(configStr, query = {}) {
 
 function getManifest(config = {}) {
   let name = 'Magyar Streaming Pro (HU)';
-  let desc = 'Magyar szinkronos filmek, sorozatok, mesék és élő TV csatornák 1080p & 720p minőségben (MédiaKlikk 490+ műsor + Élő TV, Videa, Indavideo, HDMozi, Filmvilág2, JobbMintATV, NetMozi, Filmezek, OnlineFilmek, DMDAMedia, MeseFilm, Videakid, Sorozatok.net).';
+  const desc = 'Magyar szinkronos filmek, sorozatok, mesék és élő TV csatornák 1080p & 720p minőségben (MédiaKlikk 490+ műsor + Élő TV, Videa, Indavideo, HDMozi, Filmvilág2, JobbMintATV, NetMozi, Filmezek, OnlineFilmek, DMDAMedia, MeseFilm, Videakid, Sorozatok.net).';
 
   const badges = [];
   if (config.sources && Array.isArray(config.sources) && config.sources.length > 0 && config.sources.length < ALL_SCRAPERS.length) {

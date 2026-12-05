@@ -282,7 +282,6 @@ async function executeMultiSourceSearch(type, query) {
     const allPrograms = getMediaKlikkPrograms();
     for (const prog of allPrograms) {
       if (type && prog.type && prog.type !== type && type !== 'all') continue;
-      const normProg = normalize(prog.name);
       if (scoreItemRelevance(prog.name, cleanQuery) >= 150) {
         if (!seenIds.has(prog.id)) {
           seenIds.add(prog.id);
@@ -481,7 +480,7 @@ async function searchCatalog(type, query, catalogId = null, extra = {}) {
   return runUncachedCatalog();
 }
 
-const TMDB_API_KEY = 'ffe7ef8916c61835264d2df68276ddc2';
+const { TMDB_API_KEY } = require('./config');
 
 async function searchTmdb(query, type) {
   if (!query) return [];
@@ -924,7 +923,7 @@ async function fetchMetaUncached(type, id, baseHost) {
       const tmdbId = parts[1];
       const isSeries = type === 'series';
       const endpoint = isSeries ? `tv/${tmdbId}` : `movie/${tmdbId}`;
-      const url = `https://api.themoviedb.org/3/${endpoint}?api_key=ffe7ef8916c61835264d2df68276ddc2&language=hu-HU&append_to_response=external_ids`;
+      const url = `https://api.themoviedb.org/3/${endpoint}?api_key=${TMDB_API_KEY}&language=hu-HU&append_to_response=external_ids`;
       const res = await fetch(url, { signal: AbortSignal.timeout(4000) });
       if (res.ok) {
         const data = await res.json();
@@ -1013,7 +1012,7 @@ async function fetchMetaUncached(type, id, baseHost) {
 
     // TMDB IMDb fallback so newly added catalog items always return rich meta even if Cinemeta lacks them
     try {
-      const tmdbKey = process.env.TMDB_API_KEY || 'ffe7ef8916c61835264d2df68276ddc2';
+      const tmdbKey = TMDB_API_KEY;
       const findUrl = `https://api.themoviedb.org/3/find/${encodeURIComponent(id)}?api_key=${tmdbKey}&external_source=imdb_id&language=hu-HU`;
       const findRes = await fetch(findUrl, { signal: AbortSignal.timeout(3500) });
       if (findRes.ok) {

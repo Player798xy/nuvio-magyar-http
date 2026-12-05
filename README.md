@@ -1,6 +1,6 @@
 # 🇭🇺 Magyar HTTP Streams — Nuvio & Stremio Addon (`v2.8.0`)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FPlayer798xy%2Fnuvio-magyar-http)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FPlayer798xy%2Fnuvio-magyar-http&env=TMDB_API_KEY&envDescription=Ingyenes%20TMDB%20API%20kulcs%20a%20film%2Fsorozat%20katal%C3%B3gusokhoz&envLink=https%3A%2F%2Fwww.themoviedb.org%2Fsettings%2Fapi)
 [![Zero Proxy](https://img.shields.io/badge/Zero_Proxy-0_Bájt_Videó_Forgalom-brightgreen?style=for-the-badge)](#3-miért-zero-proxy-és-okos-vercel-edge-cache)
 [![Magyar Feliratok](https://img.shields.io/badge/Magyar_Feliratok-OpenSubtitles_HU-blue?style=for-the-badge)](#5-magyar-feliratok-és-webes-kapcsoló)
 [![Élő TV](https://img.shields.io/badge/Élő_TV-162_Adó_%2B_EPG-red?style=for-the-badge)](#4-élő-tv-162-magyar-csatorna--valós-idejű-epg)
@@ -45,8 +45,8 @@ Közvetlen **Direct HTTP** magyar szinkronos és feliratos film-, sorozat-, mese
 Mivel publikus szerver már nincs, **30 másodperc alatt csinálhatsz magadnak saját privát Vercelt** ingyenesen:
 
 1. Kattints ide:  
-   [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FPlayer798xy%2Fnuvio-magyar-http)
-2. Jelentkezz be a saját GitHub / Vercel fiókoddal, adj neki egy tetszőleges projektnevet, és nyomj a **Deploy** gombra.
+   [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FPlayer798xy%2Fnuvio-magyar-http&env=TMDB_API_KEY&envDescription=Ingyenes%20TMDB%20API%20kulcs%20a%20film%2Fsorozat%20katal%C3%B3gusokhoz&envLink=https%3A%2F%2Fwww.themoviedb.org%2Fsettings%2Fapi)
+2. Jelentkezz be a saját GitHub / Vercel fiókoddal, adj neki egy tetszőleges projektnevet, add meg a **`TMDB_API_KEY`** értékét (ingyenes kulcs: <https://www.themoviedb.org/settings/api>), és nyomj a **Deploy** gombra.
 3. Kész is! Megkapod a saját privát címedet (pl. `https://sajat-neved.vercel.app`):
    - **Konfigurátor:** `https://<sajat-domain>/configure`
    - **Manifest URL:** `https://<sajat-domain>/manifest.json`
@@ -169,7 +169,8 @@ Ha szeretnéd, hogy a **HDMozi**, **DMDAMedia**, **OnlineFilmek (VOE)**, **Soroz
 ```bash
 curl -O https://raw.githubusercontent.com/Player798xy/nuvio-magyar-http/main/docker-compose.yml
 ```
-2. Indítás:
+2. Írd be a saját **`TMDB_API_KEY`** kulcsodat a fájlba (ingyenes: <https://www.themoviedb.org/settings/api>).
+3. Indítás:
 ```bash
 # Normál indítás (ha már van Watchtowered vagy kézzel frissítesz):
 docker compose up -d
@@ -183,6 +184,7 @@ Kézi frissítés bármikor Watchtower nélkül: `docker compose pull && docker 
 
 | Változó | Alapérték | Mire jó |
 | :--- | :--- | :--- |
+| `TMDB_API_KEY` | – | **Kötelező** a TMDB-alapú film/sorozat katalógusokhoz, kereséshez és adatlapokhoz. Ingyenes kulcs: <https://www.themoviedb.org/settings/api>. Nélküle az élő TV és a források működnek, a TMDB-s katalógusok üresek. |
 | `PORT` | `7000` | A szerver portja. |
 | `HOST_URL` | – | Nyilvános cím, ha a szerver nem tudja kitalálni (pl. reverse proxy mögött). |
 | `ACCESS_KEY` | – | Privát mód: minden végpont csak a `/p/<ACCESS_KEY>/` előtaggal érhető el. |
@@ -196,6 +198,7 @@ Kézi frissítés bármikor Watchtower nélkül: `docker compose pull && docker 
 Vagy egyetlen `docker run` paranccsal:
 ```bash
 docker run -d --name nuvio-magyar-http -p 7000:7000 \
+  -e TMDB_API_KEY=<a-te-kulcsod> \
   --label com.centurylinklabs.watchtower.enable=true \
   --restart unless-stopped \
   ghcr.io/player798xy/nuvio-magyar-http:latest
@@ -206,7 +209,7 @@ docker run -d --name nuvio-magyar-http -p 7000:7000 \
 git clone https://github.com/Player798xy/nuvio-magyar-http.git
 cd nuvio-magyar-http
 npm install
-npm start
+TMDB_API_KEY=<a-te-kulcsod> npm start
 ```
 Az addon elérhető lesz a `http://127.0.0.1:7000/manifest.json` (valamint a helyi hálózati IP-címeden) keresztül. Ellenőrzéshez: `npm test` (automata tesztek, hálózat nélkül) és `npm run verify` (végpont-ellenőrzés élő forrásokkal, `scripts/verify.js`).
 

@@ -5,7 +5,7 @@
  */
 
 const fetch = globalThis.fetch;
-const { getLiveChannelStreams, buildLiveStreamBehaviorHints, LIVE_CHANNELS: MEDIAKLIKK_LIVE_CHANNELS } = require('./mediaklikk');
+const { getLiveChannelStreams, buildLiveStreamBehaviorHints } = require('./mediaklikk');
 const { createBoundedCache } = require('../cache');
 
 const HOST_URL = process.env.HOST_URL || 'http://127.0.0.1:7000';
@@ -6935,7 +6935,6 @@ async function getOnlineStreamStreams(channelIdOrKey, clientIp = null, hostUrl =
 
   const results = [];
   const cleanHost = hostUrl || HOST_URL;
-  const isVercel = Boolean(process.env.VERCEL || cleanHost.includes('vercel.app'));
   const seenUrls = new Set();
   const chHeight = VERIFIED_CHANNEL_HEIGHTS[ch.channelId] || 1080;
 
