@@ -18,8 +18,8 @@ const {
 } = require('./src/addon');
 const { getOnlineStreamMeta } = require('./src/scrapers/onlinestream');
 const { generateTvPosterSvg, generateTvBackgroundSvg, generateTvLogoSvg } = require('./src/tv_graphics');
-const { searchCatalog, getMeta, HUNGARIAN_CLASSIC_SERIES_IDS } = require('./src/catalog');
-const { getWeeklyRotationSeed } = require('./src/catalogs');
+const { searchCatalog, getMeta, HUNGARIAN_CLASSIC_SERIES_IDS } = require('./src/meta-search');
+const { getWeeklyRotationSeed } = require('./src/catalog-shelves');
 const {
   M3U_ID_PREFIX,
   hasCustomLiveConfig,

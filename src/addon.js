@@ -1,6 +1,6 @@
 const { getMediaMeta } = require('./utils/meta');
-const { searchCatalog, getMeta, HUNGARIAN_CLASSIC_SERIES_IDS } = require('./catalog');
-const { CATALOG_DEFINITIONS, getEnabledManifestCatalogs } = require('./catalogs');
+const { searchCatalog, getMeta, HUNGARIAN_CLASSIC_SERIES_IDS } = require('./meta-search');
+const { CATALOG_DEFINITIONS, getEnabledManifestCatalogs } = require('./catalog-shelves');
 const { scrapeVidea } = require('./scrapers/videa');
 const { scrapeIndavideo } = require('./scrapers/indavideo');
 const { scrapeJobbMintATV } = require('./scrapers/jobbmintatv');

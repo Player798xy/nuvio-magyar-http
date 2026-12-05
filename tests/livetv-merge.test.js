@@ -14,7 +14,7 @@ const zlib = require('node:zlib');
 const livetv = require('../src/livetv');
 const livecheck = require('../src/livecheck');
 const xmltv = require('../src/xmltv');
-const { getEnabledManifestCatalogs } = require('../src/catalogs');
+const { getEnabledManifestCatalogs } = require('../src/catalog-shelves');
 
 const PLAYLIST =
   '#EXTM3U url-tvg="http://127.0.0.1:{port}/guide.xml.gz"\n' +

@@ -12,7 +12,7 @@ const {
   getMediaKlikkSeriesEpisodes
 } = require('./scrapers/mediaklikk');
 const { searchNetMozi, getNetMoziMovieMeta, getNetMoziSeriesEpisodes } = require('./scrapers/netmozi');
-const { fetchCatalogItems, rotateWeekly } = require('./catalogs');
+const { fetchCatalogItems, rotateWeekly } = require('./catalog-shelves');
 const { getOnlineStreamChannels, getOnlineStreamMeta } = require('./scrapers/onlinestream');
 const { getChannelEpg, formatEpgMetaText } = require('./epg');
 const { createBoundedCache } = require('./cache');
