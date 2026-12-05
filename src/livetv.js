@@ -746,6 +746,7 @@ module.exports = {
   M3U_ID_PREFIX,
   CUSTOM_GENRE_FALLBACK,
   parseM3u,
+  matchBuiltin,
   loadM3uList,
   normalizeM3uConfig,
   getActiveM3uUrls,
