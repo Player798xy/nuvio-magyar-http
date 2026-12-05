@@ -14,8 +14,10 @@ const crypto = require('crypto');
 const { ONLINESTREAM_CATEGORIES, ALL_CHANNELS } = require('./scrapers/onlinestream');
 const { createBoundedCache } = require('./cache');
 
-const M3U_CACHE_TTL_MS = 60 * 60 * 1000;
+// Playlists are re-downloaded in the background when older than this (env M3U_REFRESH_MINUTES, min 5)
+const M3U_REFRESH_MS = Math.max(5, parseInt(process.env.M3U_REFRESH_MINUTES || '60', 10) || 60) * 60 * 1000;
 const M3U_ERROR_CACHE_TTL_MS = 2 * 60 * 1000;
+const M3U_MIN_FORCE_INTERVAL_MS = 20 * 1000;
 const M3U_MAX_BYTES = 2 * 1024 * 1024;
 const M3U_TIMEOUT_MS = 8000;
 const M3U_MAX_REDIRECTS = 3;
@@ -30,7 +32,11 @@ const BUILTIN_DUPLICATES = {
   'RTL Klub': 'RTL'
 };
 
-const M3U_CACHE = createBoundedCache({ maxEntries: 20, ttlMs: M3U_CACHE_TTL_MS });
+// url -> { entries, hash, fetchedAt, checkedAt, changedAt, error, errorAt, refreshing }
+const M3U_STORE = new Map();
+const M3U_STORE_MAX = 20;
+// Bumped whenever a playlist's content changes; part of every cache key built from playlists
+let liveDataVersion = 0;
 const CHANNEL_SET_CACHE = createBoundedCache({ maxEntries: 20, ttlMs: 10 * 60 * 1000 });
 
 // ---------------------------------------------------------------------------
@@ -185,6 +191,11 @@ async function assertPublicUrl(rawUrl) {
   if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new Error('Csak http(s) link adható meg');
   if (u.username || u.password) throw new Error('A link nem tartalmazhat jelszót');
   const host = u.hostname.replace(/^\[|\]$/g, '');
+  // Self-hosted installs may allow playlists from the local network (e.g. a NAS): M3U_ALLOW_PRIVATE_HOSTS=1
+  if (/^(1|true|yes)$/i.test(String(process.env.M3U_ALLOW_PRIVATE_HOSTS || ''))) {
+    if (!host) throw new Error('Érvénytelen link');
+    return u;
+  }
   if (!host || host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.local') || host.endsWith('.internal')) {
     throw new Error('Belső hálózati cím nem engedélyezett');
   }
@@ -285,29 +296,117 @@ function parseM3u(text) {
   return entries;
 }
 
+function errorMessage(err) {
+  return err && err.name === 'TimeoutError' ? 'Időtúllépés a lista letöltésekor' : (err?.message || 'Ismeretlen hiba');
+}
+
 /**
- * Fetches and parses an M3U playlist (cached). Throws with a Hungarian message on failure.
+ * Downloads a playlist and stores it in M3U_STORE. Bumps liveDataVersion when the content changed.
+ * On failure the last good copy is kept (only the error is recorded).
  */
-async function loadM3uList(url) {
-  const key = String(url || '').trim();
-  const result = await M3U_CACHE.getOrLoad(
-    key,
-    async () => {
-      try {
-        const text = await downloadM3u(key);
-        return { ok: true, entries: parseM3u(text) };
-      } catch (err) {
-        const msg = err && err.name === 'TimeoutError' ? 'Időtúllépés a lista letöltésekor' : (err?.message || 'Ismeretlen hiba');
-        return { ok: false, error: msg };
+function refreshM3uList(url) {
+  const existing = M3U_STORE.get(url);
+  if (existing && existing.refreshing) return existing.refreshing;
+
+  const state = existing || { url, entries: null, hash: null, fetchedAt: 0, checkedAt: 0, error: null, errorAt: 0 };
+  state.refreshing = (async () => {
+    try {
+      const text = await downloadM3u(url);
+      const hash = shortHash(text);
+      const changed = state.hash !== null && state.hash !== hash;
+      if (state.hash !== hash) {
+        state.entries = parseM3u(text);
+        state.hash = hash;
+        state.changedAt = Date.now();
+        liveDataVersion++;
       }
-    },
-    {
-      ttlMs: (val) => (val?.ok ? M3U_CACHE_TTL_MS : M3U_ERROR_CACHE_TTL_MS),
-      shouldCache: (val) => Boolean(val)
+      state.fetchedAt = Date.now();
+      state.checkedAt = state.fetchedAt;
+      state.error = null;
+      state.errorAt = 0;
+      return { ok: true, changed };
+    } catch (err) {
+      state.error = errorMessage(err);
+      state.errorAt = Date.now();
+      state.checkedAt = state.errorAt;
+      return { ok: false, error: state.error };
+    } finally {
+      state.refreshing = null;
     }
-  );
-  if (!result.ok) throw new Error(result.error);
-  return result.entries;
+  })();
+
+  // Bounded store: drop the least recently used playlist
+  M3U_STORE.delete(url);
+  M3U_STORE.set(url, state);
+  while (M3U_STORE.size > M3U_STORE_MAX) M3U_STORE.delete(M3U_STORE.keys().next().value);
+  return state.refreshing;
+}
+
+/**
+ * Returns the parsed entries of a playlist.
+ * - First use: downloads it (throws with a Hungarian message on failure).
+ * - Older than the refresh interval: serves the stored copy and re-downloads it in the background.
+ * - force: re-downloads now (used by the configurator's "Frissítés" button).
+ */
+async function loadM3uList(url, { force = false } = {}) {
+  const key = String(url || '').trim();
+  let state = M3U_STORE.get(key);
+  const now = Date.now();
+
+  if (!state || !state.entries || force) {
+    // Recent failure without a good copy: don't hammer the host
+    if (!force && state && !state.entries && state.error && now - state.errorAt < M3U_ERROR_CACHE_TTL_MS) {
+      throw new Error(state.error);
+    }
+    const result = await refreshM3uList(key);
+    state = M3U_STORE.get(key);
+    if (!state || !state.entries) throw new Error(result.error || 'A lista nem tölthető le');
+    return state.entries;
+  }
+
+  if (now - state.checkedAt >= M3U_REFRESH_MS) {
+    refreshM3uList(key).catch(() => {});
+  }
+  return state.entries;
+}
+
+/**
+ * Re-downloads a playlist now. A second manual refresh of the same list within
+ * M3U_MIN_FORCE_INTERVAL_MS reuses the previous one. Returns the playlist status.
+ */
+async function forceRefreshM3uList(url) {
+  const key = String(url || '').trim();
+  const state = M3U_STORE.get(key);
+  let changed = false;
+  let error = null;
+  if (state && state.entries && state.forcedAt && Date.now() - state.forcedAt < M3U_MIN_FORCE_INTERVAL_MS) {
+    // Manual refreshes of the same list are limited to one per 20 s
+  } else {
+    await assertPublicUrl(key);
+    const result = await refreshM3uList(key);
+    const after = M3U_STORE.get(key);
+    if (after) after.forcedAt = Date.now();
+    changed = Boolean(result.changed);
+    error = result.ok ? null : result.error;
+  }
+  const after = M3U_STORE.get(key);
+  if (!after || !after.entries) throw new Error(error || 'A lista nem tölthető le');
+  return { changed, error, ...getM3uListStatus(key) };
+}
+
+function getM3uListStatus(url) {
+  const state = M3U_STORE.get(String(url || '').trim());
+  if (!state) return { fetchedAt: null, changedAt: null, lastError: null };
+  return {
+    fetchedAt: state.fetchedAt ? new Date(state.fetchedAt).toISOString() : null,
+    changedAt: state.changedAt ? new Date(state.changedAt).toISOString() : null,
+    lastError: state.error || null,
+    refreshMinutes: Math.round(M3U_REFRESH_MS / 60000)
+  };
+}
+
+function getLiveDataVersion() {
+  return liveDataVersion;
 }
 
 // ---------------------------------------------------------------------------
@@ -379,7 +478,7 @@ function getLiveConfigKey(config = {}) {
   const lists = getActiveM3uLists(config);
   const urls = lists.map(l => `${l.url}|${l.name}`);
   if (config.builtinLive !== false && urls.length === 0) return 'builtin';
-  return `${config.builtinLive === false ? 'nobuiltin' : 'builtin'}:${shortHash(urls.join('\n'))}`;
+  return `${config.builtinLive === false ? 'nobuiltin' : 'builtin'}:${shortHash(urls.join('\n'))}:v${liveDataVersion}`;
 }
 
 // ---------------------------------------------------------------------------
@@ -583,6 +682,10 @@ function buildM3uStreams(ch, existingStreams = [], buildHints = () => ({})) {
  */
 async function previewM3uList(url) {
   const entries = await loadM3uList(url);
+  return summarizeM3uEntries(entries);
+}
+
+function summarizeM3uEntries(entries) {
   let matched = 0;
   const matchedBy = { url: 0, 'tvg-id': 0, 'név': 0 };
   const groups = new Set();
@@ -622,5 +725,9 @@ module.exports = {
   toLiveMetaPreview,
   buildM3uStreams,
   previewM3uList,
+  forceRefreshM3uList,
+  getM3uListStatus,
+  getLiveDataVersion,
+  summarizeM3uEntries,
   normalizeStreamUrl
 };

@@ -27,7 +27,9 @@ const {
   buildLiveChannelSet,
   selectLiveChannels,
   toLiveMetaPreview,
-  previewM3uList
+  previewM3uList,
+  forceRefreshM3uList,
+  getM3uListStatus
 } = require('./src/livetv');
 const { getMediaMeta, getSeriesEpisodes } = require('./src/utils/meta');
 const { getLiveHlsStream, getRewrittenMasterPlaylist } = require('./src/scrapers/mediaklikk');
@@ -360,9 +362,24 @@ app.get('/api/m3u/preview', async (req, res) => {
   if (!url) return res.status(400).json({ ok: false, error: 'Hiányzó link' });
   try {
     const summary = await previewM3uList(url);
-    res.json({ ok: true, ...summary });
+    res.json({ ok: true, ...summary, ...getM3uListStatus(url) });
   } catch (err) {
-    res.json({ ok: false, error: err.message || 'Ismeretlen hiba' });
+    res.json({ ok: false, error: err.message || 'Ismeretlen hiba', ...getM3uListStatus(url) });
+  }
+});
+
+// Manual playlist refresh from the configurator: re-downloads the list now
+// (a download younger than 20 s is reused) and invalidates the live caches if it changed
+app.post('/api/m3u/refresh', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const url = String(req.query.url || '').trim();
+  if (!url) return res.status(400).json({ ok: false, error: 'Hiányzó link' });
+  try {
+    const result = await forceRefreshM3uList(url);
+    const summary = await previewM3uList(url);
+    res.json({ ok: true, ...summary, ...result });
+  } catch (err) {
+    res.json({ ok: false, error: err.message || 'Ismeretlen hiba', ...getM3uListStatus(url) });
   }
 });
 
@@ -495,9 +512,13 @@ async function handleCatalog(req, res) {
           .map(m => rewriteMetaMediaUrls(m, cdnBase));
         const json = JSON.stringify({ metas });
         const etag = `W/"${crypto.createHash('sha1').update(json).digest('hex').slice(0, 16)}"`;
+        // Catalogs built from the user's own playlists must follow list updates quickly
+        const customLiveCatalog = isLiveCatalog && liveConfig && hasCustomLiveConfig(liveConfig);
         const cacheControl = metas.length === 0
           ? 'public, max-age=120, s-maxage=300'
-          : (normSearch
+          : customLiveCatalog
+            ? 'public, max-age=600, s-maxage=600, stale-while-revalidate=3600'
+            : (normSearch
               ? 'public, max-age=1800, s-maxage=7200, stale-while-revalidate=86400'
               : 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800');
         return { json, etag, cacheControl, count: metas.length };

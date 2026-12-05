@@ -2963,6 +2963,7 @@
             <span class="switch-slider" aria-hidden="true"></span>
           </span>
           <button type="button" class="btn-chip chip-mini m3u-check">Ellenőrzés</button>
+          <button type="button" class="btn-chip chip-mini m3u-refresh" title="A lista újratöltése a forrásból most">↻ Frissítés</button>
           <button type="button" class="btn-chip chip-mini m3u-remove" aria-label="Lista törlése">✕</button>
         </div>
         <p class="m3u-status"></p>`;
@@ -2978,6 +2979,7 @@
       urlInput.addEventListener('change', () => { if (urlInput.value.trim()) checkM3uRow(row); });
       enabledCb.addEventListener('change', onConfigChange);
       row.querySelector('.m3u-check').addEventListener('click', () => checkM3uRow(row));
+      row.querySelector('.m3u-refresh').addEventListener('click', () => checkM3uRow(row, 'refresh'));
       row.querySelector('.m3u-remove').addEventListener('click', () => { row.remove(); updateM3uAddBtn(); onConfigChange(); });
       wrap.appendChild(row);
       updateM3uAddBtn();
@@ -2998,16 +3000,27 @@
       el.classList.toggle('is-err', kind === 'err');
     }
 
-    async function checkM3uRow(row) {
+    function formatM3uTime(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      const pad = n => String(n).padStart(2, '0');
+      const sameDay = d.toDateString() === new Date().toDateString();
+      return (sameDay ? '' : `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}. `) + `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    // mode: 'check' = stored copy (downloads on first use), 'refresh' = download the list again now
+    async function checkM3uRow(row, mode = 'check') {
       const url = row.querySelector('.m3u-url').value.trim();
       if (!/^https?:\/\//i.test(url)) {
         setM3uStatus(row, 'Adj meg egy http(s) kezdetű M3U linket.', 'err');
         return;
       }
-      setM3uStatus(row, 'Lista ellenőrzése…', '');
+      setM3uStatus(row, mode === 'refresh' ? 'Lista újratöltése…' : 'Lista ellenőrzése…', '');
       try {
         const base = window.location.origin + privatePrefix;
-        const res = await fetch(`${base}/api/m3u/preview?url=${encodeURIComponent(url)}`);
+        const res = mode === 'refresh'
+          ? await fetch(`${base}/api/m3u/refresh?url=${encodeURIComponent(url)}`, { method: 'POST' })
+          : await fetch(`${base}/api/m3u/preview?url=${encodeURIComponent(url)}`);
         const data = await res.json();
         if (row.querySelector('.m3u-url').value.trim() !== url) return;
         if (!data.ok) {
@@ -3018,7 +3031,12 @@
         const sample = data.newChannels && data.newChannels.length
           ? ` (pl. ${data.newChannels.slice(0, 6).join(', ')}${data.newCount > 6 ? ', …' : ''})`
           : '';
-        setM3uStatus(row, `✅ ${data.total} csatorna · ${data.matched} azonos a beépítettel · ${data.newCount} új${sample}${groups}`, 'ok');
+        let when = data.fetchedAt ? ` · letöltve: ${formatM3uTime(data.fetchedAt)}` : '';
+        if (mode === 'refresh') {
+          when += data.changed ? ' · ✨ a lista megváltozott, a csatornák frissültek' : ' · nem változott';
+        }
+        if (data.lastError) when += ` · ⚠️ utolsó frissítés hibás (${data.lastError}), a korábbi változat él`;
+        setM3uStatus(row, `✅ ${data.total} csatorna · ${data.matched} azonos a beépítettel · ${data.newCount} új${sample}${groups}${when}`, 'ok');
       } catch (e) {
         setM3uStatus(row, '❌ A lista ellenőrzése nem sikerült.', 'err');
       }
