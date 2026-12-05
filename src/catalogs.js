@@ -695,6 +695,7 @@ function getHomeCatalogIdSet(configuredCatalogIds = null) {
  *    (configuredCatalogIds) also get a row on the home screen.
  */
 function getEnabledManifestCatalogs(configuredCatalogIds = null, options = {}) {
+  const liveExtraGenres = Array.isArray(options.liveExtraGenres) ? options.liveExtraGenres : [];
   const vodEnabled = options.vod !== false;
   const liveEnabled = options.live !== false;
   const home = getHomeCatalogIdSet(configuredCatalogIds);
@@ -704,7 +705,7 @@ function getEnabledManifestCatalogs(configuredCatalogIds = null, options = {}) {
     const liveDefs = CATALOG_DEFINITIONS.filter(def => def.category === 'livetv');
     result.push(discoverOnly(
       { type: 'tv', id: LIVE_TV_CATALOG_ID, name: LIVE_TV_CATALOG_NAME },
-      [ALL_GENRE_OPTION, ...liveDefs.map(def => getLiveGenreName(def.id))]
+      [...new Set([ALL_GENRE_OPTION, ...liveDefs.map(def => getLiveGenreName(def.id)), ...liveExtraGenres])]
     ));
     for (const def of liveDefs) {
       if (home.has(def.id)) result.push(homeRow({ type: 'tv', id: def.id, name: def.name }));
@@ -722,26 +723,10 @@ function getEnabledManifestCatalogs(configuredCatalogIds = null, options = {}) {
   return result;
 }
 
-/**
- * Resolves which live category ids a "hu-live-tv" catalog request covers.
- * @param {string} genre - selected genre name; empty or "Összes" = every category
- * @returns {string[]} live category ids
- */
-function resolveLiveTvCategories(genre) {
-  const allIds = ONLINESTREAM_CATEGORIES.map(c => c.id);
-  const g = String(genre || '').trim().toLowerCase();
-  if (!g || g === ALL_GENRE_OPTION.toLowerCase()) return allIds;
-  const match = ONLINESTREAM_CATEGORIES.find(c =>
-    c.id.toLowerCase() === g || (getLiveGenreName(c.id) || '').toLowerCase() === g
-  );
-  return match ? [match.id] : [];
-}
-
 module.exports = {
   CATALOG_DEFINITIONS,
   fetchCatalogItems,
   getEnabledManifestCatalogs,
-  resolveLiveTvCategories,
   LIVE_TV_CATALOG_ID,
   resolveImdbId,
   getWeeklyRotationSeed,

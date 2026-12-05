@@ -1,0 +1,585 @@
+/**
+ * Live TV channel set: the built-in channel list merged with the user's own M3U playlists.
+ *
+ * - M3U playlists are fetched server-side (http/https only, public hosts only, size + time limits)
+ *   and cached for an hour.
+ * - Every M3U entry is matched to a built-in channel by identical stream URL, then by tvg-id,
+ *   then by exact (normalised) name. A matched entry adds its URL as an extra source of that
+ *   channel; an unmatched entry becomes a new channel ("m3u-live-..." id).
+ * - The same stream URL is never listed twice for a channel.
+ */
+const dns = require('dns').promises;
+const net = require('net');
+const crypto = require('crypto');
+const { ONLINESTREAM_CATEGORIES, ALL_CHANNELS } = require('./scrapers/onlinestream');
+const { createBoundedCache } = require('./cache');
+
+const M3U_CACHE_TTL_MS = 60 * 60 * 1000;
+const M3U_ERROR_CACHE_TTL_MS = 2 * 60 * 1000;
+const M3U_MAX_BYTES = 2 * 1024 * 1024;
+const M3U_TIMEOUT_MS = 8000;
+const M3U_MAX_REDIRECTS = 3;
+const M3U_MAX_LISTS = 5;
+const M3U_MAX_ENTRIES = 3000;
+
+const CUSTOM_GENRE_FALLBACK = 'Saját lista';
+const M3U_ID_PREFIX = 'm3u-live-';
+
+// Built-in channels that are duplicates of another built-in channel: alias name -> canonical name
+const BUILTIN_DUPLICATES = {
+  'RTL Klub': 'RTL'
+};
+
+const M3U_CACHE = createBoundedCache({ maxEntries: 20, ttlMs: M3U_CACHE_TTL_MS });
+const CHANNEL_SET_CACHE = createBoundedCache({ maxEntries: 20, ttlMs: 10 * 60 * 1000 });
+
+// ---------------------------------------------------------------------------
+// Normalisation helpers
+// ---------------------------------------------------------------------------
+
+function normalizeStreamUrl(url) {
+  const raw = String(url || '').trim();
+  try {
+    const u = new URL(raw);
+    if ((u.protocol === 'http:' && u.port === '80') || (u.protocol === 'https:' && u.port === '443')) u.port = '';
+    u.hash = '';
+    return u.toString().replace(/\/$/, '').toLowerCase();
+  } catch (e) {
+    return raw.toLowerCase();
+  }
+}
+
+function normalizeChannelName(name) {
+  return String(name || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/\b(hd|fhd|uhd|sd|4k|hungary|magyar|hu|tv|televizio|channel|csatorna)\b/g, '')
+    .replace(/[^a-z0-9+]/g, '');
+}
+
+function normalizeTvgId(id) {
+  return String(id || '').trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+}
+
+function slugify(str) {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 48) || 'csatorna';
+}
+
+function shortHash(str) {
+  return crypto.createHash('sha1').update(String(str)).digest('hex').slice(0, 6);
+}
+
+function getLiveGenreName(categoryId) {
+  const cat = ONLINESTREAM_CATEGORIES.find(c => c.id === categoryId);
+  return cat ? cat.name.replace(/^.*?Élő TV:\s*/, '').trim() : null;
+}
+
+// ---------------------------------------------------------------------------
+// Built-in indexes (built once)
+// ---------------------------------------------------------------------------
+
+let builtinIndex = null;
+
+function getBuiltinIndex() {
+  if (builtinIndex) return builtinIndex;
+  const byName = new Map();
+  for (const ch of ALL_CHANNELS) byName.set(ch.name, ch);
+
+  // Canonical channel for every built-in channel (duplicates point to their canonical one)
+  const canonical = new Map();
+  const aliasesOf = new Map();
+  for (const ch of ALL_CHANNELS) {
+    const target = BUILTIN_DUPLICATES[ch.name] ? byName.get(BUILTIN_DUPLICATES[ch.name]) : null;
+    const canon = target || ch;
+    canonical.set(ch.id, canon);
+    if (canon !== ch) {
+      if (!aliasesOf.has(canon.id)) aliasesOf.set(canon.id, []);
+      aliasesOf.get(canon.id).push(ch);
+    }
+  }
+
+  const urlOwners = new Map();
+  const tvgOwners = new Map();
+  const nameOwners = new Map();
+  const addOwner = (map, key, ch) => {
+    if (!key) return;
+    if (!map.has(key)) map.set(key, new Set());
+    map.get(key).add(canonical.get(ch.id));
+  };
+
+  for (const ch of ALL_CHANNELS) {
+    addOwner(nameOwners, normalizeChannelName(ch.name), ch);
+    for (const s of ch.streams || []) {
+      for (const u of [s.url, s.onlineUrl]) {
+        if (!u) continue;
+        addOwner(urlOwners, normalizeStreamUrl(u), ch);
+        // GradeTV links carry the tvg-id style channel id: /api/s/RTL.hu%3A...
+        const m = String(u).match(/gradetv\.net(?::\d+)?\/api\/s\/([^/?%]+?)(?:%3A|:)/i);
+        if (m) addOwner(tvgOwners, normalizeTvgId(decodeURIComponent(m[1])), ch);
+      }
+    }
+  }
+
+  // Only unambiguous keys are usable for matching (a few built-in channels share a URL)
+  const unique = (map) => {
+    const out = new Map();
+    for (const [k, set] of map) if (set.size === 1) out.set(k, [...set][0]);
+    return out;
+  };
+
+  builtinIndex = {
+    canonical,
+    aliasesOf,
+    byUrl: unique(urlOwners),
+    byTvg: unique(tvgOwners),
+    byName: unique(nameOwners),
+    builtinUrlSet: new Set(urlOwners.keys())
+  };
+  return builtinIndex;
+}
+
+function matchBuiltin(entry) {
+  const idx = getBuiltinIndex();
+  const byUrl = idx.byUrl.get(normalizeStreamUrl(entry.url));
+  if (byUrl) return { channel: byUrl, by: 'url' };
+  const byTvg = entry.tvgId ? idx.byTvg.get(normalizeTvgId(entry.tvgId)) : null;
+  if (byTvg) return { channel: byTvg, by: 'tvg-id' };
+  const byName = idx.byName.get(normalizeChannelName(entry.name));
+  if (byName) return { channel: byName, by: 'név' };
+  return null;
+}
+
+// ---------------------------------------------------------------------------
+// M3U fetching (SSRF-safe) and parsing
+// ---------------------------------------------------------------------------
+
+function isPrivateAddress(ip) {
+  if (net.isIPv4(ip)) {
+    const [a, b] = ip.split('.').map(Number);
+    return a === 0 || a === 10 || a === 127 || (a === 169 && b === 254) ||
+      (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) ||
+      (a === 100 && b >= 64 && b <= 127) || a >= 224;
+  }
+  if (net.isIPv6(ip)) {
+    const v = ip.toLowerCase();
+    if (v.startsWith('::ffff:')) return isPrivateAddress(v.slice(7));
+    return v === '::' || v === '::1' || v.startsWith('fc') || v.startsWith('fd') || v.startsWith('fe80');
+  }
+  return true;
+}
+
+async function assertPublicUrl(rawUrl) {
+  let u;
+  try {
+    u = new URL(String(rawUrl || '').trim());
+  } catch (e) {
+    throw new Error('Érvénytelen link');
+  }
+  if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new Error('Csak http(s) link adható meg');
+  if (u.username || u.password) throw new Error('A link nem tartalmazhat jelszót');
+  const host = u.hostname.replace(/^\[|\]$/g, '');
+  if (!host || host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.local') || host.endsWith('.internal')) {
+    throw new Error('Belső hálózati cím nem engedélyezett');
+  }
+  const addrs = net.isIP(host) ? [{ address: host }] : await dns.lookup(host, { all: true }).catch(() => []);
+  if (addrs.length === 0) throw new Error('A szerver nem található');
+  if (addrs.some(a => isPrivateAddress(a.address))) throw new Error('Belső hálózati cím nem engedélyezett');
+  return u;
+}
+
+async function readLimitedText(res) {
+  const reader = res.body && res.body.getReader ? res.body.getReader() : null;
+  if (!reader) {
+    const text = await res.text();
+    if (text.length > M3U_MAX_BYTES) throw new Error('A lista túl nagy (max 2 MB)');
+    return text;
+  }
+  const chunks = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > M3U_MAX_BYTES) {
+      try { await reader.cancel(); } catch (e) {}
+      throw new Error('A lista túl nagy (max 2 MB)');
+    }
+    chunks.push(Buffer.from(value));
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
+
+async function downloadM3u(url) {
+  let current = url;
+  const deadline = AbortSignal.timeout(M3U_TIMEOUT_MS);
+  for (let hop = 0; hop <= M3U_MAX_REDIRECTS; hop++) {
+    const u = await assertPublicUrl(current);
+    const res = await fetch(u.toString(), {
+      redirect: 'manual',
+      signal: deadline,
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; MagyarStreamingPro/2.7; +M3U)' }
+    });
+    if (res.status >= 300 && res.status < 400 && res.headers.get('location')) {
+      current = new URL(res.headers.get('location'), u).toString();
+      continue;
+    }
+    if (!res.ok) throw new Error(`A lista nem tölthető le (HTTP ${res.status})`);
+    const text = await readLimitedText(res);
+    if (!/^﻿?\s*#EXTM3U/i.test(text)) throw new Error('Nem M3U lista (#EXTM3U hiányzik)');
+    return text;
+  }
+  throw new Error('Túl sok átirányítás');
+}
+
+function parseAttrs(str) {
+  const attrs = {};
+  const re = /([a-zA-Z0-9_-]+)="([^"]*)"/g;
+  let m;
+  while ((m = re.exec(str))) attrs[m[1].toLowerCase()] = m[2];
+  return attrs;
+}
+
+function parseM3u(text) {
+  const lines = String(text || '').split(/\r?\n/);
+  const entries = [];
+  let cur = null;
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    if (line.startsWith('#EXTINF')) {
+      const commaIdx = line.lastIndexOf(',');
+      const attrs = parseAttrs(commaIdx >= 0 ? line.slice(0, commaIdx) : line);
+      cur = {
+        name: (commaIdx >= 0 ? line.slice(commaIdx + 1) : '').trim() || attrs['tvg-name'] || '',
+        tvgId: attrs['tvg-id'] || '',
+        logo: attrs['tvg-logo'] || '',
+        group: (attrs['group-title'] || '').trim(),
+        headers: {}
+      };
+    } else if (line.startsWith('#EXTVLCOPT:') && cur) {
+      const opt = line.slice('#EXTVLCOPT:'.length);
+      const eq = opt.indexOf('=');
+      if (eq > 0) {
+        const key = opt.slice(0, eq).trim().toLowerCase();
+        const val = opt.slice(eq + 1).trim();
+        if (key === 'http-user-agent') cur.headers['User-Agent'] = val;
+        if (key === 'http-referrer' || key === 'http-referer') cur.headers['Referer'] = val;
+        if (key === 'http-origin') cur.headers['Origin'] = val;
+      }
+    } else if (!line.startsWith('#')) {
+      if (cur && /^https?:\/\//i.test(line) && cur.name) {
+        cur.url = line;
+        entries.push(cur);
+        if (entries.length >= M3U_MAX_ENTRIES) break;
+      }
+      cur = null;
+    }
+  }
+  return entries;
+}
+
+/**
+ * Fetches and parses an M3U playlist (cached). Throws with a Hungarian message on failure.
+ */
+async function loadM3uList(url) {
+  const key = String(url || '').trim();
+  const result = await M3U_CACHE.getOrLoad(
+    key,
+    async () => {
+      try {
+        const text = await downloadM3u(key);
+        return { ok: true, entries: parseM3u(text) };
+      } catch (err) {
+        const msg = err && err.name === 'TimeoutError' ? 'Időtúllépés a lista letöltésekor' : (err?.message || 'Ismeretlen hiba');
+        return { ok: false, error: msg };
+      }
+    },
+    {
+      ttlMs: (val) => (val?.ok ? M3U_CACHE_TTL_MS : M3U_ERROR_CACHE_TTL_MS),
+      shouldCache: (val) => Boolean(val)
+    }
+  );
+  if (!result.ok) throw new Error(result.error);
+  return result.entries;
+}
+
+// ---------------------------------------------------------------------------
+// Config helpers
+// ---------------------------------------------------------------------------
+
+/**
+ * Normalises config.m3u into [{ url, enabled }] (max 5, http/https only).
+ */
+function normalizeM3uConfig(value) {
+  if (!Array.isArray(value)) return [];
+  const out = [];
+  const seen = new Set();
+  for (const item of value) {
+    const url = String(typeof item === 'string' ? item : (item?.url || item?.u || '')).trim();
+    if (!/^https?:\/\//i.test(url) || url.length > 1000 || seen.has(url)) continue;
+    seen.add(url);
+    const enabled = typeof item === 'object' && item !== null
+      ? !(item.enabled === false || item.on === false || item.off === true)
+      : true;
+    out.push({ url, enabled });
+    if (out.length >= M3U_MAX_LISTS) break;
+  }
+  return out;
+}
+
+function getActiveM3uUrls(config = {}) {
+  return normalizeM3uConfig(config.m3u).filter(l => l.enabled).map(l => l.url);
+}
+
+function hasCustomLiveConfig(config = {}) {
+  return config.builtinLive === false || getActiveM3uUrls(config).length > 0;
+}
+
+/** Short cache key describing the live channel set of a config. */
+function getLiveConfigKey(config = {}) {
+  const urls = getActiveM3uUrls(config);
+  if (config.builtinLive !== false && urls.length === 0) return 'builtin';
+  return `${config.builtinLive === false ? 'nobuiltin' : 'builtin'}:${shortHash(urls.join('\n'))}`;
+}
+
+// ---------------------------------------------------------------------------
+// Channel set
+// ---------------------------------------------------------------------------
+
+/**
+ * Builds the merged live channel set for a config.
+ * @returns {Promise<{channels: object[], byId: Map, customGenres: string[], errors: object[]}>}
+ */
+async function buildLiveChannelSet(config = {}) {
+  const key = getLiveConfigKey(config);
+  return CHANNEL_SET_CACHE.getOrLoad(key, () => buildLiveChannelSetUncached(config), {
+    ttlMs: (val) => (val && val.errors.length === 0 ? 10 * 60 * 1000 : 60 * 1000)
+  });
+}
+
+async function buildLiveChannelSetUncached(config) {
+  const idx = getBuiltinIndex();
+  const builtinOn = config.builtinLive !== false;
+  const urls = getActiveM3uUrls(config);
+
+  const channels = [];
+  const byId = new Map();
+  const addChannel = (ch) => {
+    channels.push(ch);
+    byId.set(ch.id, ch);
+    return ch;
+  };
+
+  const builtinEntry = (b) => {
+    if (byId.has(b.id)) return byId.get(b.id);
+    return addChannel({
+      id: b.id,
+      name: b.name,
+      category: b.category,
+      genre: getLiveGenreName(b.category),
+      builtinId: b.id,
+      builtinAliases: (idx.aliasesOf.get(b.id) || []).map(a => a.id),
+      useBuiltinStreams: builtinOn,
+      description: b.description,
+      extraSources: []
+    });
+  };
+
+  if (builtinOn) {
+    for (const b of ALL_CHANNELS) {
+      if (idx.canonical.get(b.id) === b) builtinEntry(b);
+    }
+  }
+
+  const lists = await Promise.all(urls.map(async (url, listIdx) => {
+    try {
+      return { url, listIdx, entries: await loadM3uList(url) };
+    } catch (err) {
+      return { url, listIdx, entries: [], error: err.message };
+    }
+  }));
+
+  const errors = lists.filter(l => l.error).map(l => ({ url: l.url, error: l.error }));
+  const customByName = new Map();
+  const customGenres = [];
+
+  for (const list of lists) {
+    const listLabel = urls.length > 1 ? `Saját lista ${list.listIdx + 1}` : 'Saját lista';
+    for (const entry of list.entries) {
+      const source = { url: entry.url, headers: entry.headers, listLabel, entryName: entry.name };
+      const match = matchBuiltin(entry);
+      let ch;
+      if (match) {
+        ch = builtinEntry(match.channel);
+      } else {
+        const nameKey = normalizeChannelName(entry.name) || entry.url;
+        ch = customByName.get(nameKey);
+        if (!ch) {
+          const genre = entry.group || CUSTOM_GENRE_FALLBACK;
+          if (!customGenres.includes(genre)) customGenres.push(genre);
+          ch = addChannel({
+            id: `${M3U_ID_PREFIX}${slugify(entry.name)}-${shortHash(nameKey)}`,
+            name: entry.name.replace(/\s+(HD|FHD|SD)$/i, '').trim() || entry.name,
+            category: 'custom',
+            genre,
+            logo: /^https?:\/\//i.test(entry.logo) ? entry.logo : null,
+            description: `${entry.name} élő adása (${listLabel}).`,
+            useBuiltinStreams: false,
+            extraSources: []
+          });
+          customByName.set(nameKey, ch);
+        }
+      }
+      const norm = normalizeStreamUrl(entry.url);
+      const duplicate = ch.extraSources.some(s => normalizeStreamUrl(s.url) === norm) ||
+        (ch.useBuiltinStreams && idx.builtinUrlSet.has(norm) && builtinChannelHasUrl(ch, norm));
+      if (!duplicate) ch.extraSources.push(source);
+    }
+  }
+
+  // Built-in channels that are off and got no source from a list are dropped
+  const visible = channels.filter(ch => ch.useBuiltinStreams || ch.extraSources.length > 0);
+  const visibleById = new Map(visible.map(ch => [ch.id, ch]));
+  return { channels: visible, byId: visibleById, customGenres, errors };
+}
+
+function builtinChannelHasUrl(ch, normUrl) {
+  const ids = [ch.builtinId, ...(ch.builtinAliases || [])];
+  return ALL_CHANNELS.some(b => ids.includes(b.id) &&
+    (b.streams || []).some(s => normalizeStreamUrl(s.url) === normUrl || normalizeStreamUrl(s.onlineUrl) === normUrl));
+}
+
+/**
+ * Picks the channels of a live catalog request.
+ * @param {object} set - result of buildLiveChannelSet
+ * @param {string} catalogId - "hu-live-tv" or a category id ("hu-live-orszagos", ...)
+ * @param {string} genre - genre name for "hu-live-tv" ("Összes"/empty = all)
+ */
+function selectLiveChannels(set, catalogId, genre = '') {
+  let list = set.channels;
+  if (catalogId === 'hu-live-tv') {
+    const g = String(genre || '').trim().toLowerCase();
+    if (g && g !== 'összes') {
+      list = list.filter(ch => String(ch.genre || '').toLowerCase() === g || ch.category === g);
+    }
+  } else if (catalogId && catalogId.startsWith('hu-live-')) {
+    list = list.filter(ch => ch.category === catalogId);
+  }
+  return list;
+}
+
+/**
+ * Catalog/meta preview object for a channel of the set.
+ */
+function toLiveMetaPreview(ch, type, hostUrl) {
+  if (ch.category !== 'custom') {
+    const b = ALL_CHANNELS.find(x => x.id === ch.builtinId);
+    return {
+      id: ch.id,
+      name: ch.name,
+      type,
+      poster: `${hostUrl}/tv-posters/${b.channelId}.png`,
+      background: `${hostUrl}/tv-backgrounds/${b.channelId}.png`,
+      logo: `${hostUrl}/tv-logos/${b.channelId}.png`,
+      description: ch.description,
+      releaseInfo: b.releaseInfo || 'ÉLŐ • TV',
+      year: b.year || 'ÉLŐ • TV',
+      genres: ch.genre ? [ch.genre] : undefined,
+      posterShape: 'poster',
+      behaviorHints: { defaultVideoId: ch.id, isLive: true }
+    };
+  }
+  return {
+    id: ch.id,
+    name: ch.name,
+    type,
+    poster: ch.logo || undefined,
+    logo: ch.logo || undefined,
+    description: ch.description,
+    releaseInfo: 'ÉLŐ • TV',
+    year: 'ÉLŐ • TV',
+    genres: [ch.genre],
+    posterShape: 'square',
+    behaviorHints: { defaultVideoId: ch.id, isLive: true }
+  };
+}
+
+/**
+ * Stream objects for a channel's M3U sources, skipping URLs already in `existingStreams`.
+ */
+function buildM3uStreams(ch, existingStreams = [], buildHints = () => ({})) {
+  const seen = new Set(existingStreams.map(s => normalizeStreamUrl(s.url)));
+  const out = [];
+  for (const src of ch.extraSources || []) {
+    const norm = normalizeStreamUrl(src.url);
+    if (seen.has(norm)) continue;
+    seen.add(norm);
+    let host = '';
+    try { host = new URL(src.url).hostname; } catch (e) {}
+    const hints = { ...buildHints(src.url) };
+    // Only forward headers the stream really needs (Referer/Origin); a plain browser UA is not passed on
+    if (src.headers && (src.headers.Referer || src.headers.Origin)) {
+      hints.proxyHeaders = { request: { ...src.headers } };
+    }
+    out.push({
+      name: `📺 [HU] ${ch.name} — ${src.listLabel}`,
+      title: `📡 ${src.entryName || ch.name} • ${host}\nÉlő HLS adás (.m3u8) • ${src.listLabel}`,
+      url: src.url,
+      behaviorHints: hints
+    });
+  }
+  return out;
+}
+
+/**
+ * Summary used by the configurator's "Ellenőrzés" button.
+ */
+async function previewM3uList(url) {
+  const entries = await loadM3uList(url);
+  let matched = 0;
+  const matchedBy = { url: 0, 'tvg-id': 0, 'név': 0 };
+  const groups = new Set();
+  const newChannels = [];
+  for (const e of entries) {
+    const m = matchBuiltin(e);
+    if (m) {
+      matched++;
+      matchedBy[m.by]++;
+    } else {
+      newChannels.push(e.name);
+      if (e.group) groups.add(e.group);
+    }
+  }
+  return {
+    total: entries.length,
+    matched,
+    matchedBy,
+    newCount: newChannels.length,
+    newChannels: newChannels.slice(0, 40),
+    groups: [...groups]
+  };
+}
+
+module.exports = {
+  M3U_ID_PREFIX,
+  CUSTOM_GENRE_FALLBACK,
+  parseM3u,
+  loadM3uList,
+  normalizeM3uConfig,
+  getActiveM3uUrls,
+  hasCustomLiveConfig,
+  getLiveConfigKey,
+  buildLiveChannelSet,
+  selectLiveChannels,
+  toLiveMetaPreview,
+  buildM3uStreams,
+  previewM3uList,
+  normalizeStreamUrl
+};

@@ -425,11 +425,6 @@ async function searchCatalog(type, query, catalogId = null, extra = {}) {
     if (catalogId && (catalogId.startsWith('hu-live-') || catalogId === 'hu-live-tv' || catalogId === 'hu-live-tv-channel' || type === 'tv' || type === 'channel')) {
       const baseHost = (extra && extra.hostUrl) || process.env.HOST_URL || 'http://127.0.0.1:7000';
       let channels = getOnlineStreamChannels(catalogId === 'hu-live-tv' ? 'all' : catalogId, trimmedQuery, baseHost);
-      // "hu-live-tv" (type tv): limit to the categories picked by genre / enabled in the config
-      if (catalogId === 'hu-live-tv' && Array.isArray(extra?.liveCategories)) {
-        const allowed = new Set(extra.liveCategories);
-        channels = channels.filter(ch => allowed.has(ch.category));
-      }
       // The full list is returned at skip=0; later pages must not repeat it
       if (skipNum > 0) channels = channels.slice(skipNum);
       return channels.map(ch => ({
@@ -472,8 +467,7 @@ async function searchCatalog(type, query, catalogId = null, extra = {}) {
   };
 
   if (trimmedQuery) {
-    const liveKey = Array.isArray(extra?.liveCategories) ? `:${extra.liveCategories.join(',')}` : '';
-    const cacheKey = `${type || 'all'}:${catalogId || 'all'}:${trimmedQuery.toLowerCase()}:${skipNum}${liveKey}`;
+    const cacheKey = `${type || 'all'}:${catalogId || 'all'}:${trimmedQuery.toLowerCase()}:${skipNum}`;
     return CATALOG_SEARCH_CACHE.getOrLoad(
       cacheKey,
       runUncachedCatalog,

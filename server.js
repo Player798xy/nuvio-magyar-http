@@ -19,7 +19,16 @@ const {
 const { getOnlineStreamMeta } = require('./src/scrapers/onlinestream');
 const { generateTvPosterSvg, generateTvBackgroundSvg, generateTvLogoSvg } = require('./src/tv_graphics');
 const { searchCatalog, getMeta, HUNGARIAN_CLASSIC_SERIES_IDS } = require('./src/catalog');
-const { getWeeklyRotationSeed, resolveLiveTvCategories, LIVE_TV_CATALOG_ID } = require('./src/catalogs');
+const { getWeeklyRotationSeed } = require('./src/catalogs');
+const {
+  M3U_ID_PREFIX,
+  hasCustomLiveConfig,
+  getLiveConfigKey,
+  buildLiveChannelSet,
+  selectLiveChannels,
+  toLiveMetaPreview,
+  previewM3uList
+} = require('./src/livetv');
 const { getMediaMeta, getSeriesEpisodes } = require('./src/utils/meta');
 const { getLiveHlsStream, getRewrittenMasterPlaylist } = require('./src/scrapers/mediaklikk');
 const {
@@ -320,15 +329,41 @@ app.get('/manifest.json', (req, res) => {
   res.json(getManifest(config));
 });
 
+// Adds the genres of the user's own M3U playlists to the "Magyar TV" catalog
+async function addCustomLiveGenres(config) {
+  if (config.liveCatalogs === false || !hasCustomLiveConfig(config)) return;
+  try {
+    const set = await buildLiveChannelSet(config);
+    config.liveCustomGenres = set.customGenres;
+  } catch (e) {}
+}
+
 // 2. Configured Manifest Route (/:config/manifest.json)
-app.get('/:config/manifest.json', (req, res) => {
+app.get('/:config/manifest.json', async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Headers', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Cache-Control', 'public, max-age=21600, s-maxage=43200, stale-while-revalidate=86400');
   const config = parseConfig(req.params.config, req.query);
   config.hostUrl = getHostUrl(req);
+  const customLive = hasCustomLiveConfig(config);
+  res.setHeader('Cache-Control', customLive
+    ? 'public, max-age=1800, s-maxage=3600, stale-while-revalidate=86400'
+    : 'public, max-age=21600, s-maxage=43200, stale-while-revalidate=86400');
+  await addCustomLiveGenres(config);
   res.json(getManifest(config));
+});
+
+// M3U playlist check for the configurator (count, matched to built-in channels, new channels)
+app.get('/api/m3u/preview', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const url = String(req.query.url || '').trim();
+  if (!url) return res.status(400).json({ ok: false, error: 'Hiányzó link' });
+  try {
+    const summary = await previewM3uList(url);
+    res.json({ ok: true, ...summary });
+  } catch (err) {
+    res.json({ ok: false, error: err.message || 'Ismeretlen hiba' });
+  }
 });
 
 /**
@@ -429,16 +464,31 @@ async function handleCatalog(req, res) {
   const normSearch = String(searchQuery || '').trim().toLowerCase();
   const cacheHostKey = cdnBase ? `cdn:${cdnBase}` : `host:${hostUrl}`;
   const weekSeed = getWeeklyRotationSeed();
-  // "Magyar TV" (type tv) catalog: the genre picks one live category; "Összes" or none = all of them
-  const liveCategories = cleanId === LIVE_TV_CATALOG_ID ? resolveLiveTvCategories(genre) : undefined;
-  const liveKey = liveCategories ? `:live=${liveCategories.join(',')}` : '';
+  // Live TV catalogs ("Magyar TV" + category rows) come from the merged channel set
+  // (built-in channels unless switched off + the user's M3U playlists)
+  const isLiveCatalog = cleanId.startsWith('hu-live-');
+  const liveConfig = isLiveCatalog ? parseConfig(req.params.config, req.query) : null;
+  const liveKey = isLiveCatalog ? `:live=${getLiveConfigKey(liveConfig)}:g=${String(genre || '').toLowerCase()}` : '';
   const respCacheKey = `${type}:${cleanId}:${skip}:${normSearch}:w${weekSeed}:${cacheHostKey}${liveKey}`;
+
+  const loadLiveMetas = async () => {
+    const set = await buildLiveChannelSet(liveConfig);
+    let channels = selectLiveChannels(set, cleanId, genre);
+    if (normSearch) {
+      const q = normSearch.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      channels = channels.filter(ch => String(ch.name).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(q));
+    }
+    if (skip > 0) channels = channels.slice(skip);
+    return channels.map(ch => toLiveMetaPreview(ch, type, hostUrl));
+  };
 
   try {
     const entry = await CATALOG_RESPONSE_CACHE.getOrLoad(
       respCacheKey,
       async () => {
-        const rawMetas = await searchCatalog(type, searchQuery, cleanId, { skip, search: searchQuery, hostUrl, liveCategories });
+        const rawMetas = isLiveCatalog
+          ? await loadLiveMetas()
+          : await searchCatalog(type, searchQuery, cleanId, { skip, search: searchQuery, hostUrl });
         const metas = (rawMetas || [])
           .map(m => sanitizeMetaPreview(m, type))
           .filter(Boolean)
@@ -453,7 +503,9 @@ async function handleCatalog(req, res) {
         return { json, etag, cacheControl, count: metas.length };
       },
       {
-        ttlMs: (val) => (val?.count > 0 ? (normSearch ? CATALOG_SEARCH_CACHE_MS : CATALOG_BROWSE_CACHE_MS) : CATALOG_EMPTY_CACHE_MS),
+        ttlMs: (val) => (val?.count > 0
+          ? (isLiveCatalog && liveConfig && hasCustomLiveConfig(liveConfig) ? 10 * 60 * 1000 : (normSearch ? CATALOG_SEARCH_CACHE_MS : CATALOG_BROWSE_CACHE_MS))
+          : CATALOG_EMPTY_CACHE_MS),
         shouldCache: (val) => Boolean(val && typeof val.json === 'string')
       }
     );
@@ -498,6 +550,17 @@ async function handleMeta(req, res) {
   }
 
   try {
+    // Channels that only exist in the user's own M3U playlist
+    if (rawId.startsWith(M3U_ID_PREFIX)) {
+      const set = await buildLiveChannelSet(parseConfig(req.params.config, req.query));
+      const ch = set.byId.get(rawId);
+      res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=180, stale-while-revalidate=300');
+      if (!ch) return res.json({ meta: null });
+      const m = toLiveMetaPreview(ch, type === 'movie' ? 'movie' : 'tv', getHostUrl(req));
+      Object.keys(m).forEach(k => m[k] === undefined && delete m[k]);
+      return res.json({ meta: m });
+    }
+
     const metaObj = await getMeta(type, rawId, getHostUrl(req));
     if (metaObj) {
       const m = metaObj.meta ? { ...metaObj.meta } : { ...metaObj };
@@ -624,7 +687,7 @@ async function handleStream(req, res) {
       return copy;
     });
 
-    const isLive = type === 'tv' || type === 'channel' || cleanId.startsWith('onlinestream-live-') || cleanId.startsWith('mediaklikk-live-');
+    const isLive = type === 'tv' || type === 'channel' || cleanId.startsWith('onlinestream-live-') || cleanId.startsWith('mediaklikk-live-') || cleanId.startsWith(M3U_ID_PREFIX);
     res.locals.statStreamType = isLive ? 'stream_live' : 'stream_vod';
     if (isLive) {
       const tvMeta = getOnlineStreamMeta(cleanId, config.hostUrl);
