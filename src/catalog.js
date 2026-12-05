@@ -424,7 +424,15 @@ async function searchCatalog(type, query, catalogId = null, extra = {}) {
     // If Live TV catalog requested (either by catalog id or by type)
     if (catalogId && (catalogId.startsWith('hu-live-') || catalogId === 'hu-live-tv' || catalogId === 'hu-live-tv-channel' || type === 'tv' || type === 'channel')) {
       const baseHost = (extra && extra.hostUrl) || process.env.HOST_URL || 'http://127.0.0.1:7000';
-      return getOnlineStreamChannels(catalogId === 'hu-live-tv' ? 'all' : catalogId, trimmedQuery, baseHost).map(ch => ({
+      let channels = getOnlineStreamChannels(catalogId === 'hu-live-tv' ? 'all' : catalogId, trimmedQuery, baseHost);
+      // "hu-live-tv" (type tv): limit to the categories picked by genre / enabled in the config
+      if (catalogId === 'hu-live-tv' && Array.isArray(extra?.liveCategories)) {
+        const allowed = new Set(extra.liveCategories);
+        channels = channels.filter(ch => allowed.has(ch.category));
+      }
+      // The full list is returned at skip=0; later pages must not repeat it
+      if (skipNum > 0) channels = channels.slice(skipNum);
+      return channels.map(ch => ({
         id: ch.id,
         name: ch.name,
         type: type || 'movie',
@@ -464,7 +472,8 @@ async function searchCatalog(type, query, catalogId = null, extra = {}) {
   };
 
   if (trimmedQuery) {
-    const cacheKey = `${type || 'all'}:${catalogId || 'all'}:${trimmedQuery.toLowerCase()}:${skipNum}`;
+    const liveKey = Array.isArray(extra?.liveCategories) ? `:${extra.liveCategories.join(',')}` : '';
+    const cacheKey = `${type || 'all'}:${catalogId || 'all'}:${trimmedQuery.toLowerCase()}:${skipNum}${liveKey}`;
     return CATALOG_SEARCH_CACHE.getOrLoad(
       cacheKey,
       runUncachedCatalog,
@@ -750,7 +759,7 @@ async function getMeta(type, id, hostUrl = null) {
 async function fetchMetaUncached(type, id, baseHost) {
   // Handle Live TV channels (OnlineStream or MédiaKlikk) with live EPG details
   if (type === 'tv' || type === 'channel' || (id && (id.startsWith('onlinestream-live-') || id.startsWith('mediaklikk-live-')))) {
-    const onlineMeta = getOnlineStreamMeta(id, baseHost);
+    const onlineMeta = getOnlineStreamMeta(id, type === 'tv' ? 'tv' : 'movie', baseHost);
     let liveResult = onlineMeta;
 
     if (!liveResult) {

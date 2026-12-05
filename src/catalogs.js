@@ -641,27 +641,95 @@ function getEnabledManifestCatalogs(configuredCatalogIds = null) {
   if (Array.isArray(configuredCatalogIds)) {
     // An empty array is an explicit "no catalogs" selection
     const set = new Set(configuredCatalogIds.map(c => c.trim().toLowerCase()));
-    list = CATALOG_DEFINITIONS.filter(def => set.has(def.id.toLowerCase()));
+    const liveIds = new Set(getEnabledLiveCategoryIds(configuredCatalogIds));
+    list = CATALOG_DEFINITIONS.filter(def => set.has(def.id.toLowerCase()) || liveIds.has(def.id));
   } else {
     // Default enabled catalogs
     list = CATALOG_DEFINITIONS.filter(def => def.defaultEnabled);
   }
 
-  return list.map(c => ({
-    type: c.type,
-    id: c.id,
-    name: c.name,
+  const result = [];
+  const enabledLive = list.filter(c => c.category === 'livetv');
+  for (const c of list) {
+    if (c.category === 'livetv') {
+      // All enabled live categories collapse into one "tv" catalog; the categories become its genres
+      if (c === enabledLive[0]) result.push(buildLiveTvManifestCatalog(enabledLive));
+      continue;
+    }
+    result.push({
+      type: c.type,
+      id: c.id,
+      name: c.name,
+      extra: [
+        { name: 'search', isRequired: false },
+        { name: 'skip', isRequired: false }
+      ]
+    });
+  }
+  return result;
+}
+
+/**
+ * Live TV is exposed as a single catalog of type "tv" (its own section in Stremio/Nuvio Discover);
+ * the six live categories are offered as its genre filter.
+ */
+const LIVE_TV_CATALOG_ID = 'hu-live-tv';
+const LIVE_TV_CATALOG_NAME = '📺 Élő TV';
+
+function getLiveGenreName(categoryId) {
+  const cat = ONLINESTREAM_CATEGORIES.find(c => c.id === categoryId);
+  if (!cat) return null;
+  return cat.name.replace(/^.*?Élő TV:\s*/, '').trim();
+}
+
+function buildLiveTvManifestCatalog(enabledLiveDefs) {
+  return {
+    type: 'tv',
+    id: LIVE_TV_CATALOG_ID,
+    name: LIVE_TV_CATALOG_NAME,
+    genres: enabledLiveDefs.map(c => getLiveGenreName(c.id)),
     extra: [
+      { name: 'genre', isRequired: false, options: enabledLiveDefs.map(c => getLiveGenreName(c.id)) },
       { name: 'search', isRequired: false },
       { name: 'skip', isRequired: false }
-    ]
-  }));
+    ],
+    extraSupported: ['genre', 'search', 'skip']
+  };
+}
+
+/**
+ * Resolves which live category ids a "hu-live-tv" catalog request covers.
+ * @param {string} genre - selected genre name (optional)
+ * @param {string[]|null} configuredCatalogIds - the user's catalog selection (null = defaults)
+ * @returns {string[]} live category ids
+ */
+function resolveLiveTvCategories(genre, configuredCatalogIds = null) {
+  const enabled = getEnabledLiveCategoryIds(configuredCatalogIds);
+  const g = String(genre || '').trim().toLowerCase();
+  if (!g) return enabled;
+  const match = ONLINESTREAM_CATEGORIES.find(c =>
+    c.id.toLowerCase() === g || (getLiveGenreName(c.id) || '').toLowerCase() === g
+  );
+  return match && enabled.includes(match.id) ? [match.id] : [];
+}
+
+function getEnabledLiveCategoryIds(configuredCatalogIds = null) {
+  const liveDefs = CATALOG_DEFINITIONS.filter(c => c.category === 'livetv');
+  if (!Array.isArray(configuredCatalogIds)) {
+    return liveDefs.filter(c => c.defaultEnabled).map(c => c.id);
+  }
+  const set = new Set(configuredCatalogIds.map(c => String(c).trim().toLowerCase()));
+  // Old configs may only list the collapsed "hu-live-tv" id
+  if (set.has(LIVE_TV_CATALOG_ID)) return liveDefs.map(c => c.id);
+  return liveDefs.filter(c => set.has(c.id.toLowerCase())).map(c => c.id);
 }
 
 module.exports = {
   CATALOG_DEFINITIONS,
   fetchCatalogItems,
   getEnabledManifestCatalogs,
+  resolveLiveTvCategories,
+  LIVE_TV_CATALOG_ID,
   resolveImdbId,
   getWeeklyRotationSeed,
   rotateWeekly

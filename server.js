@@ -19,7 +19,7 @@ const {
 const { getOnlineStreamMeta } = require('./src/scrapers/onlinestream');
 const { generateTvPosterSvg, generateTvBackgroundSvg, generateTvLogoSvg } = require('./src/tv_graphics');
 const { searchCatalog, getMeta, HUNGARIAN_CLASSIC_SERIES_IDS } = require('./src/catalog');
-const { getWeeklyRotationSeed } = require('./src/catalogs');
+const { getWeeklyRotationSeed, resolveLiveTvCategories, LIVE_TV_CATALOG_ID } = require('./src/catalogs');
 const { getMediaMeta, getSeriesEpisodes } = require('./src/utils/meta');
 const { getLiveHlsStream, getRewrittenMasterPlaylist } = require('./src/scrapers/mediaklikk');
 const {
@@ -396,13 +396,21 @@ async function handleCatalog(req, res) {
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   const { type, id } = req.params;
   const cleanId = (id || '').replace(/\.json$/, '');
-  const extraStr = (req.params.extra || '').replace(/\.json$/, '');
+  // Read the extra segment from the raw URL: req.params is already decoded, so a "%26" inside a
+  // genre name (e.g. "Film & Sorozat") would otherwise split the value
+  let extraStr = '';
+  if (req.params.extra) {
+    const rawPath = String(req.originalUrl || req.url || '').split('?')[0];
+    extraStr = (rawPath.split('/').pop() || '').replace(/\.json$/, '');
+  }
 
   let searchQuery = req.query.search || '';
   let skip = parseInt(req.query.skip || '0', 10) || 0;
+  let genre = req.query.genre || '';
 
   if (extraStr) {
     const params = new URLSearchParams(extraStr);
+    if (params.has('genre')) genre = params.get('genre');
     if (params.has('search')) {
       searchQuery = params.get('search');
     } else if (extraStr.startsWith('search=')) {
@@ -421,13 +429,20 @@ async function handleCatalog(req, res) {
   const normSearch = String(searchQuery || '').trim().toLowerCase();
   const cacheHostKey = cdnBase ? `cdn:${cdnBase}` : `host:${hostUrl}`;
   const weekSeed = getWeeklyRotationSeed();
-  const respCacheKey = `${type}:${cleanId}:${skip}:${normSearch}:w${weekSeed}:${cacheHostKey}`;
+  // Live TV (type "tv") catalog: genre picks one live category; without it, every category enabled in the config
+  let liveCategories;
+  if (cleanId === LIVE_TV_CATALOG_ID) {
+    const config = parseConfig(req.params.config, req.query);
+    liveCategories = resolveLiveTvCategories(genre, config.catalogs);
+  }
+  const liveKey = liveCategories ? `:live=${liveCategories.join(',')}` : '';
+  const respCacheKey = `${type}:${cleanId}:${skip}:${normSearch}:w${weekSeed}:${cacheHostKey}${liveKey}`;
 
   try {
     const entry = await CATALOG_RESPONSE_CACHE.getOrLoad(
       respCacheKey,
       async () => {
-        const rawMetas = await searchCatalog(type, searchQuery, cleanId, { skip, search: searchQuery, hostUrl });
+        const rawMetas = await searchCatalog(type, searchQuery, cleanId, { skip, search: searchQuery, hostUrl, liveCategories });
         const metas = (rawMetas || [])
           .map(m => sanitizeMetaPreview(m, type))
           .filter(Boolean)
