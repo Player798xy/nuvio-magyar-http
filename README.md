@@ -1,10 +1,10 @@
-# 🇭🇺 Magyar HTTP Streams — Nuvio & Stremio Addon (`v2.7.0`)
+# 🇭🇺 Magyar HTTP Streams — Nuvio & Stremio Addon (`v2.8.0`)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FPlayer798xy%2Fnuvio-magyar-http)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FPlayer798xy%2Fnuvio-magyar-http&env=TMDB_API_KEY&envDescription=Ingyenes%20TMDB%20API%20kulcs%20a%20film%2Fsorozat%20katal%C3%B3gusokhoz&envLink=https%3A%2F%2Fwww.themoviedb.org%2Fsettings%2Fapi)
 [![Zero Proxy](https://img.shields.io/badge/Zero_Proxy-0_Bájt_Videó_Forgalom-brightgreen?style=for-the-badge)](#3-miért-zero-proxy-és-okos-vercel-edge-cache)
 [![Magyar Feliratok](https://img.shields.io/badge/Magyar_Feliratok-OpenSubtitles_HU-blue?style=for-the-badge)](#5-magyar-feliratok-és-webes-kapcsoló)
 [![Élő TV](https://img.shields.io/badge/Élő_TV-162_Adó_%2B_EPG-red?style=for-the-badge)](#4-élő-tv-162-magyar-csatorna--valós-idejű-epg)
-[![Katalógusok](https://img.shields.io/badge/Katalógusok-17_(11_VOD_%2B_6_Élő_TV)-orange?style=for-the-badge)](#7-katalógusok-poszter--forrás-garancia)
+[![Katalógusok](https://img.shields.io/badge/Katalógusok-Magyar_TV_%2B_11_VOD-orange?style=for-the-badge)](#7-katalógusok-felfedezés--kezdőképernyő)
 [![Licenc](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
 > ## ⛔ NYILVÁNOS SZERVER LEÁLLÍTVA / PUBLIC HOSTING DISCONTINUED
@@ -19,6 +19,16 @@ Közvetlen **Direct HTTP** magyar szinkronos és feliratos film-, sorozat-, mese
 - **Élő TV kompatibilitás:** Nuvio-ban teljesen működik (és PC-s Stremión is jó), Stremio Androidon jelenleg nem megy a sima HTTP / relatív `.ts` szegmensek miatt.
 
 ---
+
+## ✨ Újdonságok a `v2.8.0` kiadásban
+
+- **📺 Külön TV típus — „Magyar TV” katalógus:** Az élő adások már nem a *Filmek* alatt vannak. A Nuvio / Stremio Felfedezésben: **TV → Magyar TV → műfaj** (Összes, Országos & Kereskedelmi, Film & Sorozat, Ismeretterjesztő & Doksi, Sport, Zene & Életmód, Rajzfilm & Gyerek, Helyi & Városi TV-k).
+- **🎛️ Katalógus-kapcsolók:** A konfigurátorban külön **be/ki kapcsoló** van a *Film & Sorozat* és a *TV* katalógusokhoz. Bekapcsolt csoportnál minden katalógus megtalálható a Felfedezésben, a **bepipáltak pedig sávként a kezdőképernyőn** is megjelennek. Ha mindent kikapcsolsz, az addon egyetlen katalógust sem ad.
+- **📡 Saját M3U listák:** Legfeljebb 5 saját IPTV lista. Az azonos csatornák **egy csatornaként** jelennek meg (azonos link, `tvg-id` vagy név alapján), a lista linkje plusz forrásként kerül mellé — **ugyanaz a link sosem szerepel kétszer**. Lásd: [4b. Saját M3U listák](#-4b-saját-m3u-listák).
+- **🔗 Halott linkek kiszűrése:** A szerver félóránként ellenőrzi az élő linkeket. A nem működők eltűnnek, a működők **gyorsaság szerint** rendeződnek; a konfigurátor kiírja, hány link él egy listából.
+- **🗓️ Műsorújság a saját listából:** A lista `url-tvg` XMLTV műsorújsága tartalékként szolgál ott, ahol a `port.hu` nem ad műsort.
+- **🧹 Beépített lista:** Az „RTL Klub” duplikátum összevonva az RTL-lel.
+- **✅ Automata tesztek:** `npm test` (Node beépített tesztfuttatója, új függőség nélkül); a korábbi végpont-ellenőrzés: `npm run verify`.
 
 ## ✨ Újdonságok a `v2.7.0` kiadásban
 
@@ -35,8 +45,8 @@ Közvetlen **Direct HTTP** magyar szinkronos és feliratos film-, sorozat-, mese
 Mivel publikus szerver már nincs, **30 másodperc alatt csinálhatsz magadnak saját privát Vercelt** ingyenesen:
 
 1. Kattints ide:  
-   [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FPlayer798xy%2Fnuvio-magyar-http)
-2. Jelentkezz be a saját GitHub / Vercel fiókoddal, adj neki egy tetszőleges projektnevet, és nyomj a **Deploy** gombra.
+   [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FPlayer798xy%2Fnuvio-magyar-http&env=TMDB_API_KEY&envDescription=Ingyenes%20TMDB%20API%20kulcs%20a%20film%2Fsorozat%20katal%C3%B3gusokhoz&envLink=https%3A%2F%2Fwww.themoviedb.org%2Fsettings%2Fapi)
+2. Jelentkezz be a saját GitHub / Vercel fiókoddal, adj neki egy tetszőleges projektnevet, add meg a **`TMDB_API_KEY`** értékét (ingyenes kulcs: <https://www.themoviedb.org/settings/api>), és nyomj a **Deploy** gombra.
 3. Kész is! Megkapod a saját privát címedet (pl. `https://sajat-neved.vercel.app`):
    - **Konfigurátor:** `https://<sajat-domain>/configure`
    - **Manifest URL:** `https://<sajat-domain>/manifest.json`
@@ -94,6 +104,10 @@ A kiegészítő **162 ellenőrzött élő magyar televíziócsatornát** szolgá
   Nincs `120` perces időlimit és egyetlen bájt sem megy át a Vercelen.
 - **🎨 Egyedi HD Borítókép, Logó és Külső Lejátszó Listák (`/playlist.xspf`, `/playlist.m3u`):**  
   Minden adóhoz egyedi artwork tartozik, a weboldalon pedig VLC `.xspf` és Kodi/TiviMate `.m3u` lista is letölthető.
+- **📺 Megjelenés a Nuvio / Stremio appban:**  
+  Felfedezés → **TV → Magyar TV** → műfaj szerint (a 6 kategória a műfaj-választóban). A konfigurátorban bepipált kategóriák sávként a kezdőképernyőn is megjelennek.
+- **🔗 Linkellenőrzés:**  
+  A szerver félóránként végigpróbálja az élő linkeket: a nem működők kimaradnak a forrásokból, a működők válaszidő szerint rendeződnek (`⚡ Válaszidő: 28 ms`). A hivatalos MTVA adás mindig elöl marad, az ismert lassú tartalék szerver a végére kerül. Egy csatorna csak akkor rejtődik el, ha **minden** linkje halott. Ha a linkek nagy része halottnak tűnik (pl. a szerver hálózatáról nem érhetők el a magyar adások), a szerver nem rejt el semmit, csak rendez.
 
 ### 📋 Elérhető Élő Csatornák Kategóriánként (Összesen 162 Adó):
 - **🔴 Országos & Kereskedelmi (`28` adó):** RTL, TV2, M1, Duna, Super TV2, RTL Kettő, RTL Három, RTL Gold, RTL Otthon, ATV, ATV Spirit, Hír TV, Dikh TV, Viasat 3, Viasat 6, Prime, Izaura TV stb.
@@ -102,6 +116,20 @@ A kiegészítő **162 ellenőrzött élő magyar televíziócsatornát** szolgá
 - **⚽ Sport, Zene & Életmód (`20` adó):** M4 Sport, Sport 1, Sport 2, Spíler 1, Spíler 2, Arena4, Match 4, EuroSport 1, TV Paprika, Sláger TV, Muzsika TV, Zenebutik, Life TV, PVTV, Kincsem Park stb.
 - **🧸 Rajzfilm & Gyerek (`8` adó):** Disney Channel, Minimax, Nickelodeon, Nick Jr., Nicktoons, TV2 Kids, JimJam, Kölyökklub.
 - **📍 Helyi & Városi TV-k (`68` adó):** Debrecen TV, Fehérvár TV, Tisza TV, Szeged TV, Nyíregyházi TV, Kecskeméti TV, Eger TV, Szolnok TV, Gyöngyösi TV, Kapos TV stb. *(A konfigurátorban egy kattintással kikapcsolható a "Helyi nélkül" gombbal.)*
+
+### 📡 4b. Saját M3U listák
+
+A konfigurátor *03 Katalógusok → 📡 TV csatornaforrások* részében:
+
+- **Beépített csatornák (162 adó)** be/ki kapcsoló — kikapcsolva csak a saját listák csatornái maradnak.
+- **+ M3U lista hozzáadása** — legfeljebb **5** lista, mindegyik saját **névvel**, **be/ki kapcsolóval**, **„Sáv”** pipával és **Ellenőrzés / ↻ Frissítés** gombbal.
+  - **Név:** üresen hagyva GitHub / GitLab linknél a **repó neve** (pl. `…/SilverHalo56942/huntv/…` → `huntv`), máskor a fájl neve. A név jelenik meg a forrásoknál (`📺 [HU] RTL — huntv`), és ez a lista új csatornáinak műfaja is (ha a lista nem ad `group-title` csoportokat).
+  - **Sáv:** bepipálva a lista *új* csatornái külön sávként (`📺 <lista neve>`) a kezdőképernyőn.
+  - **Ellenőrzés:** csatornaszám, hány azonos a beépítettel, hány új, hány link működik, és betöltődött-e a lista műsorújsága.
+- **Párosítás:** egy listabeli csatorna akkor azonos egy beépítettel, ha (1) ugyanaz a stream link, (2) ugyanaz a `tvg-id`, vagy (3) pontosan ugyanaz a név (a `HD/SD` végződés nélkül). Laza hasonlóságot nem fogad el, így pl. az *Eurosport 2* nem olvad össze az *EuroSport1*-gyel.
+- **Frissítés:** a lista óránként a háttérben frissül (`M3U_REFRESH_MINUTES`), kézzel a ↻ gombbal azonnal. Ha a letöltés nem sikerül, a korábbi változat marad érvényben.
+- **Műsorújság:** a lista fejlécében megadott XMLTV (`#EXTM3U url-tvg="…"`, gzip is) 6 óránként frissül, és ott ad műsort, ahol a `port.hu` nem.
+- **Biztonság:** a szerver csak `http(s)` linket tölt le, belső hálózati címet nem (átirányításnál sem), max. 2 MB-os listát 8 mp alatt. Saját hálózati listához (pl. NAS) Self-Hoston: `M3U_ALLOW_PRIVATE_HOSTS=1`.
 
 ---
 
@@ -122,9 +150,12 @@ A közösségi videómegosztóknál (`Videa`, `Indavideo`, `Videakid`) **3 lépc
 
 ---
 
-## 🔄 7. Katalógusok (Poszter + Forrás Garancia)
+## 🔄 7. Katalógusok (Felfedezés & Kezdőképernyő)
 
-Összesen **17 alapértelmezett katalógus** (**6 Élő TV** + **11 Film & Sorozat** — többek között *MédiaKlikk Klasszikusok*, *Heti Trendi Filmek/Sorozatok*, *Friss Mozifilmek*, *Magyar Filmek/Sorozatok*, *Netflix HU*, *Max / HBO*, *Disney+ HU*, *SkyShowtime*, *Prime Video*), ISO naptári heti rotációval és garantált HD poszterekkel.
+- **Film & Sorozat (11 katalógus):** *MédiaKlikk Klasszikusok*, *Heti Trendi Filmek/Sorozatok*, *Friss Mozifilmek*, *Magyar Filmek/Sorozatok*, *Legjobbra értékelt filmek*, *Netflix HU*, *Max / HBO*, *Disney+ HU*, *SkyShowtime*, *Apple TV+*, *Prime Video* — ISO naptári heti rotációval és garantált HD poszterekkel.
+- **TV:** a **Magyar TV** katalógus (csak Felfedezés, műfajokkal) + a bepipált élő TV kategóriák és saját listák sávjai.
+- **Két kapcsoló a konfigurátorban:** *Film & Sorozat katalógusok* és *TV katalógus*. Kikapcsolt csoportból egy katalógus sem kerül az addonba (config: `vodCatalogs` / `liveCatalogs`).
+- **Felfedezés vs. kezdőképernyő:** bekapcsolt csoportnál minden katalógus megtalálható a Felfedezésben; a kezdőképernyőn csak a **bepipáltak** kapnak sávot. (A nem bepipáltak kötelező műfaj-szűrővel kerülnek a manifestbe — ezeket a Stremio / Nuvio nem teszi ki a kezdőképernyőre.)
 
 ---
 
@@ -138,7 +169,8 @@ Ha szeretnéd, hogy a **HDMozi**, **DMDAMedia**, **OnlineFilmek (VOE)**, **Soroz
 ```bash
 curl -O https://raw.githubusercontent.com/Player798xy/nuvio-magyar-http/main/docker-compose.yml
 ```
-2. Indítás:
+2. Írd be a saját **`TMDB_API_KEY`** kulcsodat a fájlba (ingyenes: <https://www.themoviedb.org/settings/api>).
+3. Indítás:
 ```bash
 # Normál indítás (ha már van Watchtowered vagy kézzel frissítesz):
 docker compose up -d
@@ -148,9 +180,25 @@ docker compose --profile auto-update up -d
 ```
 Kézi frissítés bármikor Watchtower nélkül: `docker compose pull && docker compose up -d`
 
+**Környezeti változók (opcionális)** — a [`docker-compose.yml`](docker-compose.yml)-ben kikommentelt példaként is megtalálod őket:
+
+| Változó | Alapérték | Mire jó |
+| :--- | :--- | :--- |
+| `TMDB_API_KEY` | – | **Kötelező** a TMDB-alapú film/sorozat katalógusokhoz, kereséshez és adatlapokhoz. Ingyenes kulcs: <https://www.themoviedb.org/settings/api>. Nélküle az élő TV és a források működnek, a TMDB-s katalógusok üresek. |
+| `PORT` | `7000` | A szerver portja. |
+| `HOST_URL` | – | Nyilvános cím, ha a szerver nem tudja kitalálni (pl. reverse proxy mögött). |
+| `ACCESS_KEY` | – | Privát mód: minden végpont csak a `/p/<ACCESS_KEY>/` előtaggal érhető el. |
+| `STATS_KEY` | – | Védett `/api/stats` statisztika oldal kulcsa. |
+| `NETMOZI_REMOTE` | ki | Csak felhős VPS-en kapcsold be (otthoni IP-n maradjon kikapcsolva). |
+| `M3U_REFRESH_MINUTES` | `60` | Saját M3U listák automatikus frissítése (perc, min. 5). |
+| `M3U_ALLOW_PRIVATE_HOSTS` | ki | `1`: saját M3U lista / műsorújság helyi hálózatról is (pl. NAS). |
+| `LIVE_CHECK` | be | `0`: kikapcsolja az élő linkek ellenőrzését (nincs elrejtés és rendezés). |
+| `LIVE_CHECK_MINUTES` | `30` | Az élő linkek ellenőrzésének gyakorisága (perc, min. 5). |
+
 Vagy egyetlen `docker run` paranccsal:
 ```bash
 docker run -d --name nuvio-magyar-http -p 7000:7000 \
+  -e TMDB_API_KEY=<a-te-kulcsod> \
   --label com.centurylinklabs.watchtower.enable=true \
   --restart unless-stopped \
   ghcr.io/player798xy/nuvio-magyar-http:latest
@@ -161,9 +209,9 @@ docker run -d --name nuvio-magyar-http -p 7000:7000 \
 git clone https://github.com/Player798xy/nuvio-magyar-http.git
 cd nuvio-magyar-http
 npm install
-npm start
+TMDB_API_KEY=<a-te-kulcsod> npm start
 ```
-Az addon elérhető lesz a `http://127.0.0.1:7000/manifest.json` (valamint a helyi hálózati IP-címeden) keresztül, ellenőrzéshez pedig futtatható az `npm test` (`scripts/verify.js`).
+Az addon elérhető lesz a `http://127.0.0.1:7000/manifest.json` (valamint a helyi hálózati IP-címeden) keresztül. Ellenőrzéshez: `npm test` (automata tesztek, hálózat nélkül) és `npm run verify` (végpont-ellenőrzés élő forrásokkal, `scripts/verify.js`).
 
 ### C) Android telefon / TV Box (Termux)
 ```bash
@@ -191,9 +239,14 @@ A projekt szabadon klónozható és telepíthető bármilyen saját Vercel, Rend
 - [`src/epg.js`](src/epg.js) — Valós idejű `port.hu` műsorújság (EPG) feloldó és memória-cache.
 - [`src/catalogs.js`](src/catalogs.js) & [`src/catalog.js`](src/catalog.js) — Heti rotációs VOD katalógusok, MédiaKlikk Klasszikusok és EPG-dúsított Live TV metaadatok.
 - [`src/scrapers/onlinestream.js`](src/scrapers/onlinestream.js) — 162 ellenőrzött élő magyar TV csatorna kezelője közvetlen EU CDN és tartalék-szűréssel.
+- [`src/livetv.js`](src/livetv.js) — Saját M3U listák letöltése, feldolgozása és párosítása a beépített csatornákkal; az összevont csatornalista (katalógus, adatlap, források).
+- [`src/livecheck.js`](src/livecheck.js) — Élő linkek ellenőrzése, halott linkek kiszűrése, gyorsaság szerinti rendezés.
+- [`src/xmltv.js`](src/xmltv.js) — Saját listák XMLTV műsorújsága (`url-tvg`), darabonkénti (stream) feldolgozással.
+- [`src/netguard.js`](src/netguard.js) — Védelem a felhasználó által megadott linkek letöltésénél (csak nyilvános `http(s)` címek, korlátozott méret).
 - [`src/scrapers/`](src/scrapers/) — A 13 magyar forrás-modul (`videa.js`, `jobbmintatv.js`, `filmezek.js`, `filmvilag.js`, `mesefilm.js`, `videakid.js`, `indavideo.js`, `mediaklikk.js`, `netmozi.js`, `onlinefilmek.js`, `sorozatok_net.js`, `hdmozi.js`, `dmdamedia.js`).
 - [`public/index.html`](public/index.html) — Mobilbarát webes konfigurátor, felirat-kapcsoló és élő stream tesztelő.
-- [`scripts/verify.js`](scripts/verify.js) — Automatizált végpont-, EPG-, felirat-, Zero-Proxy és VOD ellenőrző tesztscript (`npm test`).
+- [`tests/`](tests/) — Automata tesztek (`npm test`): M3U feldolgozás, párosítás, összevonás, linkellenőrzés, műsorújság, katalógusok.
+- [`scripts/verify.js`](scripts/verify.js) — Végpont-, EPG-, felirat-, Zero-Proxy és VOD ellenőrző script élő forrásokkal (`npm run verify`).
 - [`vercel.json`](vercel.json) — Európai (`fra1` Frankfurt) Serverless routing és statikus cache szabályok.
 
 ---

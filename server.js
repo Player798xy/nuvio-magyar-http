@@ -20,7 +20,23 @@ const { getOnlineStreamMeta } = require('./src/scrapers/onlinestream');
 const { generateTvPosterSvg, generateTvBackgroundSvg, generateTvLogoSvg } = require('./src/tv_graphics');
 const { searchCatalog, getMeta, HUNGARIAN_CLASSIC_SERIES_IDS } = require('./src/catalog');
 const { getWeeklyRotationSeed } = require('./src/catalogs');
-const { getMediaMeta, getSeriesEpisodes } = require('./src/utils/meta');
+const {
+  M3U_ID_PREFIX,
+  hasCustomLiveConfig,
+  getLiveConfigKey,
+  buildLiveChannelSet,
+  selectLiveChannels,
+  toLiveMetaPreview,
+  previewM3uList,
+  forceRefreshM3uList,
+  getM3uListStatus,
+  getLiveCheckItems,
+  getLiveChannelEpg
+} = require('./src/livetv');
+const { formatEpgMetaText } = require('./src/epg');
+const { startSweep: startLiveLinkSweep, getHealthVersion } = require('./src/livecheck');
+const { hasTmdbKey, warnIfTmdbKeyMissing } = require('./src/config');
+const { getSeriesEpisodes } = require('./src/utils/meta');
 const { getLiveHlsStream, getRewrittenMasterPlaylist } = require('./src/scrapers/mediaklikk');
 const {
   recordRequestMetric,
@@ -136,7 +152,7 @@ app.use((req, res, next) => {
       return res.json({
         status: 'discontinued',
         publicHosting: false,
-        version: pkg.version || '2.7.0',
+        version: pkg.version || '2.8.0',
         github: GITHUB_REPO_URL,
         timestamp: new Date().toISOString()
       });
@@ -145,7 +161,7 @@ app.use((req, res, next) => {
     if (req.path === '/manifest.json' || req.path.endsWith('/manifest.json')) {
       return res.json({
         id: 'hu.nuvio.magyar.streams',
-        version: pkg.version || '2.7.0',
+        version: pkg.version || '2.8.0',
         name: 'Magyar Streaming Pro [Nyilvános szerver leállítva]',
         description: `A publikus hosztolás megszűnt. Nyiss saját ingyenes Vercel vagy Docker példányt: ${GITHUB_REPO_URL}`,
         logo: `${GITHUB_REPO_URL}/raw/main/public/logo.png`,
@@ -320,15 +336,56 @@ app.get('/manifest.json', (req, res) => {
   res.json(getManifest(config));
 });
 
+// Adds the genres of the user's own M3U playlists to the "Magyar TV" catalog
+async function addCustomLiveGenres(config) {
+  if (config.liveCatalogs === false || !hasCustomLiveConfig(config)) return;
+  try {
+    const set = await buildLiveChannelSet(config);
+    config.liveCustomGenres = set.customGenres;
+  } catch (e) {}
+}
+
 // 2. Configured Manifest Route (/:config/manifest.json)
-app.get('/:config/manifest.json', (req, res) => {
+app.get('/:config/manifest.json', async (req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Headers', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Cache-Control', 'public, max-age=21600, s-maxage=43200, stale-while-revalidate=86400');
   const config = parseConfig(req.params.config, req.query);
   config.hostUrl = getHostUrl(req);
+  const customLive = hasCustomLiveConfig(config);
+  res.setHeader('Cache-Control', customLive
+    ? 'public, max-age=1800, s-maxage=3600, stale-while-revalidate=86400'
+    : 'public, max-age=21600, s-maxage=43200, stale-while-revalidate=86400');
+  await addCustomLiveGenres(config);
   res.json(getManifest(config));
+});
+
+// M3U playlist check for the configurator (count, matched to built-in channels, new channels)
+app.get('/api/m3u/preview', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const url = String(req.query.url || '').trim();
+  if (!url) return res.status(400).json({ ok: false, error: 'Hiányzó link' });
+  try {
+    const summary = await previewM3uList(url);
+    res.json({ ok: true, ...summary, ...getM3uListStatus(url) });
+  } catch (err) {
+    res.json({ ok: false, error: err.message || 'Ismeretlen hiba', ...getM3uListStatus(url) });
+  }
+});
+
+// Manual playlist refresh from the configurator: re-downloads the list now
+// (a download younger than 20 s is reused) and invalidates the live caches if it changed
+app.post('/api/m3u/refresh', async (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
+  const url = String(req.query.url || '').trim();
+  if (!url) return res.status(400).json({ ok: false, error: 'Hiányzó link' });
+  try {
+    const result = await forceRefreshM3uList(url);
+    const summary = await previewM3uList(url);
+    res.json({ ok: true, ...summary, ...result });
+  } catch (err) {
+    res.json({ ok: false, error: err.message || 'Ismeretlen hiba', ...getM3uListStatus(url) });
+  }
 });
 
 /**
@@ -396,13 +453,21 @@ async function handleCatalog(req, res) {
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   const { type, id } = req.params;
   const cleanId = (id || '').replace(/\.json$/, '');
-  const extraStr = (req.params.extra || '').replace(/\.json$/, '');
+  // Read the extra segment from the raw URL: req.params is already decoded, so a "%26" inside a
+  // genre name (e.g. "Film & Sorozat") would otherwise split the value
+  let extraStr = '';
+  if (req.params.extra) {
+    const rawPath = String(req.originalUrl || req.url || '').split('?')[0];
+    extraStr = (rawPath.split('/').pop() || '').replace(/\.json$/, '');
+  }
 
   let searchQuery = req.query.search || '';
   let skip = parseInt(req.query.skip || '0', 10) || 0;
+  let genre = req.query.genre || '';
 
   if (extraStr) {
     const params = new URLSearchParams(extraStr);
+    if (params.has('genre')) genre = params.get('genre');
     if (params.has('search')) {
       searchQuery = params.get('search');
     } else if (extraStr.startsWith('search=')) {
@@ -421,28 +486,54 @@ async function handleCatalog(req, res) {
   const normSearch = String(searchQuery || '').trim().toLowerCase();
   const cacheHostKey = cdnBase ? `cdn:${cdnBase}` : `host:${hostUrl}`;
   const weekSeed = getWeeklyRotationSeed();
-  const respCacheKey = `${type}:${cleanId}:${skip}:${normSearch}:w${weekSeed}:${cacheHostKey}`;
+  // Live TV catalogs ("Magyar TV" + category rows) come from the merged channel set
+  // (built-in channels unless switched off + the user's M3U playlists)
+  const isLiveCatalog = cleanId.startsWith('hu-live-');
+  const liveConfig = isLiveCatalog ? parseConfig(req.params.config, req.query) : null;
+  const liveKey = isLiveCatalog ? `:live=${getLiveConfigKey(liveConfig)}:g=${String(genre || '').toLowerCase()}:h${getHealthVersion()}` : '';
+  const respCacheKey = `${type}:${cleanId}:${skip}:${normSearch}:w${weekSeed}:${cacheHostKey}${liveKey}`;
+
+  const loadLiveMetas = async () => {
+    const set = await buildLiveChannelSet(liveConfig);
+    let channels = selectLiveChannels(set, cleanId, genre);
+    if (normSearch) {
+      const q = normSearch.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      channels = channels.filter(ch => String(ch.name).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(q));
+    }
+    if (skip > 0) channels = channels.slice(skip);
+    return channels.map(ch => toLiveMetaPreview(ch, type, hostUrl));
+  };
 
   try {
     const entry = await CATALOG_RESPONSE_CACHE.getOrLoad(
       respCacheKey,
       async () => {
-        const rawMetas = await searchCatalog(type, searchQuery, cleanId, { skip, search: searchQuery, hostUrl });
+        const rawMetas = isLiveCatalog
+          ? await loadLiveMetas()
+          : await searchCatalog(type, searchQuery, cleanId, { skip, search: searchQuery, hostUrl });
         const metas = (rawMetas || [])
           .map(m => sanitizeMetaPreview(m, type))
           .filter(Boolean)
           .map(m => rewriteMetaMediaUrls(m, cdnBase));
         const json = JSON.stringify({ metas });
         const etag = `W/"${crypto.createHash('sha1').update(json).digest('hex').slice(0, 16)}"`;
+        // Catalogs built from the user's own playlists must follow list updates quickly
+        const customLiveCatalog = isLiveCatalog && liveConfig && hasCustomLiveConfig(liveConfig);
         const cacheControl = metas.length === 0
           ? 'public, max-age=120, s-maxage=300'
-          : (normSearch
+          : customLiveCatalog
+            ? 'public, max-age=600, s-maxage=600, stale-while-revalidate=3600'
+            : isLiveCatalog
+              ? 'public, max-age=1800, s-maxage=1800, stale-while-revalidate=3600'
+            : (normSearch
               ? 'public, max-age=1800, s-maxage=7200, stale-while-revalidate=86400'
               : 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800');
         return { json, etag, cacheControl, count: metas.length };
       },
       {
-        ttlMs: (val) => (val?.count > 0 ? (normSearch ? CATALOG_SEARCH_CACHE_MS : CATALOG_BROWSE_CACHE_MS) : CATALOG_EMPTY_CACHE_MS),
+        ttlMs: (val) => (val?.count > 0
+          ? (isLiveCatalog && liveConfig && hasCustomLiveConfig(liveConfig) ? 10 * 60 * 1000 : (normSearch ? CATALOG_SEARCH_CACHE_MS : CATALOG_BROWSE_CACHE_MS))
+          : CATALOG_EMPTY_CACHE_MS),
         shouldCache: (val) => Boolean(val && typeof val.json === 'string')
       }
     );
@@ -487,6 +578,20 @@ async function handleMeta(req, res) {
   }
 
   try {
+    // Channels that only exist in the user's own M3U playlist
+    if (rawId.startsWith(M3U_ID_PREFIX)) {
+      const set = await buildLiveChannelSet(parseConfig(req.params.config, req.query));
+      const ch = set.byId.get(rawId);
+      res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=180, stale-while-revalidate=300');
+      if (!ch) return res.json({ meta: null });
+      const m = toLiveMetaPreview(ch, type === 'movie' ? 'movie' : 'tv', getHostUrl(req));
+      const epg = await getLiveChannelEpg(ch, ch.name, ch.id).catch(() => null);
+      const epgText = formatEpgMetaText(epg);
+      if (epgText) m.description = `${epgText}\n\n${m.description || ''}`.trim();
+      Object.keys(m).forEach(k => m[k] === undefined && delete m[k]);
+      return res.json({ meta: m });
+    }
+
     const metaObj = await getMeta(type, rawId, getHostUrl(req));
     if (metaObj) {
       const m = metaObj.meta ? { ...metaObj.meta } : { ...metaObj };
@@ -593,7 +698,7 @@ async function handleStream(req, res) {
     res.setHeader('Access-Control-Allow-Headers', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
     const { config: configParam, type, prefix } = req.params;
-    let rawId = prefix ? `${prefix}/${req.params.id || ''}` : (req.params.id || '');
+    const rawId = prefix ? `${prefix}/${req.params.id || ''}` : (req.params.id || '');
     let cleanId = rawId.replace(/\.json$/, '');
     try {
       cleanId = decodeURIComponent(cleanId);
@@ -613,7 +718,7 @@ async function handleStream(req, res) {
       return copy;
     });
 
-    const isLive = type === 'tv' || type === 'channel' || cleanId.startsWith('onlinestream-live-') || cleanId.startsWith('mediaklikk-live-');
+    const isLive = type === 'tv' || type === 'channel' || cleanId.startsWith('onlinestream-live-') || cleanId.startsWith('mediaklikk-live-') || cleanId.startsWith(M3U_ID_PREFIX);
     res.locals.statStreamType = isLive ? 'stream_live' : 'stream_vod';
     if (isLive) {
       const tvMeta = getOnlineStreamMeta(cleanId, config.hostUrl);
@@ -1317,9 +1422,11 @@ app.post('/api/stats/import', express.json({ limit: '512kb' }), (req, res) => {
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
-    version: pkg.version || '2.7.0',
+    version: pkg.version || '2.8.0',
     uptime: process.uptime(),
-    timestamp: new Date().toISOString()
+    timestamp: new Date().toISOString(),
+    // false: TMDB_API_KEY is not set, TMDB-based catalogs/search/metadata are off
+    tmdb: hasTmdbKey()
   });
 });
 
@@ -1359,6 +1466,9 @@ if (require.main === module) {
     console.log(`📋 Manifest URL: http://localhost:${PORT}/manifest.json`);
     console.log(`⚙️ Configurator: http://localhost:${PORT}/configure`);
     console.log(`======================================================\n`);
+    // Periodic live link health sweep (built-in channels + playlists in use)
+    startLiveLinkSweep(getLiveCheckItems);
+    warnIfTmdbKeyMissing();
   });
 
   const shutdown = (signal) => {

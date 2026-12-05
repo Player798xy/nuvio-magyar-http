@@ -7,7 +7,6 @@ const {
   extractVideaStreams,
   extractVideaFCodeStreams,
   isTitleMatch,
-  isValidRuntime,
   checkPageMetadata
 } = require('./videa');
 

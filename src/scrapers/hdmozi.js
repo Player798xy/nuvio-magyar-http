@@ -29,7 +29,7 @@ function normalize(s) {
 
 function createHdmoziUrl(mediaInfo, season = null, episode = null) {
   try {
-    let urlTitle = (mediaInfo.title || '')
+    const urlTitle = (mediaInfo.title || '')
       .toLowerCase()
       .replace(/[áàâäã]/g, 'a')
       .replace(/[éèêë]/g, 'e')
@@ -37,9 +37,9 @@ function createHdmoziUrl(mediaInfo, season = null, episode = null) {
       .replace(/[óòôöőõ]/g, 'o')
       .replace(/[úùûüűũ]/g, 'u')
       .replace(/[ýÿ]/g, 'y')
-      .replace(/[\/\:\.\,\;\!\?\(\)\[\]]/g, '-')
-      .replace(/[^a-z0-9\s\-]/g, '')
-      .replace(/[\s\-]+/g, '-')
+      .replace(/[/:.,;!?()[\]]/g, '-')
+      .replace(/[^a-z0-9\s-]/g, '')
+      .replace(/[\s-]+/g, '-')
       .replace(/^-+|-+$/g, '');
 
     if (!urlTitle) return null;
@@ -264,7 +264,7 @@ async function extractRpmIdFromHdmozi(hdmoziUrl, meta = null) {
 
     if (!response.ok) {
       // If episode was 404, try stripping year suffix
-      const m = hdmoziUrl.match(/\/episodes\/([^\/]+)-(\d+)x(\d+)\/?$/);
+      const m = hdmoziUrl.match(/\/episodes\/([^/]+)-(\d+)x(\d+)\/?$/);
       if (response.status === 404 && m) {
         const seriesSlug = m[1];
         const season = m[2];

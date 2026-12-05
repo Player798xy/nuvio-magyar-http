@@ -4,11 +4,11 @@
  * Guarantees 100% valid posters, playable Hungarian sources, and automatic weekly rotation on Vercel & Self-Host.
  */
 
-const { LIVE_CHANNELS, VERIFIED_MEDIAKLIKK_CLASSICS } = require('./scrapers/mediaklikk');
+const { VERIFIED_MEDIAKLIKK_CLASSICS } = require('./scrapers/mediaklikk');
 const { ONLINESTREAM_CATEGORIES, getOnlineStreamChannels } = require('./scrapers/onlinestream');
 const { createBoundedCache } = require('./cache');
 
-const TMDB_API_KEY = process.env.TMDB_API_KEY || 'ffe7ef8916c61835264d2df68276ddc2';
+const { TMDB_API_KEY } = require('./config');
 const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
 
 // Bounded in-memory catalog (24h, invalidated immediately on weekly seed rotation) and IMDb mapping (7d) caches
@@ -252,51 +252,7 @@ function normalize(str) {
     .trim();
 }
 
-// Mafab.hu catalog URL mapping
-const MAFAB_URLS = {
-  'hu-trending-movies': 'https://www.mafab.hu/vod/top-streaming',
-  'hu-cinema-movies': 'https://www.mafab.hu/cinema/premier/jelenleg-a-mozikban',
-  'hu-hungarian-movies': 'https://www.mafab.hu/filmek/listak/legjobb-magyar-filmek',
-  'hu-stream-netflix': 'https://www.mafab.hu/vod/top-streaming/netflix',
-  'hu-stream-max': 'https://www.mafab.hu/vod/top-streaming/hbo',
-  'hu-stream-disney': 'https://www.mafab.hu/vod/top-streaming/disney',
-  'hu-stream-skyshowtime': 'https://www.mafab.hu/vod/top-streaming/skyshowtime',
-  'hu-stream-appletv': 'https://www.mafab.hu/vod/top-streaming/appletv',
-  'hu-stream-prime': 'https://www.mafab.hu/vod/top-streaming/amazon'
-};
 
-/**
- * Attempts to fetch live ranked titles directly from Mafab.hu
- * If Mafab has active Cloudflare Turnstile protection, gracefully returns null to trigger TMDB fallback.
- */
-async function tryFetchMafabList(catalogId) {
-  const url = MAFAB_URLS[catalogId];
-  if (!url) return null;
-
-  try {
-    const res = await fetch(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        'Accept-Language': 'hu-HU,hu;q=0.9,en;q=0.8'
-      },
-      signal: AbortSignal.timeout(2000)
-    });
-
-    if (res.ok) {
-      const html = await res.text();
-      if (!html.includes('cf-mitigated') && !html.includes('Just a moment')) {
-        const matches = [...html.matchAll(/class=["'][^"']*text-bold[^"']*["'][^>]*>([^<]+)<\/a>/gi)];
-        const titles = matches.map(m => m[1].trim()).filter(Boolean);
-        if (titles.length >= 5) {
-          return titles.slice(0, 20);
-        }
-      }
-    }
-  } catch (e) {}
-
-  return null;
-}
 
 /**
  * Resolves TMDB item ID to IMDb ID (tt...) for 100% Cinemeta and scraper compatibility.
@@ -633,34 +589,104 @@ async function fetchCatalogItems(catalogId, type, { search = '', skip = 0, hostU
 }
 
 /**
- * Returns the manifest catalogs filtered by user configuration
+ * Live TV in Discover: one catalog of type "tv" ("Magyar TV"); the six live categories are its genres.
  */
-function getEnabledManifestCatalogs(configuredCatalogIds = null) {
-  let list = CATALOG_DEFINITIONS;
+const LIVE_TV_CATALOG_ID = 'hu-live-tv';
+const LIVE_TV_CATALOG_NAME = 'Magyar TV';
+const ALL_GENRE_OPTION = 'Összes';
 
-  if (Array.isArray(configuredCatalogIds) && configuredCatalogIds.length > 0) {
-    const set = new Set(configuredCatalogIds.map(c => c.trim().toLowerCase()));
-    list = CATALOG_DEFINITIONS.filter(def => set.has(def.id.toLowerCase()));
-  } else {
-    // Default enabled catalogs
-    list = CATALOG_DEFINITIONS.filter(def => def.defaultEnabled);
+const SEARCH_SKIP_EXTRA = [
+  { name: 'search', isRequired: false },
+  { name: 'skip', isRequired: false }
+];
+
+function getLiveGenreName(categoryId) {
+  const cat = ONLINESTREAM_CATEGORIES.find(c => c.id === categoryId);
+  if (!cat) return null;
+  return cat.name.replace(/^.*?Élő TV:\s*/, '').trim();
+}
+
+/**
+ * Discover-only catalog: a required genre extra keeps a catalog off the Stremio/Nuvio home screen
+ * while it stays browsable in Discover (the first option is preselected there).
+ */
+function discoverOnly(catalog, genreOptions = [ALL_GENRE_OPTION]) {
+  return {
+    ...catalog,
+    genres: genreOptions,
+    extra: [
+      { name: 'genre', isRequired: true, options: genreOptions },
+      ...SEARCH_SKIP_EXTRA
+    ],
+    extraRequired: ['genre'],
+    extraSupported: ['genre', 'search', 'skip'],
+    showInHome: false
+  };
+}
+
+function homeRow(catalog) {
+  return { ...catalog, extra: [...SEARCH_SKIP_EXTRA] };
+}
+
+/**
+ * Normalises the user's ticked catalog ids ("home rows"); null means the defaults.
+ */
+function getHomeCatalogIdSet(configuredCatalogIds = null) {
+  if (!Array.isArray(configuredCatalogIds)) {
+    return new Set(CATALOG_DEFINITIONS.filter(def => def.defaultEnabled).map(def => def.id));
+  }
+  const set = new Set(configuredCatalogIds.map(c => String(c).trim().toLowerCase()));
+  // Old configs may list the collapsed "hu-live-tv" id: treat it as every live category
+  if (set.has(LIVE_TV_CATALOG_ID)) {
+    CATALOG_DEFINITIONS.filter(def => def.category === 'livetv').forEach(def => set.add(def.id));
+  }
+  return new Set(CATALOG_DEFINITIONS.filter(def => set.has(def.id.toLowerCase())).map(def => def.id));
+}
+
+/**
+ * Returns the manifest catalogs for the user's configuration.
+ *  - options.vod / options.live switch the Film & Sorozat / TV catalogs on or off as a whole
+ *    (off = none of them in the manifest).
+ *  - When a group is on, every catalog of it is browsable in Discover; the ticked ones
+ *    (configuredCatalogIds) also get a row on the home screen.
+ */
+function getEnabledManifestCatalogs(configuredCatalogIds = null, options = {}) {
+  const liveExtraGenres = Array.isArray(options.liveExtraGenres) ? options.liveExtraGenres : [];
+  const liveHomeLists = Array.isArray(options.liveHomeLists) ? options.liveHomeLists : [];
+  const vodEnabled = options.vod !== false;
+  const liveEnabled = options.live !== false;
+  const home = getHomeCatalogIdSet(configuredCatalogIds);
+  const result = [];
+
+  if (liveEnabled) {
+    const liveDefs = CATALOG_DEFINITIONS.filter(def => def.category === 'livetv');
+    result.push(discoverOnly(
+      { type: 'tv', id: LIVE_TV_CATALOG_ID, name: LIVE_TV_CATALOG_NAME },
+      [...new Set([ALL_GENRE_OPTION, ...liveDefs.map(def => getLiveGenreName(def.id)), ...liveExtraGenres])]
+    ));
+    for (const def of liveDefs) {
+      if (home.has(def.id)) result.push(homeRow({ type: 'tv', id: def.id, name: def.name }));
+    }
+    // Own playlists ticked for the home screen: one row with the playlist's new channels
+    for (const l of liveHomeLists) result.push(homeRow({ type: 'tv', id: l.id, name: `📺 ${l.name}` }));
   }
 
-  return list.map(c => ({
-    type: c.type,
-    id: c.id,
-    name: c.name,
-    extra: [
-      { name: 'search', isRequired: false },
-      { name: 'skip', isRequired: false }
-    ]
-  }));
+  if (vodEnabled) {
+    for (const def of CATALOG_DEFINITIONS) {
+      if (def.category === 'livetv') continue;
+      const base = { type: def.type, id: def.id, name: def.name };
+      result.push(home.has(def.id) ? homeRow(base) : discoverOnly(base));
+    }
+  }
+
+  return result;
 }
 
 module.exports = {
   CATALOG_DEFINITIONS,
   fetchCatalogItems,
   getEnabledManifestCatalogs,
+  LIVE_TV_CATALOG_ID,
   resolveImdbId,
   getWeeklyRotationSeed,
   rotateWeekly
