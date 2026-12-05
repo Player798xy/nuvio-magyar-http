@@ -10,6 +10,7 @@ const { URL } = require('url');
 const { unpack, resolveContent } = require('../utils/linkpayload');
 const { isDownloadOnlyHost, isUrlIpLocked } = require('../utils/netmozi_hosters');
 const { createBoundedMap } = require('../cache');
+const { normalizeSearchText } = require('../utils/text');
 
 function escapeRegex(str) {
   return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -49,15 +50,6 @@ function getNetMoziSlug(mid) {
   return netmoziSlugCache.get(String(mid)) || '';
 }
 
-function normalize(str) {
-  return (str || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 
 function decodeChunkedBuffer(buf) {
   let pos = 0;
@@ -286,7 +278,7 @@ function parseCandidatesFromHtml(html, isSeries, normTarget, targetYear) {
       }
       const itemDesc = descMatch ? descMatch[1].replace(/<[^>]+>/g, '').trim() : '';
 
-      const normItem = normalize(itemTitle);
+      const normItem = normalizeSearchText(itemTitle);
       const safeTarget = escapeRegex(normTarget);
       const safeItem = escapeRegex(normItem);
       const isWordMatch = normTarget.length <= 3
@@ -345,7 +337,7 @@ function parseCandidatesFromHtml(html, isSeries, normTarget, targetYear) {
       }
       const itemDesc = descMatch ? descMatch[1].replace(/<[^>]+>/g, '').trim() : '';
 
-      const normItem = normalize(itemTitle);
+      const normItem = normalizeSearchText(itemTitle);
       const safeTarget = escapeRegex(normTarget);
       const safeItem = escapeRegex(normItem);
       const isWordMatch = normTarget.length <= 3
@@ -395,7 +387,7 @@ async function searchAndScrapeNetMozi(cleanTitle, targetYear, isSeries, season, 
   const reqOpts = { clientIp };
 
   try {
-    const normTarget = normalize(cleanTitle);
+    const normTarget = normalizeSearchText(cleanTitle);
 
     // Step 1: Initial Search Request
     const searchUrl = `https://netmozi.com/?search=${encodeURIComponent(cleanTitle)}`;
@@ -546,7 +538,7 @@ async function scrapeNetMozi(metaOrTitle, year = null, season = null, episode = 
     }
 
     if (!slug && cleanTitle && cleanTitle !== 'NetMozi Média') {
-      slug = normalize(cleanTitle).replace(/\s+/g, '-');
+      slug = normalizeSearchText(cleanTitle).replace(/\s+/g, '-');
     }
 
     if (mid) {
@@ -569,7 +561,7 @@ async function scrapeNetMozi(metaOrTitle, year = null, season = null, episode = 
         } catch (err) {}
       }
 
-      const finalSlug = slug || (cleanTitle && cleanTitle !== 'NetMozi Média' ? normalize(cleanTitle).replace(/\s+/g, '-') : 'film');
+      const finalSlug = slug || (cleanTitle && cleanTitle !== 'NetMozi Média' ? normalizeSearchText(cleanTitle).replace(/\s+/g, '-') : 'film');
       const pageUrl = isSer
         ? `https://netmozi.com/sorozatok/${mid}/${finalSlug}/s${s}/e${e}`
         : `https://netmozi.com/filmek/${mid}/${finalSlug}`;
@@ -1034,7 +1026,7 @@ async function searchNetMozi(query, type = null) {
     const searchRes = await netmoziTlsRequest(searchUrl, {}, cookieJar);
     if (!searchRes.body) return [];
 
-    const normTarget = normalize(clean);
+    const normTarget = normalizeSearchText(clean);
     const isSeries = type === 'series' ? true : (type === 'movie' ? false : null);
     let candidates = parseCandidatesFromHtml(searchRes.body, isSeries, normTarget, null);
 
@@ -1109,7 +1101,7 @@ async function getNetMoziSeriesEpisodes(netmoziId) {
 
   try {
     const titleHint = getNetMoziTitle(mid);
-    const slug = getNetMoziSlug(mid) || (titleHint ? normalize(titleHint).replace(/\s+/g, '-') : '') || '_';
+    const slug = getNetMoziSlug(mid) || (titleHint ? normalizeSearchText(titleHint).replace(/\s+/g, '-') : '') || '_';
     
     // Prefer /adatlap/ which contains the complete series index without redirecting to a single episode
     let res = await netmoziFetchWithRedirects(`https://netmozi.com/adatlap/${mid}/${slug}`, { referer: 'https://netmozi.com/' }, cookieJar);

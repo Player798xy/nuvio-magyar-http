@@ -6,16 +6,8 @@
 const { isTitleMatch, isValidRuntime, checkPageMetadata } = require('./videa');
 const { extractIndavideoStreams } = require('./indavideo');
 const { resolveVideaEmbed, extractOkRuStreams } = require('./filmezek');
+const { normalizeSearchText } = require('../utils/text');
 
-function normalize(str) {
-  return (str || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 
 async function scrapeFilmvilag(meta) {
   const streams = [];
@@ -25,7 +17,7 @@ async function scrapeFilmvilag(meta) {
   const searchQueries = [hu];
   const strippedHu = hu.replace(/^(?:A|Az)\s+/i, '');
   if (strippedHu !== hu) searchQueries.push(strippedHu);
-  if (meta.englishTitle && normalize(meta.englishTitle) !== normalize(hu)) {
+  if (meta.englishTitle && normalizeSearchText(meta.englishTitle) !== normalizeSearchText(hu)) {
     searchQueries.push(meta.englishTitle);
   }
 

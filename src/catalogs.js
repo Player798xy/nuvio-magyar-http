@@ -9,6 +9,7 @@ const { ONLINESTREAM_CATEGORIES, getOnlineStreamChannels } = require('./scrapers
 const { createBoundedCache } = require('./cache');
 
 const { TMDB_API_KEY } = require('./config');
+const { normalizeSearchText } = require('./utils/text');
 const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
 
 // Bounded in-memory catalog (24h, invalidated immediately on weekly seed rotation) and IMDb mapping (7d) caches
@@ -242,15 +243,6 @@ const CATALOG_DEFINITIONS = [
   }
 ];
 
-function normalize(str) {
-  return (str || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 
 
 
@@ -558,10 +550,10 @@ async function fetchCatalogItems(catalogId, type, { search = '', skip = 0, hostU
 
       // Filter by search query if present, and query TMDB search if needed
       if (search && search.trim()) {
-        const qNorm = normalize(search);
+        const qNorm = normalizeSearchText(search);
         const shelfMatches = items.filter(item =>
-          normalize(item.name).includes(qNorm) ||
-          normalize(item.description || '').includes(qNorm)
+          normalizeSearchText(item.name).includes(qNorm) ||
+          normalizeSearchText(item.description || '').includes(qNorm)
         );
 
         if (shelfMatches.length > 0) {

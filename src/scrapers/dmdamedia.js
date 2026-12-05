@@ -13,16 +13,8 @@ const {
 } = require('./videa');
 const { extractIndavideoStreams } = require('./indavideo');
 const { netmoziTlsRequest } = require('./netmozi');
+const { normalizeSearchText } = require('../utils/text');
 
-function normalize(str) {
-  return (str || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 
 /**
  * Normalizes hoster URLs (Filemoon, Byse, VOE, Vidmoly, StreamRuby, etc.)
@@ -202,7 +194,7 @@ async function scrapeDMDAMedia(meta) {
       if (links.length === 0) continue;
 
       // Prefer links containing _film or _sorozat, or matching target title + ±1 year
-      const normTarget = normalize(hu);
+      const normTarget = normalizeSearchText(hu);
       const isSeries = Boolean(meta.season && meta.episode);
       const targetYear = meta.year ? parseInt(meta.year, 10) : null;
 
@@ -220,7 +212,7 @@ async function scrapeDMDAMedia(meta) {
           .replace(/^(?:Film|Sorozat)\s+(?:[0-9.]+\s+)?/i, '')
           .replace(/\s+\d{4}$/, '')
           .trim();
-        const normItem = normalize(cleanCand || item.title);
+        const normItem = normalizeSearchText(cleanCand || item.title);
         if (normItem === normTarget) score += 100;
         else if (isTitleMatch(hu, cleanCand || item.title, meta.year, isSeries)) score += 50;
 

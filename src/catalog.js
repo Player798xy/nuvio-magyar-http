@@ -16,21 +16,13 @@ const { fetchCatalogItems, rotateWeekly } = require('./catalogs');
 const { getOnlineStreamChannels, getOnlineStreamMeta } = require('./scrapers/onlinestream');
 const { getChannelEpg, formatEpgMetaText } = require('./epg');
 const { createBoundedCache } = require('./cache');
+const { normalizeSearchText } = require('./utils/text');
 
 const HUNGARIAN_CLASSIC_SERIES_IDS = new Set([
   'tt0154077', 'tt0861751', 'tt0129719', 'tt0056789', 'tt0136650',
   'tt1225872', 'tt0167595', 'tt0168342', 'tt0166931', 'tt0168343'
 ]);
 
-function normalize(str) {
-  return (str || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 
 // Flagship MédiaKlikk (MTVA) Classics Archive Catalog
 const FEATURED_MEDIAKLIKK_CLASSICS = [
@@ -226,13 +218,13 @@ async function executeMultiSourceSearch(type, query) {
   const seenIds = new Set();
   const cleanQuery = (query || '').trim();
   if (!cleanQuery) return results;
-  const qNorm = normalize(cleanQuery);
+  const qNorm = normalizeSearchText(cleanQuery);
 
   // Match curated Hungarian Classics & Flagship Catalog
   const allCurated = [...FEATURED_MEDIAKLIKK_CLASSICS, ...FEATURED_HUNGARIAN_SERIES, ...FEATURED_HUNGARIAN_MOVIES];
   for (const item of allCurated) {
     if (type && item.type && item.type !== type && type !== 'all') continue;
-    const normItem = normalize(item.name).replace(/\s+/g, '');
+    const normItem = normalizeSearchText(item.name).replace(/\s+/g, '');
     const normQ = qNorm.replace(/\s+/g, '');
     const isHoHoMatch = normQ.includes('hoho') && normItem.includes('hoho');
     if (isHoHoMatch || scoreItemRelevance(item.name, cleanQuery) >= 150) {
@@ -249,7 +241,7 @@ async function executeMultiSourceSearch(type, query) {
 
   // If query matches any Live TV channel or mentions "elo", "live", "sport", "tv", "mediaklikk"
   const matchedChannels = LIVE_CHANNELS.filter(ch => 
-    normalize(ch.name).includes(qNorm) ||
+    normalizeSearchText(ch.name).includes(qNorm) ||
     ch.channelKey.includes(qNorm) ||
     (qNorm.length >= 2 && ('elo'.includes(qNorm) || 'live'.includes(qNorm) || 'tv'.includes(qNorm) || 'mediaklikk'.includes(qNorm)))
   );
@@ -334,9 +326,9 @@ async function executeMultiSourceSearch(type, query) {
 
     for (const item of netmoziList) {
       if (!seenIds.has(item.id)) {
-        const normItemName = normalize(item.name);
+        const normItemName = normalizeSearchText(item.name);
         const alreadyExists = results.some(r => {
-          const normR = normalize(r.name);
+          const normR = normalizeSearchText(r.name);
           return normR === normItemName || normR.startsWith(normItemName + ' ') || normItemName.startsWith(normR + ' ');
         });
         if (!alreadyExists) {
@@ -410,11 +402,11 @@ async function searchCatalog(type, query, catalogId = null, extra = {}) {
       }));
 
       if (!trimmedQuery) return rotateWeekly(verifiedList, 'hu-mediaklikk-classics', 4);
-      const qNorm = normalize(trimmedQuery);
+      const qNorm = normalizeSearchText(trimmedQuery);
       const matched = verifiedList.filter(item =>
-        normalize(item.name).includes(qNorm) ||
-        normalize(item.description || '').includes(qNorm) ||
-        (item.categories && item.categories.some(c => normalize(c).includes(qNorm)))
+        normalizeSearchText(item.name).includes(qNorm) ||
+        normalizeSearchText(item.description || '').includes(qNorm) ||
+        (item.categories && item.categories.some(c => normalizeSearchText(c).includes(qNorm)))
       );
       if (matched.length > 0) return matched;
       return await executeMultiSourceSearch(type || 'series', trimmedQuery);
@@ -592,7 +584,7 @@ async function searchCinemeta(cleanQuery, type) {
 
 async function searchJobbMintAtv(cleanQuery, type) {
   try {
-    const jobbUrl = `https://jobbmintatv.org/ajax.php?keres=${encodeURIComponent(normalize(cleanQuery))}`;
+    const jobbUrl = `https://jobbmintatv.org/ajax.php?keres=${encodeURIComponent(normalizeSearchText(cleanQuery))}`;
     const jRes = await fetch(jobbUrl, {
       headers: { 'User-Agent': 'Mozilla/5.0' },
       signal: AbortSignal.timeout(2500)
@@ -838,7 +830,7 @@ async function fetchMetaUncached(type, id, baseHost) {
 
     // Robust Fallback: NEVER return null for mediaklikk:program:!
     const allPrograms = getMediaKlikkPrograms();
-    const prog = allPrograms.find(p => p.id === cleanProgramId || p.slug === cleanSlug || normalize(p.name) === normalize(cleanSlug));
+    const prog = allPrograms.find(p => p.id === cleanProgramId || p.slug === cleanSlug || normalizeSearchText(p.name) === normalizeSearchText(cleanSlug));
     const progName = prog ? prog.name : cleanSlug.replace(/-/g, ' ');
     const poster = prog?.poster || '';
     const desc = prog?.description || `MédiaKlikk (MTVA) műsor: ${progName}.`;

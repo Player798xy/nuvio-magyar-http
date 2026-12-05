@@ -7,21 +7,13 @@ const { extractVoeDirectStreams } = require('../utils/crypto_decoders');
 const { extractOkRuStreams, resolveVideaEmbed } = require('./filmezek');
 const { extractIndavideoStreams } = require('./indavideo');
 const { isTitleMatch, checkPageMetadata } = require('./videa');
+const { normalizeSearchText } = require('../utils/text');
 
-function normalize(str) {
-  return (str || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 
 function findBestDooPlayItem(results, meta) {
   if (!results || typeof results !== 'object') return null;
-  const targetHu = normalize(meta.hungarianTitle);
-  const targetEn = normalize(meta.englishTitle);
+  const targetHu = normalizeSearchText(meta.hungarianTitle);
+  const targetEn = normalizeSearchText(meta.englishTitle);
   const targetYear = meta.year ? parseInt(meta.year, 10) : null;
   const isSeries = !!meta.season;
 
@@ -38,7 +30,7 @@ function findBestDooPlayItem(results, meta) {
     if (isSeries && !isTvShow) continue;
     if (!isSeries && isTvShow) continue;
 
-    const itemTitle = normalize(item.title);
+    const itemTitle = normalizeSearchText(item.title);
     const itemYear = item.extra?.date ? parseInt(item.extra.date, 10) : null;
 
     let score = 0;

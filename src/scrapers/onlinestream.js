@@ -7,6 +7,7 @@
 const fetch = globalThis.fetch;
 const { getLiveChannelStreams, buildLiveStreamBehaviorHints } = require('./mediaklikk');
 const { createBoundedCache } = require('../cache');
+const { normalizeSearchText } = require('../utils/text');
 
 const HOST_URL = process.env.HOST_URL || 'http://127.0.0.1:7000';
 
@@ -26,15 +27,6 @@ const {
 const CHANNELS_BY_ID = new Map(ALL_CHANNELS.map(ch => [ch.id, ch]));
 const CHANNELS_BY_NUM_ID = new Map(ALL_CHANNELS.map(ch => [ch.channelId, ch]));
 
-function normalize(str) {
-  return (str || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 
 /**
  * Returns channels for a catalog (or filtered by search query) with dynamic vector artwork URLs
@@ -45,10 +37,10 @@ function getOnlineStreamChannels(catalogId, query = '', hostUrl = HOST_URL) {
     list = list.filter(ch => ch.category === catalogId);
   }
   if (query) {
-    const qNorm = normalize(query);
+    const qNorm = normalizeSearchText(query);
     list = list.filter(ch =>
-      normalize(ch.name).includes(qNorm) ||
-      normalize(ch.description).includes(qNorm) ||
+      normalizeSearchText(ch.name).includes(qNorm) ||
+      normalizeSearchText(ch.description).includes(qNorm) ||
       ch.channelId === qNorm
     );
   }
