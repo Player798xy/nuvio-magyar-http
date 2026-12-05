@@ -1,3 +1,4 @@
+const { fetch } = require('../utils/http');
 const {
   extractVideaStreams,
   isTitleMatch,

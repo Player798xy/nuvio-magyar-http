@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Logs and runtime data
+*.log
+npm-debug.log*
+
+# Local environment / secrets
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Deploy tooling
+.vercel/

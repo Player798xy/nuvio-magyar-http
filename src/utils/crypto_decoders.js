@@ -1,5 +1,6 @@
 const crypto = require('node:crypto');
 const { UA } = require('./meta');
+const { fetch } = require('./http');
 
 /**
  * 1. NetMozi LinkPayload Decoder (FNV-1a + xorshift32 v2 & v1)
@@ -174,7 +175,8 @@ async function resolveRpmStream(rpmUrlOrId, referer = 'https://hdmozi.hu/') {
 function unpackPacker(str) {
   const m = String(str || '').match(/}\(\s*'([\s\S]*?)',\s*(\d+),\s*(\d+),\s*'([\s\S]*?)'\.split\('\|'\)/);
   if (!m) return null;
-  let [_, p, aStr, cStr, kRaw] = m;
+  const [, , aStr, cStr, kRaw] = m;
+  let p = m[1];
   const a = parseInt(aStr, 10);
   let c = parseInt(cStr, 10);
   const k = kRaw.split('|');
@@ -198,7 +200,7 @@ function unpackPacker(str) {
 /**
  * 4. Hunter JS Obfuscation Decoder (used by Sorozatok.net / Streambot)
  */
-function decodeHunter(h, u, n, t, e, r) {
+function decodeHunter(h, u, n, t, e, _r) {
   try {
     const sep = n[e];
     const parts = String(h).split(sep);
