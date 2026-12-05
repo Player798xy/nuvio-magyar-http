@@ -14,6 +14,7 @@ RUN npm ci --omit=dev && npm cache clean --force
 
 COPY --chown=node:node server.js ./
 COPY --chown=node:node src ./src
+COPY --chown=node:node data ./data
 COPY --chown=node:node public ./public
 COPY --chown=node:node scripts/verify.js ./scripts/verify.js
 

@@ -5,8 +5,6 @@
  * Supports both v2 (current NetMozi standard) and v1 (legacy).
  */
 
-const M = BigInt(0xFFFFFFFF);
-
 function _seed(value) {
   let state = 2166136261 >>> 0;
   for (let i = 0; i < value.length; i++) {
@@ -55,13 +53,11 @@ function unpack(value, token) {
       let previous = state & 255;
       const bytes = Buffer.from(encoded, 'base64').toString('binary');
       const next = _generator(state);
-      let plain = '';
       let escaped = '';
       for (let i = 0; i < bytes.length; i++) {
         const cipher = bytes.charCodeAt(i);
         const code = ((cipher ^ (next() & 255)) - previous - (i % 251)) & 255;
         previous = cipher;
-        plain += String.fromCharCode(code);
         escaped += '%' + ('0' + code.toString(16)).slice(-2);
       }
 

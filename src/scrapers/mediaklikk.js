@@ -566,7 +566,7 @@ async function refreshProgramsFromWeb() {
     });
     if (!res.ok) return;
     const html = await res.text();
-    const cardRegex = /<a[^>]+href=["'](https:\/\/mediaklikk\.hu\/musor\/([^"'\/]+)\/?)["'][^>]*>([\s\S]*?)<\/a>/gi;
+    const cardRegex = /<a[^>]+href=["'](https:\/\/mediaklikk\.hu\/musor\/([^"'/]+)\/?)["'][^>]*>([\s\S]*?)<\/a>/gi;
     const programs = [];
     const seenSlugs = new Set();
     let m;
@@ -998,7 +998,6 @@ async function getLiveChannelStreams(channelIdOrKey, clientIp = null, hostUrl = 
   const hlsUrl = await getLiveHlsStream(channel.streamId, clientIp);
   if (!hlsUrl) return [];
 
-  const officialPageUrl = channel.pageUrl || `https://mediaklikk.hu/elo/${channel.streamId}/`;
   const instant1080Url = `${hostUrl}/api/live/${channel.streamId}.m3u8`;
 
   return [

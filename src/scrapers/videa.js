@@ -4,8 +4,6 @@
  * Features strict duration, category, and title matching so only real, full movies/episodes are returned.
  */
 
-const STATIC_SECRET = 'xHb0ZvME5q8CBcoQi6AngerDu3FGO9fkUlwPmLVY_RTzj2hJIS4NasXWKy1td7p';
-
 function rc4Decrypt(cipherBuf, keyStr) {
   const key = Buffer.from(keyStr, 'utf-8');
   const S = [];
@@ -269,7 +267,7 @@ async function _extractVideaStreamsUncached(vcode) {
           });
           if (pageRes.ok) {
             const pageHtml = await pageRes.text();
-            const fMatch = pageHtml.match(/\/player\?f=([a-zA-Z0-9_\.]+)/);
+            const fMatch = pageHtml.match(/\/player\?f=([a-zA-Z0-9_.]+)/);
             if (fMatch) {
               const fData = await extractVideaFCodeStreams(fMatch[1]);
               if (fData && fData.sources && fData.sources.length > 0) {

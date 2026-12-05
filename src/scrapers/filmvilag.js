@@ -3,7 +3,7 @@
  * Extracts 1080p and 720p direct streams from Filmvilag2 articles (Videa, Indavideo, OK.ru).
  */
 
-const { extractVideaStreams, isTitleMatch, isValidRuntime, checkPageMetadata } = require('./videa');
+const { isTitleMatch, isValidRuntime, checkPageMetadata } = require('./videa');
 const { extractIndavideoStreams } = require('./indavideo');
 const { resolveVideaEmbed, extractOkRuStreams } = require('./filmezek');
 
@@ -95,7 +95,7 @@ async function scrapeFilmvilag(meta) {
           const iframes = [...artHtml.matchAll(/<iframe[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]);
 
           for (const ifr of iframes) {
-            let iframeSrc = ifr.startsWith('//') ? 'https:' + ifr : ifr;
+            const iframeSrc = ifr.startsWith('//') ? 'https:' + ifr : ifr;
 
             // 1. Videa embed (supports both v= and f=)
             if (iframeSrc.includes('videa.hu')) {

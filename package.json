@@ -1,12 +1,15 @@
 {
   "name": "nuvio-magyar-http",
-  "version": "2.7.0",
+  "version": "2.8.0",
   "description": "Magyar HTTP Streaming Addon Nuvio & Stremio kliensekhez (magyar filmek, sorozatok, feliratok & Élő TV EPG)",
   "main": "server.js",
   "scripts": {
     "start": "node --max-old-space-size=220 --max-semi-space-size=8 server.js",
     "dev": "node --watch server.js",
-    "test": "node scripts/verify.js"
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "test": "node --test",
+    "verify": "node scripts/verify.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
@@ -14,5 +17,10 @@
   },
   "engines": {
     "node": ">=18.0.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "eslint": "^9.39.5",
+    "globals": "^15.15.0"
   }
 }

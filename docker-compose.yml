@@ -8,8 +8,13 @@ services:
     environment:
       NODE_ENV: production
       PORT: "7000"
+      TMDB_API_KEY: ""              # KÖTELEZŐ a film/sorozat katalógusokhoz: ingyenes kulcs → https://www.themoviedb.org/settings/api
       # NETMOZI_REMOTE: "1"        # Csak felhős VPS-en kapcsold be; otthoni IP-n maradjon kikapcsolva (VOE 1080p)!
       # STATS_KEY: "titkos-kulcs"  # Opcionális: védett /api/stats statisztika oldalhoz
+      # M3U_REFRESH_MINUTES: "60"  # Saját M3U listák automatikus frissítése (perc, min. 5)
+      # M3U_ALLOW_PRIVATE_HOSTS: "1"  # Saját M3U lista / műsorújság a helyi hálózatról is (pl. NAS)
+      # LIVE_CHECK: "0"            # Élő linkek ellenőrzésének kikapcsolása (nincs elrejtés és rendezés)
+      # LIVE_CHECK_MINUTES: "30"   # Élő linkek ellenőrzésének gyakorisága (perc, min. 5)
     labels:
       com.centurylinklabs.watchtower.enable: "true"
 

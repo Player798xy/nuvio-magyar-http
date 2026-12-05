@@ -282,7 +282,6 @@ async function executeMultiSourceSearch(type, query) {
     const allPrograms = getMediaKlikkPrograms();
     for (const prog of allPrograms) {
       if (type && prog.type && prog.type !== type && type !== 'all') continue;
-      const normProg = normalize(prog.name);
       if (scoreItemRelevance(prog.name, cleanQuery) >= 150) {
         if (!seenIds.has(prog.id)) {
           seenIds.add(prog.id);
@@ -424,7 +423,10 @@ async function searchCatalog(type, query, catalogId = null, extra = {}) {
     // If Live TV catalog requested (either by catalog id or by type)
     if (catalogId && (catalogId.startsWith('hu-live-') || catalogId === 'hu-live-tv' || catalogId === 'hu-live-tv-channel' || type === 'tv' || type === 'channel')) {
       const baseHost = (extra && extra.hostUrl) || process.env.HOST_URL || 'http://127.0.0.1:7000';
-      return getOnlineStreamChannels(catalogId === 'hu-live-tv' ? 'all' : catalogId, trimmedQuery, baseHost).map(ch => ({
+      let channels = getOnlineStreamChannels(catalogId === 'hu-live-tv' ? 'all' : catalogId, trimmedQuery, baseHost);
+      // The full list is returned at skip=0; later pages must not repeat it
+      if (skipNum > 0) channels = channels.slice(skipNum);
+      return channels.map(ch => ({
         id: ch.id,
         name: ch.name,
         type: type || 'movie',
@@ -478,7 +480,7 @@ async function searchCatalog(type, query, catalogId = null, extra = {}) {
   return runUncachedCatalog();
 }
 
-const TMDB_API_KEY = 'ffe7ef8916c61835264d2df68276ddc2';
+const { TMDB_API_KEY } = require('./config');
 
 async function searchTmdb(query, type) {
   if (!query) return [];
@@ -750,7 +752,7 @@ async function getMeta(type, id, hostUrl = null) {
 async function fetchMetaUncached(type, id, baseHost) {
   // Handle Live TV channels (OnlineStream or MédiaKlikk) with live EPG details
   if (type === 'tv' || type === 'channel' || (id && (id.startsWith('onlinestream-live-') || id.startsWith('mediaklikk-live-')))) {
-    const onlineMeta = getOnlineStreamMeta(id, baseHost);
+    const onlineMeta = getOnlineStreamMeta(id, type === 'tv' ? 'tv' : 'movie', baseHost);
     let liveResult = onlineMeta;
 
     if (!liveResult) {
@@ -921,7 +923,7 @@ async function fetchMetaUncached(type, id, baseHost) {
       const tmdbId = parts[1];
       const isSeries = type === 'series';
       const endpoint = isSeries ? `tv/${tmdbId}` : `movie/${tmdbId}`;
-      const url = `https://api.themoviedb.org/3/${endpoint}?api_key=ffe7ef8916c61835264d2df68276ddc2&language=hu-HU&append_to_response=external_ids`;
+      const url = `https://api.themoviedb.org/3/${endpoint}?api_key=${TMDB_API_KEY}&language=hu-HU&append_to_response=external_ids`;
       const res = await fetch(url, { signal: AbortSignal.timeout(4000) });
       if (res.ok) {
         const data = await res.json();
@@ -1010,7 +1012,7 @@ async function fetchMetaUncached(type, id, baseHost) {
 
     // TMDB IMDb fallback so newly added catalog items always return rich meta even if Cinemeta lacks them
     try {
-      const tmdbKey = process.env.TMDB_API_KEY || 'ffe7ef8916c61835264d2df68276ddc2';
+      const tmdbKey = TMDB_API_KEY;
       const findUrl = `https://api.themoviedb.org/3/find/${encodeURIComponent(id)}?api_key=${tmdbKey}&external_source=imdb_id&language=hu-HU`;
       const findRes = await fetch(findUrl, { signal: AbortSignal.timeout(3500) });
       if (findRes.ok) {
