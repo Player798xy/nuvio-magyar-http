@@ -771,6 +771,75 @@
       user-select: none;
       transition: background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
     }
+    .catalog-toggle-card {
+      margin: 0 0 8px;
+    }
+    .catalog-hint {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--dim-2);
+    }
+    .live-sources-box {
+      border: 1.5px solid var(--line-3);
+      border-radius: 6px;
+      background: var(--band);
+      padding: 13px 16px;
+      margin-bottom: 12px;
+    }
+    .live-sources-box.is-disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .live-sources-box h3 {
+      margin: 0 0 4px;
+      font-family: var(--f-head);
+      font-size: 14px;
+      color: var(--ink);
+    }
+    .live-sources-box .catalog-toggle-card {
+      margin: 10px 0 12px;
+    }
+    .m3u-row {
+      margin-top: 8px;
+    }
+    .m3u-row-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .m3u-row-line .m3u-name {
+      flex: 0 0 150px;
+    }
+    .m3u-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex: none;
+      font-size: 12.5px;
+      color: var(--dim);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .m3u-row-line .switch-pill {
+      flex: none;
+    }
+    .m3u-status {
+      white-space: pre-line;
+      margin: 5px 0 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--dim-2);
+    }
+    .m3u-status.is-ok { color: var(--mint); }
+    .m3u-status.is-err { color: #ff7a7a; }
+    .m3u-actions {
+      margin-top: 10px;
+    }
+    .dropdown-wrap.is-disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
     .subtitle-toggle-card:hover {
       background: var(--panel);
     }
@@ -2032,7 +2101,7 @@
       <a href="/configure" class="logo">
         <img src="/logo.svg?v=2.7.0" class="logo-mark" alt="Magyar Streaming Pro" width="44" height="44" />
         <span class="logo-word">Magyar Streaming <span>Pro</span></span>
-        <span class="logo-ver">v2.7.0</span>
+        <span class="logo-ver">v2.8.0</span>
       </a>
 
       <nav class="navlinks">
@@ -2349,6 +2418,24 @@
         </div>
       </div>
 
+      <p class="catalog-hint">Bekapcsolt csoportnál <strong>minden katalógus megtalálható</strong> a Nuvio / Stremio Felfedezésben (TV → Magyar TV → műfaj). A <strong>bepipált</strong> katalógusok sávként a kezdőképernyőn is megjelennek. Kikapcsolt csoportból egy katalógus sem kerül az addonba.</p>
+
+      <label class="subtitle-toggle-card catalog-toggle-card" id="vodCatalogsToggleCard" for="vodCatalogsToggle">
+        <div class="subtitle-toggle-info">
+          <div class="subtitle-toggle-title-row">
+            <span class="subtitle-toggle-title">🎬 Film &amp; Sorozat katalógusok</span>
+          </div>
+          <span class="subtitle-toggle-desc">Toplisták és streaming polcok (Netflix, Max, Disney+ …) a Felfedezésben és a kezdőképernyőn.</span>
+        </div>
+        <div class="subtitle-toggle-control">
+          <span class="subtitle-state-pill" id="vodCatalogsToggleBadge">BEKAPCSOLVA</span>
+          <span class="switch-pill">
+            <input type="checkbox" id="vodCatalogsToggle" checked onchange="onConfigChange()" aria-label="Film és sorozat katalógusok engedélyezése" />
+            <span class="switch-slider" aria-hidden="true"></span>
+          </span>
+        </div>
+      </label>
+
       <!-- Dropdown 3: Film & Sorozat Katalógusok (11 Polc) -->
       <div class="dropdown-wrap" id="vodCatalogsDropdownWrap">
         <div class="dropdown-trigger">
@@ -2457,6 +2544,22 @@
         </div>
       </div>
 
+      <label class="subtitle-toggle-card catalog-toggle-card" id="liveCatalogsToggleCard" for="liveCatalogsToggle">
+        <div class="subtitle-toggle-info">
+          <div class="subtitle-toggle-title-row">
+            <span class="subtitle-toggle-title">📺 TV katalógus (Magyar TV)</span>
+          </div>
+          <span class="subtitle-toggle-desc">162 élő adó külön TV típusként, a 6 kategória műfajként választható a Felfedezésben.</span>
+        </div>
+        <div class="subtitle-toggle-control">
+          <span class="subtitle-state-pill" id="liveCatalogsToggleBadge">BEKAPCSOLVA</span>
+          <span class="switch-pill">
+            <input type="checkbox" id="liveCatalogsToggle" checked onchange="onConfigChange()" aria-label="TV katalógus engedélyezése" />
+            <span class="switch-slider" aria-hidden="true"></span>
+          </span>
+        </div>
+      </label>
+
       <!-- Dropdown 4: Élő TV Katalógusok (6 Kategória - 162 Adó) -->
       <div class="dropdown-wrap" id="liveCatalogsDropdownWrap">
         <div class="dropdown-trigger">
@@ -2527,6 +2630,32 @@
               </label>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- TV channel sources: built-in list + own M3U playlists -->
+      <div class="live-sources-box" id="liveSourcesBox">
+        <h3>📡 TV csatornaforrások</h3>
+        <p class="catalog-hint">Saját M3U listát is hozzáadhatsz. Ami a beépített csatornákkal azonos (ugyanaz a link, tvg-id vagy név), az egy csatornaként jelenik meg, és a lista linkje plusz forrásként kerül mellé – ugyanaz a link nem szerepel kétszer. Az új csatornák a lista nevével megegyező műfaj alá (vagy a lista saját csoportjaiba) kerülnek. Ha nem adsz nevet, GitHubos linknél a repó neve lesz az alapértelmezett (pl. <code>…/SilverHalo56942/huntv/…</code> → <strong>huntv</strong>).</p>
+        <label class="subtitle-toggle-card catalog-toggle-card" id="builtinLiveToggleCard" for="builtinLiveToggle">
+          <div class="subtitle-toggle-info">
+            <div class="subtitle-toggle-title-row">
+              <span class="subtitle-toggle-title">Beépített csatornák (162 adó)</span>
+            </div>
+            <span class="subtitle-toggle-desc">A projekt saját, ellenőrzött csatornalistája. Kikapcsolva csak a saját listák csatornái maradnak.</span>
+          </div>
+          <div class="subtitle-toggle-control">
+            <span class="subtitle-state-pill" id="builtinLiveToggleBadge">BEKAPCSOLVA</span>
+            <span class="switch-pill">
+              <input type="checkbox" id="builtinLiveToggle" checked onchange="onConfigChange()" aria-label="Beépített csatornák engedélyezése" />
+              <span class="switch-slider" aria-hidden="true"></span>
+            </span>
+          </div>
+        </label>
+
+        <div id="m3uLists"></div>
+        <div class="m3u-actions">
+          <button type="button" class="btn-chip chip-mini" id="m3uAddBtn" onclick="addM3uRow('', true, true)">+ M3U lista hozzáadása</button>
         </div>
       </div>
     </section>
@@ -2809,6 +2938,192 @@
       return cb ? Boolean(cb.checked) : true;
     }
 
+    const M3U_MAX_LISTS = 5;
+
+    // Same rule as the server: GitHub/GitLab link -> repository name, else file name, else host
+    function deriveM3uListName(url) {
+      try {
+        const u = new URL(String(url || '').trim());
+        const parts = u.pathname.split('/').filter(Boolean).map(p => decodeURIComponent(p));
+        const host = u.hostname.toLowerCase();
+        if (['raw.githubusercontent.com', 'github.com', 'www.github.com', 'gitlab.com'].includes(host) && parts.length >= 2) return parts[1];
+        const file = parts.length ? parts[parts.length - 1].replace(/\.(m3u8?|txt)$/i, '') : '';
+        if (file && !/^(index|playlist|lista|list|get|get\.php)$/i.test(file)) return file;
+        return host.replace(/^www\./, '');
+      } catch (e) {
+        return 'Saját lista';
+      }
+    }
+
+    function updateM3uNamePlaceholder(row) {
+      const url = row.querySelector('.m3u-url').value.trim();
+      row.querySelector('.m3u-name').placeholder = url ? deriveM3uListName(url) : 'Lista neve';
+    }
+
+    function addM3uRow(url = '', enabled = true, focus = false, name = '', home = false) {
+      const wrap = document.getElementById('m3uLists');
+      if (!wrap || wrap.children.length >= M3U_MAX_LISTS) return;
+      const row = document.createElement('div');
+      row.className = 'm3u-row';
+      row.innerHTML = `
+        <div class="m3u-row-line">
+          <input type="text" class="text-input m3u-name" placeholder="Lista neve" maxlength="40" spellcheck="false" aria-label="Lista neve" />
+          <input type="url" class="text-input m3u-url" placeholder="https://.../lista.m3u" spellcheck="false" />
+          <span class="switch-pill" title="Lista be/ki">
+            <input type="checkbox" class="m3u-enabled" aria-label="M3U lista engedélyezése" />
+            <span class="switch-slider" aria-hidden="true"></span>
+          </span>
+          <label class="m3u-home" title="A lista új csatornái külön sávként a kezdőképernyőn"><input type="checkbox" class="m3u-home-cb" /> Sáv</label>
+          <button type="button" class="btn-chip chip-mini m3u-check">Ellenőrzés</button>
+          <button type="button" class="btn-chip chip-mini m3u-refresh" title="A lista újratöltése a forrásból most">↻ Frissítés</button>
+          <button type="button" class="btn-chip chip-mini m3u-remove" aria-label="Lista törlése">✕</button>
+        </div>
+        <p class="m3u-status"></p>`;
+      const urlInput = row.querySelector('.m3u-url');
+      const enabledCb = row.querySelector('.m3u-enabled');
+      const nameInput = row.querySelector('.m3u-name');
+      urlInput.value = url;
+      nameInput.value = name;
+      enabledCb.checked = enabled;
+      updateM3uNamePlaceholder(row);
+      urlInput.addEventListener('input', () => { setM3uStatus(row, '', ''); updateM3uNamePlaceholder(row); onConfigChange(); });
+      nameInput.addEventListener('input', onConfigChange);
+      const homeCb = row.querySelector('.m3u-home-cb');
+      homeCb.checked = home;
+      homeCb.addEventListener('change', onConfigChange);
+      urlInput.addEventListener('change', () => { if (urlInput.value.trim()) checkM3uRow(row); });
+      enabledCb.addEventListener('change', onConfigChange);
+      row.querySelector('.m3u-check').addEventListener('click', () => checkM3uRow(row));
+      row.querySelector('.m3u-refresh').addEventListener('click', () => checkM3uRow(row, 'refresh'));
+      row.querySelector('.m3u-remove').addEventListener('click', () => { row.remove(); updateM3uAddBtn(); onConfigChange(); });
+      wrap.appendChild(row);
+      updateM3uAddBtn();
+      if (focus) urlInput.focus();
+      if (url) checkM3uRow(row);
+    }
+
+    function updateM3uAddBtn() {
+      const btn = document.getElementById('m3uAddBtn');
+      const count = document.querySelectorAll('#m3uLists .m3u-row').length;
+      if (btn) btn.disabled = count >= M3U_MAX_LISTS;
+    }
+
+    function setM3uStatus(row, text, kind) {
+      const el = row.querySelector('.m3u-status');
+      el.textContent = text;
+      el.classList.toggle('is-ok', kind === 'ok');
+      el.classList.toggle('is-err', kind === 'err');
+    }
+
+    function formatM3uTime(iso) {
+      if (!iso) return '';
+      const d = new Date(iso);
+      const pad = n => String(n).padStart(2, '0');
+      const sameDay = d.toDateString() === new Date().toDateString();
+      return (sameDay ? '' : `${d.getFullYear()}.${pad(d.getMonth() + 1)}.${pad(d.getDate())}. `) + `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    // mode: 'check' = stored copy (downloads on first use), 'refresh' = download the list again now
+    async function checkM3uRow(row, mode = 'check') {
+      const url = row.querySelector('.m3u-url').value.trim();
+      if (!/^https?:\/\//i.test(url)) {
+        setM3uStatus(row, 'Adj meg egy http(s) kezdetű M3U linket.', 'err');
+        return;
+      }
+      // 'poll' keeps the current text while the link counts update
+      if (mode !== 'poll') {
+        row._m3uPolls = 0;
+        setM3uStatus(row, mode === 'refresh' ? 'Lista újratöltése…' : 'Lista ellenőrzése…', '');
+      }
+      try {
+        const base = window.location.origin + privatePrefix;
+        const res = mode === 'refresh'
+          ? await fetch(`${base}/api/m3u/refresh?url=${encodeURIComponent(url)}`, { method: 'POST' })
+          : await fetch(`${base}/api/m3u/preview?url=${encodeURIComponent(url)}`);
+        const data = await res.json();
+        if (row.querySelector('.m3u-url').value.trim() !== url) return;
+        if (!data.ok) {
+          setM3uStatus(row, `❌ ${data.error || 'Hiba a lista betöltésekor'}`, 'err');
+          return;
+        }
+        const groups = data.groups && data.groups.length ? ` · csoportok: ${data.groups.join(', ')}` : '';
+        const sample = data.newChannels && data.newChannels.length
+          ? ` (pl. ${data.newChannels.slice(0, 6).join(', ')}${data.newCount > 6 ? ', …' : ''})`
+          : '';
+        let when = data.fetchedAt ? ` · letöltve: ${formatM3uTime(data.fetchedAt)}` : '';
+        if (mode === 'refresh') {
+          when += data.changed ? ' · ✨ a lista megváltozott, a csatornák frissültek' : ' · nem változott';
+        }
+        if (data.lastError) when += ` · ⚠️ utolsó frissítés hibás (${data.lastError}), a korábbi változat él`;
+        let linkLine = '';
+        let pending = 0;
+        if (data.linkCheckEnabled && data.links) {
+          const l = data.links;
+          pending = (l.checking || 0) + (l.unknown || 0);
+          linkLine = `\n🔗 Linkek: ${l.alive || 0} működik · ${l.dead || 0} nem működik` +
+            (pending ? ` · ${pending} ellenőrzés alatt…` : '') +
+            (l.dead ? ' (a nem működők el vannak rejtve)' : '');
+        }
+        let guideLine = '';
+        if (Array.isArray(data.guides) && data.guides.length > 0) {
+          const loaded = data.guides.filter(g => g.loaded);
+          const loading = data.guides.some(g => g.loading || (!g.loaded && !g.error));
+          if (loading) pending += 1;
+          const channels = loaded.reduce((n, g) => n + (g.channels || 0), 0);
+          const err = data.guides.find(g => g.error && !g.loaded);
+          guideLine = '\n📺 Műsorújság a listából: ' + (loaded.length
+            ? `betöltve (${channels} csatorna műsora)`
+            : (loading ? 'letöltés alatt…' : `nem érhető el${err ? ` (${err.error})` : ''}`));
+        }
+        setM3uStatus(row, `✅ ${data.total} csatorna · ${data.matched} azonos a beépítettel · ${data.newCount} új${sample}${groups}${when}${linkLine}${guideLine}`, 'ok');
+        // While links are being checked, refresh the counts every 3 s (max ~2 min)
+        if (pending > 0) {
+          const polls = (row._m3uPolls || 0) + 1;
+          row._m3uPolls = polls;
+          if (polls <= 40) {
+            clearTimeout(row._m3uPollTimer);
+            row._m3uPollTimer = setTimeout(() => {
+              if (row.isConnected && row.querySelector('.m3u-url').value.trim() === url) checkM3uRow(row, 'poll');
+            }, 3000);
+          }
+        } else {
+          row._m3uPolls = 0;
+        }
+      } catch (e) {
+        setM3uStatus(row, '❌ A lista ellenőrzése nem sikerült.', 'err');
+      }
+    }
+
+    function getM3uConfig() {
+      return [...document.querySelectorAll('#m3uLists .m3u-row')]
+        .map(row => {
+          const item = {
+            url: row.querySelector('.m3u-url').value.trim(),
+            enabled: row.querySelector('.m3u-enabled').checked
+          };
+          // The name is only stored when it differs from the automatic one
+          const name = row.querySelector('.m3u-name').value.trim();
+          if (name && name !== deriveM3uListName(item.url)) item.name = name;
+          if (row.querySelector('.m3u-home-cb').checked) item.home = true;
+          return item;
+        })
+        .filter(item => /^https?:\/\/\S+$/i.test(item.url));
+    }
+
+    function getCatalogGroupEnabled(group) {
+      const cb = document.getElementById(group + 'CatalogsToggle');
+      return cb ? Boolean(cb.checked) : true;
+    }
+
+    function updateCatalogGroupToggleUi(group, enabled) {
+      const card = document.getElementById(group + 'CatalogsToggleCard');
+      const badge = document.getElementById(group + 'CatalogsToggleBadge');
+      const wrap = document.getElementById(group + 'CatalogsDropdownWrap');
+      if (card) card.classList.toggle('is-off', !enabled);
+      if (badge) badge.textContent = enabled ? 'BEKAPCSOLVA' : 'KIKAPCSOLVA';
+      if (wrap) wrap.classList.toggle('is-disabled', !enabled);
+    }
+
     function updateSubtitleToggleUi(enabled) {
       const card = document.getElementById('subtitleToggleCard');
       const badge = document.getElementById('subtitlesStateBadge');
@@ -2863,11 +3178,25 @@
       const selectedCats = getSelectedCatalogs();
       const subtitlesEnabled = getSubtitlesEnabled();
       updateSubtitleToggleUi(subtitlesEnabled);
+      const vodCatalogsEnabled = getCatalogGroupEnabled('vod');
+      const liveCatalogsEnabled = getCatalogGroupEnabled('live');
+      updateCatalogGroupToggleUi('vod', vodCatalogsEnabled);
+      updateCatalogGroupToggleUi('live', liveCatalogsEnabled);
+      const builtinLiveCb = document.getElementById('builtinLiveToggle');
+      const builtinLiveEnabled = builtinLiveCb ? builtinLiveCb.checked : true;
+      const builtinCard = document.getElementById('builtinLiveToggleCard');
+      const builtinBadge = document.getElementById('builtinLiveToggleBadge');
+      if (builtinCard) builtinCard.classList.toggle('is-off', !builtinLiveEnabled);
+      if (builtinBadge) builtinBadge.textContent = builtinLiveEnabled ? 'BEKAPCSOLVA' : 'KIKAPCSOLVA';
+      const liveSourcesBox = document.getElementById('liveSourcesBox');
+      if (liveSourcesBox) liveSourcesBox.classList.toggle('is-disabled', !liveCatalogsEnabled);
+      const m3uConfig = getM3uConfig();
+      const activeCatCount = (vodCatalogsEnabled ? selectedVodCats.length : 0) + (liveCatalogsEnabled ? selectedLiveCats.length : 0);
 
       // Top summary badge
       const summaryEl = document.getElementById('activeSummaryBadge');
       if (summaryEl) {
-        summaryEl.textContent = `${selectedSources.length} forrás · ${selectedCats.length} katalógus · ${selectedRes.length} felbontás · HU felirat ${subtitlesEnabled ? 'BE' : 'KI'}`;
+        summaryEl.textContent = `${selectedSources.length} forrás · ${activeCatCount} katalógus · ${selectedRes.length} felbontás · HU felirat ${subtitlesEnabled ? 'BE' : 'KI'}`;
       }
 
       // 1. VOD Sources Dropdown badge & preview
@@ -2970,11 +3299,24 @@
         cfgObj.qualities = selectedRes;
       }
       const isDefaultCats = selectedCats.length === DEFAULT_CATALOG_IDS.length && DEFAULT_CATALOG_IDS.every(c => selectedCats.includes(c));
-      if (!isDefaultCats && selectedCats.length > 0) {
+      if (!isDefaultCats) {
+        // An empty array is explicit: "no catalogs" (must not fall back to the defaults)
         cfgObj.catalogs = selectedCats;
       }
       if (!subtitlesEnabled) {
         cfgObj.subtitles = false;
+      }
+      if (!vodCatalogsEnabled) {
+        cfgObj.vodCatalogs = false;
+      }
+      if (!liveCatalogsEnabled) {
+        cfgObj.liveCatalogs = false;
+      }
+      if (!builtinLiveEnabled) {
+        cfgObj.builtinLive = false;
+      }
+      if (m3uConfig.length > 0) {
+        cfgObj.m3u = m3uConfig;
       }
 
       currentConfigSlug = '';
@@ -3427,12 +3769,32 @@
             cb.checked = set.has(cb.value);
           });
         }
-        if (Array.isArray(cfg.catalogs) && cfg.catalogs.length > 0) {
+        if (Array.isArray(cfg.catalogs)) {
           const set = new Set(cfg.catalogs);
           document.querySelectorAll('#vodCatalogsGrid input[type="checkbox"], #liveCatalogsGrid input[type="checkbox"]').forEach(cb => {
             cb.checked = set.has(cb.value);
           });
         }
+        if (typeof cfg.builtinLive === 'boolean') {
+          const builtinCb = document.getElementById('builtinLiveToggle');
+          if (builtinCb) builtinCb.checked = cfg.builtinLive;
+        }
+        if (Array.isArray(cfg.m3u)) {
+          const wrap = document.getElementById('m3uLists');
+          if (wrap) wrap.innerHTML = '';
+          cfg.m3u.forEach(item => {
+            const url = typeof item === 'string' ? item : (item && item.url) || '';
+            const enabled = !(item && typeof item === 'object' && item.enabled === false);
+            const name = (item && typeof item === 'object' && item.name) || '';
+            const home = Boolean(item && typeof item === 'object' && item.home === true);
+            if (url) addM3uRow(url, enabled, false, name, home);
+          });
+        }
+        ['vod', 'live'].forEach(group => {
+          const val = cfg[group + 'Catalogs'];
+          const groupCb = document.getElementById(group + 'CatalogsToggle');
+          if (groupCb && typeof val === 'boolean') groupCb.checked = val;
+        });
         if (typeof cfg.subtitles === 'boolean') {
           const subCb = document.getElementById('subtitlesToggle');
           if (subCb) subCb.checked = cfg.subtitles;
