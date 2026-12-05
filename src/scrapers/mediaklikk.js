@@ -7,6 +7,9 @@
 
 // Official MTVA Live TV Channels with high-definition static branding posters and logos
 const { createBoundedMap } = require('../cache');
+const { normalizeSearchText } = require('../utils/text');
+const log = require('../utils/logger');
+const { fetch } = require('../utils/http');
 const HOST_URL = process.env.HOST_URL || 'http://127.0.0.1:7000';
 
 const LIVE_CHANNELS = [
@@ -566,7 +569,7 @@ async function refreshProgramsFromWeb() {
     });
     if (!res.ok) return;
     const html = await res.text();
-    const cardRegex = /<a[^>]+href=["'](https:\/\/mediaklikk\.hu\/musor\/([^"'\/]+)\/?)["'][^>]*>([\s\S]*?)<\/a>/gi;
+    const cardRegex = /<a[^>]+href=["'](https:\/\/mediaklikk\.hu\/musor\/([^"'/]+)\/?)["'][^>]*>([\s\S]*?)<\/a>/gi;
     const programs = [];
     const seenSlugs = new Set();
     let m;
@@ -626,14 +629,14 @@ async function getMediaKlikkSeriesEpisodes(idOrSlugOrName) {
     p.slug === cleanKey ||
     p.id === idOrSlugOrName ||
     p.imdbId === cleanKey ||
-    normalize(p.name) === normalize(cleanKey)
+    normalizeSearchText(p.name) === normalizeSearchText(cleanKey)
   );
 
   const allPrograms = getMediaKlikkPrograms();
   const program = verified || allPrograms.find(p =>
     p.slug === cleanKey ||
     p.id === idOrSlugOrName ||
-    normalize(p.name) === normalize(cleanKey)
+    normalizeSearchText(p.name) === normalizeSearchText(cleanKey)
   ) || {
     id: `mediaklikk:program:${cleanKey}`,
     slug: cleanKey,
@@ -675,14 +678,14 @@ async function getMediaKlikkSeriesEpisodes(idOrSlugOrName) {
     if (res.ok) {
       const data = await res.json();
       const items = data[0]?.data?.items || [];
-      const normProgName = normalize(program.matchWord || program.name);
+      const normProgName = normalizeSearchText(program.matchWord || program.name);
 
       items.forEach((item) => {
         const rawTitle = (item.post_title || item.source?.post_title || '').replace(/<[^>]+>/g, '').trim();
         const token = item.token || item.source?.token;
         if (!token || !rawTitle) return;
 
-        const normTitle = normalize(rawTitle);
+        const normTitle = normalizeSearchText(rawTitle);
         // Reject radio readings / talk show mentions when looking for classic series
         if (normTitle.includes('csillagok esti mesefenyben') || normTitle.includes('ismeretlen ismerosok') || normTitle.includes('debrecenbol jelentkezunk') || normTitle.includes('bevettuk a varost')) {
           return;
@@ -718,7 +721,7 @@ async function getMediaKlikkSeriesEpisodes(idOrSlugOrName) {
           .replace(/^[,–\-:\s]+/, '')
           .trim();
 
-        const dedupKey = `${sNum}:${normalize(epName || rawTitle)}`;
+        const dedupKey = `${sNum}:${normalizeSearchText(epName || rawTitle)}`;
         if (seenEpNames.has(dedupKey)) return;
         seenEpNames.add(dedupKey);
 
@@ -754,7 +757,7 @@ async function getMediaKlikkSeriesEpisodes(idOrSlugOrName) {
       });
     }
   } catch (err) {
-    console.warn(`[MediaKlikk] Dynamic episode fetch error for ${program.name}:`, err.message);
+    log.warn(`[MediaKlikk] Dynamic episode fetch error for ${program.name}:`, err.message);
   }
 
   // For Magyar népmesék: keep all live 1080p MédiaKlikk episodes first, and append the rest of the 100-episode archive
@@ -767,7 +770,7 @@ async function getMediaKlikkSeriesEpisodes(idOrSlugOrName) {
         for (const epObj of epArr) {
           const folkTitle = epObj.title;
           if (!folkTitle) continue;
-          const normFolk = normalize(folkTitle);
+          const normFolk = normalizeSearchText(folkTitle);
           // Skip if already present from live MédiaKlikk results
           let alreadyAdded = false;
           for (const existingKey of seenEpNames) {
@@ -835,15 +838,6 @@ async function getMediaKlikkSeriesEpisodes(idOrSlugOrName) {
   return result;
 }
 
-function normalize(str) {
-  return (str || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 
 /**
  * Resolves the direct HLS m3u8 stream for an MTVA live TV channel
@@ -959,7 +953,7 @@ async function getReorderedMasterPlaylist(streamId, clientIp = null) {
 
     return newPlaylist;
   } catch (err) {
-    console.warn(`[MediaKlikk] Master rewriter fallback for ${streamId}:`, err.message);
+    log.warn(`[MediaKlikk] Master rewriter fallback for ${streamId}:`, err.message);
     return null;
   }
 }
@@ -998,7 +992,6 @@ async function getLiveChannelStreams(channelIdOrKey, clientIp = null, hostUrl = 
   const hlsUrl = await getLiveHlsStream(channel.streamId, clientIp);
   if (!hlsUrl) return [];
 
-  const officialPageUrl = channel.pageUrl || `https://mediaklikk.hu/elo/${channel.streamId}/`;
   const instant1080Url = `${hostUrl}/api/live/${channel.streamId}.m3u8`;
 
   return [
@@ -1141,18 +1134,18 @@ async function scrapeMediaKlikk(meta) {
   const hu = meta.hungarianTitle || meta.englishTitle;
   if (!hu) return streams;
 
-  const normTarget = normalize(hu);
+  const normTarget = normalizeSearchText(hu);
   const isSeries = meta.type === 'series' || meta.season !== undefined;
   const season = meta.season ? parseInt(meta.season, 10) : null;
   const episode = meta.episode ? parseInt(meta.episode, 10) : null;
-  const epTitle = meta.episodeTitle ? normalize(meta.episodeTitle) : null;
+  const epTitle = meta.episodeTitle ? normalizeSearchText(meta.episodeTitle) : null;
   const clientIp = meta.clientIp || null;
 
   // Fast-path: If series matches one of our 43 VERIFIED_MEDIAKLIKK_CLASSICS (excluding Magyar népmesék which is on Videa/Videakid), resolve episode token directly
   if (isSeries) {
     const matchedClassic = VERIFIED_MEDIAKLIKK_CLASSICS.find(c =>
       c.slug !== 'magyar-nepmesek' &&
-      (normalize(c.name) === normTarget || normTarget.includes(c.matchWord) || c.matchWord.includes(normTarget))
+      (normalizeSearchText(c.name) === normTarget || normTarget.includes(c.matchWord) || c.matchWord.includes(normTarget))
     );
     if (matchedClassic) {
       try {
@@ -1235,7 +1228,7 @@ async function scrapeMediaKlikk(meta) {
 
       for (const item of items) {
         const rawTitle = (item.post_title || item.source?.post_title || '').replace(/<[^>]+>/g, '').trim();
-        const normItemTitle = normalize(rawTitle);
+        const normItemTitle = normalizeSearchText(rawTitle);
         const token = item.token || item.source?.token;
         const permalink = item.permalink || item.source?.permalink || item.URL || 'https://mediaklikk.hu/';
 

@@ -23,7 +23,7 @@
   ];
 
   function computeVersionBits(version) {
-    let d = version << 12;
+    const d = version << 12;
     let rem = d;
     for (let i = 5; i >= 0; i--) {
       if ((rem >>> (i + 12)) & 1) rem ^= 0x1F25 << i;

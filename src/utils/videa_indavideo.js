@@ -1,4 +1,5 @@
 const { UA } = require('./meta');
+const { fetch } = require('./http');
 
 const STATIC_SECRET = 'xHb0ZvME5q8CBcoQi6AngerDu3FGO9fkUlwPmLVY_RTzj2hJIS4NasXWKy1td7p';
 

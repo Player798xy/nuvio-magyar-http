@@ -3,19 +3,12 @@
  * Extracts 1080p and 720p direct streams from Filmvilag2 articles (Videa, Indavideo, OK.ru).
  */
 
-const { extractVideaStreams, isTitleMatch, isValidRuntime, checkPageMetadata } = require('./videa');
+const { isTitleMatch, isValidRuntime, checkPageMetadata } = require('./videa');
 const { extractIndavideoStreams } = require('./indavideo');
 const { resolveVideaEmbed, extractOkRuStreams } = require('./filmezek');
+const { normalizeSearchText } = require('../utils/text');
+const { fetch } = require('../utils/http');
 
-function normalize(str) {
-  return (str || '')
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
 
 async function scrapeFilmvilag(meta) {
   const streams = [];
@@ -25,7 +18,7 @@ async function scrapeFilmvilag(meta) {
   const searchQueries = [hu];
   const strippedHu = hu.replace(/^(?:A|Az)\s+/i, '');
   if (strippedHu !== hu) searchQueries.push(strippedHu);
-  if (meta.englishTitle && normalize(meta.englishTitle) !== normalize(hu)) {
+  if (meta.englishTitle && normalizeSearchText(meta.englishTitle) !== normalizeSearchText(hu)) {
     searchQueries.push(meta.englishTitle);
   }
 
@@ -95,7 +88,7 @@ async function scrapeFilmvilag(meta) {
           const iframes = [...artHtml.matchAll(/<iframe[^>]+src=["']([^"']+)["']/gi)].map(m => m[1]);
 
           for (const ifr of iframes) {
-            let iframeSrc = ifr.startsWith('//') ? 'https:' + ifr : ifr;
+            const iframeSrc = ifr.startsWith('//') ? 'https:' + ifr : ifr;
 
             // 1. Videa embed (supports both v= and f=)
             if (iframeSrc.includes('videa.hu')) {
