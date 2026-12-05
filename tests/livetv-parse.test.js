@@ -135,9 +135,10 @@ test('different channels with similar names are not merged', () => {
   assert.equal(matchBuiltin(entry('Kiss TV HD', 'https://new.example/kiss.m3u8')), null);
 });
 
-test('a URL shared by two built-in channels is not used for matching', () => {
-  // HBO and HBO 2 share this link in the built-in list
-  assert.equal(matchBuiltin(entry('Ismeretlen', 'http://141.94.193.53/HBO_HD/index.m3u8')), null);
+test('HBO and HBO 2 links resolve to their own channels', () => {
+  // HBO 2 used to point at the HBO stream in the built-in data
+  assert.equal(matchBuiltin(entry('Ismeretlen', 'http://141.94.193.53/HBO_HD/index.m3u8')).channel.name, 'HBO');
+  assert.equal(matchBuiltin(entry('Ismeretlen', 'http://141.94.193.53/HBO2_HD/index.m3u8')).channel.name, 'HBO 2');
 });
 
 test('the built-in "RTL Klub" duplicate resolves to RTL', () => {

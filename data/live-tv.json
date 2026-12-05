@@ -7,8 +7,7 @@
       "type": "movie",
       "category": "tv",
       "description": "Fő országos kereskedelmi és közszolgálati televíziók nézettségi sorrendben: RTL, TV2, M1, Duna, Super TV2, ATV, stb.",
-      "defaultEnabled": true,
-      "count": 28
+      "defaultEnabled": true
     },
     {
       "id": "hu-live-film",
@@ -16,8 +15,7 @@
       "type": "movie",
       "category": "tv",
       "description": "Prémium mozifilmes és sorozatcsatornák népszerűségi sorrendben: Film+, Mozi+, Cool TV, AMC, Moziverzum, HBO 1-3, stb.",
-      "defaultEnabled": true,
-      "count": 24
+      "defaultEnabled": true
     },
     {
       "id": "hu-live-doksi",
@@ -25,8 +23,7 @@
       "type": "movie",
       "category": "tv",
       "description": "Természetfilmek, történelem, tudomány és dokumentumfilmek népszerűségi sorrendben: Nat Geo, History, Spektrum, stb.",
-      "defaultEnabled": true,
-      "count": 14
+      "defaultEnabled": true
     },
     {
       "id": "hu-live-sport",
@@ -34,8 +31,7 @@
       "type": "movie",
       "category": "tv",
       "description": "Élő sportközvetítések, zenei csatornák és életmód népszerűségi sorrendben: M4 Sport, Spíler 1-2, Sport 1-2, Arena4, TV Paprika, Sláger TV, stb.",
-      "defaultEnabled": true,
-      "count": 20
+      "defaultEnabled": true
     },
     {
       "id": "hu-live-gyerek",
@@ -43,8 +39,7 @@
       "type": "movie",
       "category": "tv",
       "description": "Rajzfilmek, animációk és ifjúsági műsorok népszerűségi sorrendben: Minimax, Nickelodeon, TV2 Kids, stb.",
-      "defaultEnabled": true,
-      "count": 8
+      "defaultEnabled": true
     },
     {
       "id": "hu-live-helyi",
@@ -52,8 +47,7 @@
       "type": "movie",
       "category": "tv",
       "description": "Magyar városok és térségek működő helyi televíziói fontossági sorrendben: Debrecen, Fehérvár, Nyíregyháza, stb.",
-      "defaultEnabled": true,
-      "count": 68
+      "defaultEnabled": true
     }
   ],
   "channelHeights": {
@@ -1118,7 +1112,7 @@
       "streams": [
         {
           "sub_idx": 1,
-          "url": "http://212.200.230.50:1935/RTV/rtv2/playlist.m3u8",
+          "url": "http://212.200.230.50:1935/RTV/rtv1/playlist.m3u8",
           "host": "212.200.230.50",
           "features": ", 1920 x 1080 48",
           "playerUrl": "http://onlinestream.live/rtv1-vajdasag/videoplayer/9073-1",
@@ -1505,7 +1499,7 @@
       "streams": [
         {
           "sub_idx": 1,
-          "url": "http://141.94.193.53:80/HBO_HD/index.m3u8",
+          "url": "http://141.94.193.53:80/HBO2_HD/index.m3u8",
           "host": "141.94.193.53",
           "features": ", 1920 x 1080 44.1",
           "playerUrl": "http://onlinestream.live/hbo2/videoplayer/7158-1",
@@ -5848,7 +5842,7 @@
       "id": "onlinestream-live-9832",
       "channelId": "9832",
       "name": "RTL Klub",
-      "category": "hu-live-helyi",
+      "category": "hu-live-orszagos",
       "type": "movie",
       "year": "ÉLŐ • HD",
       "releaseInfo": "ÉLŐ • HD",
