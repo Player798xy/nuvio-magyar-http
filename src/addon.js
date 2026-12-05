@@ -275,7 +275,8 @@ function parseConfig(configStr, query = {}) {
       const parsed = JSON.parse(decoded);
       const qualities = parsed.qualities || parsed.resolutions;
       if (Array.isArray(parsed.sources) && parsed.sources.length) config.sources = parsed.sources;
-      if (Array.isArray(parsed.catalogs) && parsed.catalogs.length) config.catalogs = parsed.catalogs;
+      // An explicit empty array means "no catalogs", not "use the defaults"
+      if (Array.isArray(parsed.catalogs)) config.catalogs = parsed.catalogs.map(c => String(c).trim()).filter(Boolean);
       if (Array.isArray(qualities) && qualities.length) config.qualities = qualities;
       if (parsed.subtitles !== undefined) {
         config.subtitles = parseBoolFlag(parsed.subtitles, config.subtitles);
@@ -375,10 +376,13 @@ function getManifest(config = {}) {
     });
   }
 
-  resources.push({
-    name: 'catalog',
-    types: ['movie', 'series', 'tv']
-  });
+  const catalogs = getEnabledManifestCatalogs(config.catalogs);
+  if (catalogs.length > 0) {
+    resources.push({
+      name: 'catalog',
+      types: ['movie', 'series', 'tv']
+    });
+  }
 
   const cdnBase = getCdnPublicBaseUrl();
   const logoUrl = rewriteStaticAssetUrl(`${hostUrl}/logo.png?v=2.7.0`, cdnBase);
@@ -394,7 +398,7 @@ function getManifest(config = {}) {
     resources,
     types: ['movie', 'series', 'tv', 'channel'],
     idPrefixes: supportedIdPrefixes,
-    catalogs: getEnabledManifestCatalogs(config.catalogs),
+    catalogs,
     behaviorHints: {
       configurable: true,
       configurationRequired: false
