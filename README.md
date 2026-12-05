@@ -234,7 +234,8 @@ A projekt szabadon klónozható és telepíthető bármilyen saját Vercel, Rend
 
 ## 🛠️ 10. Projekt Struktúra
 
-- [`server.js`](server.js) — Express HTTP szerver, Vercel Edge `Cache-Control` szabályok, `/manifest.json`, `/catalog`, `/meta`, `/subtitles`, `/stream`, `/proxy/hls` (`302`), `/api/test`, `/playlist.xspf/.m3u`.
+- [`server.js`](server.js) — Belépési pont: létrehozza az Express alkalmazást, és sorrendben felcsatolja a middleware-t és az útvonal-modulokat.
+- [`src/server/`](src/server/) — HTTP réteg: `middleware.js` (CORS, privát előtag, leállított publikus host, statikus fájlok), `request.js` (közös kérés-segédek), `cache-control.js` (gyorsítótár-szabályok), `routes/addon.js` (manifest, katalógus, adatlap, felirat, stream), `routes/live.js` (lejátszási listák, csatornaképek), `routes/api.js` (konfigurátor API-k), `routes/pages.js` (oldalak, stats, health).
 - [`src/addon.js`](src/addon.js) — Addon konfiguráció-kezelő (`parseConfig`, forrás/felbontás/katalógus/`subtitles` kapcsoló), manifest generátor, párhuzamos scraper futtató és EPG stream-formázás.
 - [`src/subtitles.js`](src/subtitles.js) — Magyar OpenSubtitles v3 feliratkereső és TMDB → IMDb ID feloldó.
 - [`src/epg.js`](src/epg.js) — Valós idejű `port.hu` műsorújság (EPG) feloldó és memória-cache.
